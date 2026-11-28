@@ -1,0 +1,22 @@
+# Environments
+.venv/
+venv/
+
+# Build artefacts
+out/
+*.duckdb
+*.duckdb.wal
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/
+
+# Secrets
+.env
+*.token
