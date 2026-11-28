@@ -522,3 +522,62 @@ def redistribution_matches(con, supply: pd.DataFrame | None = None,
             "note": "modelled coordination recommendation, not a transfer order",
         })
     return pd.DataFrame(rows)
+
+
+def cross_country_dispatch(con, supply: pd.DataFrame | None = None,
+                           params: dict | None = None, top_n: int = 20) -> pd.DataFrame:
+    """Match the most supply-stressed regions to idle regions in the same income group.
+
+    Why this exists
+    ---------------
+    The supply index is dominated by **between-country** variation: 87% of the
+    variance in the modelled coverage gap sits between countries, and the demand
+    index is 97% between-country. Stress is therefore a *national* condition, not
+    a regional misallocation inside one country — so a purely within-country
+    dispatch board has almost nothing to do (see ``redistribution_matches``).
+
+    The honest consequence of that finding: coordination, if it happens, happens
+    **between** countries. This board takes the ``top_n`` most stressed regions
+    and pairs each with the least stressed region in the same World Bank income
+    group in a *different* country — a structurally comparable peer by the same
+    logic as the peer benchmark. The transfer is ``min(need, spare)``.
+
+    This is a modelled coordination recommendation, never an order, and it moves
+    no money, beds or people on its own.
+    """
+    p = {**SUPPLY_DEFAULTS, **(params or {})}
+    df = (supply if supply is not None else supply_pressure(con)).copy()
+    idle = df[df["coverage_gap"] <= p["idle_headroom_threshold"]]
+    rows = []
+    used: set = set()
+    for r in df.sort_values("coverage_gap", ascending=False).head(top_n).itertuples():
+        cand = idle[(idle["income_group"] == r.income_group) & (idle["iso3"] != r.iso3)]
+        cand = cand[~cand["system_id"].isin(used)]
+        if cand.empty:
+            continue
+        cold = cand.sort_values("coverage_gap").iloc[0]
+        need = max(r.demand_index - r.capacity_index, 0.0)
+        spare = max(cold["capacity_index"] - cold["demand_index"], 0.0)
+        transfer = min(need, spare)
+        if transfer <= 0:
+            continue
+        used.add(cold["system_id"])
+        pop_k = r.population_thousands or (r.population_millions * 1000)
+        # people reached scale with the *transferred* capacity, not the raw gap
+        share = transfer / max(need, 1e-9)
+        rows.append({
+            "income_group": r.income_group,
+            "from_country": r.iso3, "from_region": r.system_name or r.system_id,
+            "from_gap": round(float(r.coverage_gap), 1),
+            "to_country": cold["iso3"], "to_region": cold["system_name"] or cold["system_id"],
+            "to_gap": round(float(cold["coverage_gap"]), 1),
+            "need_index": round(float(need), 1),
+            "spare_index": round(float(spare), 1),
+            "transfer_index": round(float(transfer), 1),
+            "patients_redirected": int(pop_k * 1000 * (r.coverage_gap / 100.0)
+                                       * p["reach_fraction"] * share),
+            "note": "modelled cross-country coordination recommendation, not an order",
+        })
+    out = pd.DataFrame(rows)
+    return (out.sort_values("transfer_index", ascending=False).reset_index(drop=True)
+            if not out.empty else out)

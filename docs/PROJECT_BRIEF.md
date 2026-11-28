@@ -29,7 +29,7 @@ I tested the data before designing anything. That test produced the whole design
 
 | Metric | Pre-pandemic → post-pandemic | Cross-country spread |
 |---|---|---|
-| ED 4-hour compliance | fell a **common −12.95 points in every country** | SD 2.7 pts |
+| ED 4-hour compliance | fell a **common −10.72 points**; country declines span −17.8 to −6.6 | residual SD 2.7 pts |
 | Elective wait | recovered in Norway (−0.02 wks), fell apart in France (+7.81 wks) | SD 2.0 wks |
 
 The dataset bundles **two different things** together:
@@ -41,6 +41,12 @@ The dataset bundles **two different things** together:
 Almost every team will average those together, build a league table, rank one
 country worst, and stop. MEDINE separates them first. That single move is the
 competitive edge.
+
+One trap to avoid: because the common shock is a constant added to every
+country, "share of cross-country variance explained by the shock" is always
+exactly 100% — it is a tautology, not a finding. The honest descriptor is the
+**spread of the residuals** (SD 2.7 pts on ED care), and it is what the report
+and app both publish.
 
 ## 4. What MEDINE does — the four required areas
 

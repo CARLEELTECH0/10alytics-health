@@ -91,9 +91,12 @@ def shock_decomposition(
     df.attrs["common_shock"] = float(common)
     df.attrs["total_sd"] = float(np.sqrt(total_var)) if total_var else 0.0
     df.attrs["residual_sd"] = float(np.sqrt(resid_var)) if resid_var else 0.0
-    df.attrs["country_specific_share"] = (
-        float(resid_var / total_var) if total_var else 0.0
-    )
+    # Note: because the common shock is a constant added to every country, the
+    # residual variance equals the total variance by construction. Reporting a
+    # "share of variance" would therefore always read 100% and mean nothing. The
+    # honest descriptors are the residual spread (SD) and its full range.
+    df.attrs["residual_min"] = float(df["residual"].min())
+    df.attrs["residual_max"] = float(df["residual"].max())
     return df.sort_values("residual", ascending=False).reset_index(drop=True)
 
 

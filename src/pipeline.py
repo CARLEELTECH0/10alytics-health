@@ -96,8 +96,7 @@ def run() -> dict:
     for name, d in (("ED 4-hour compliance", dec_ed), ("Elective wait", dec_wait)):
         print(f"\n{name}: common shock {d.attrs['common_shock']:+.2f}, "
               f"residual SD {d.attrs['residual_sd']:.2f}, "
-              f"country-specific share of variance "
-              f"{d.attrs['country_specific_share'] * 100:.0f}%")
+              f"residual range {d.attrs['residual_min']:+.2f} .. {d.attrs['residual_max']:+.2f}")
         print("  worst residuals (deteriorated more than the pack):")
         print("   ", ", ".join(f"{r.country} {r.residual:+.2f}" for r in d.head(5).itertuples()))
         print("  best residuals (beat the pack):")
@@ -204,6 +203,8 @@ def run() -> dict:
     proc.to_csv(OUT / "procurement_priorities.csv", index=False)
     redist = metrics.redistribution_matches(con, supply)
     redist.to_csv(OUT / "redistribution_matches.csv", index=False)
+    cross = metrics.cross_country_dispatch(con, supply)
+    cross.to_csv(OUT / "cross_country_dispatch.csv", index=False)
     print("most supply-stressed regions (modelled coverage gap, latest quarter):")
     print(supply.head(6)[["system_id", "iso3", "demand_index", "capacity_index",
                           "coverage_gap", "stress_band"]].to_string(index=False))
@@ -215,6 +216,10 @@ def run() -> dict:
     if not redist.empty:
         print(redist.head(5)[["country", "from_region", "to_region",
                               "transfer_index", "patients_redirected"]].to_string(index=False))
+    print(f"\ncross-country dispatch (same income group): {len(cross)} pairs")
+    if not cross.empty:
+        print(cross.head(5)[["income_group", "from_country", "to_country",
+                             "transfer_index", "patients_redirected"]].to_string(index=False))
 
     banner("7. BUDGET ALLOCATION DEMO")
     sample = card.iloc[0]
@@ -251,6 +256,7 @@ def run() -> dict:
         "anomalies": anomalies, "risk": risk,
         "waste": waste, "waste_totals": totals,
         "supply": supply, "procurement": proc, "redistribution": redist,
+        "cross_country": cross,
         "external": ext_df, "citations": ext.citation_index(),
         "factors": ext.load_reference_factors(),
         "allocation_demo": alloc,

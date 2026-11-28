@@ -74,15 +74,16 @@ def page_executive(b: dict) -> None:
     st.divider()
 
     common = dec_ed.attrs.get("common_shock", dec_ed["common_shock"].iloc[0])
-    share = dec_ed.attrs.get("country_specific_share",
-                             dec_ed["residual"].var() / dec_ed["delta"].var())
+    res_sd = float(dec_ed["residual"].std(ddof=0))
+    dlo, dhi = float(dec_ed["delta"].min()), float(dec_ed["delta"].max())
     f1, f2, f3 = st.columns(3)
     kpi(f1, "Common ED shock (all countries)",
         f"{common:+.1f} pts",
         "The fall in emergency 4-hour compliance that every country experienced. Unavoidable.")
-    kpi(f2, "Country-specific share of the variance",
-        f"{share*100:.0f}%",
-        "How much of the spread between countries is *not* the shared shock. This is where management action lives.")
+    kpi(f2, "Country-specific spread in that shock",
+        f"{dhi - dlo:.1f} pts",
+        f"Widest gap between best and worst country decline ({dlo:+.1f} to {dhi:+.1f}). "
+        f"Residual SD {res_sd:.1f}. This spread is where management action lives.")
     kpi(f3, "Avoidable bed-days / year",
         f"{tot['bed_days']/1e6:,.0f}M",
         f"{tot['bed_days_per_1000_pop']:.0f} per 1,000 people, annualised.")
@@ -108,8 +109,9 @@ def page_executive(b: dict) -> None:
         f"**One shock hit everyone.** ED 4-hour compliance fell a common "
         f"**{abs(common):.1f} points** across all 32 countries. Ranking countries on that "
         f"decline measures the pandemic, not the health system.",
-        f"**{share*100:.0f}% of the difference between countries is country-specific**, "
-        f"not shared. Worst residuals vs the pack: "
+        f"**The gap between countries is country-specific, not shared.** Declines span "
+        f"{dlo:+.1f} to {dhi:+.1f} pts — an {dhi - dlo:.1f}-point spread (residual SD "
+        f"{res_sd:.1f}). Worst residuals vs the pack: "
         f"{', '.join(f'{r.country} {r.residual:+.1f}' for r in worst.itertuples())}. "
         f"Best: {', '.join(f'{r.country} {r.residual:+.1f}' for r in best.itertuples())}.",
         f"**The elective backlog never cleared in {pers} of {len(elec)} countries.** "
@@ -248,6 +250,30 @@ def page_supply(b: dict) -> None:
             )
     st.warning("These are **modelled coordination recommendations**, not transfer orders. "
                "A human decides. Nothing moves on its own.", icon="⚠️")
+    foot()
+
+    st.divider()
+    st.subheader("A finding that changes the recommendation")
+    st.info("The supply index is **dominated by between-country variation**: ~87% of the "
+            "variance in the coverage gap, and ~97% of the demand index, sits *between* "
+            "countries, not within them. Stress is a **national** condition — which is why "
+            "the within-country board above finds only a handful of matches. Coordination, "
+            "if it happens, happens **between** countries.", icon="📊")
+    cross = b.get("cross_country")
+    if cross is not None and not cross.empty:
+        st.markdown("**Cross-country dispatch (same World Bank income group, different "
+                    "country):**")
+        cshow = cross[["income_group", "from_country", "to_country", "from_gap",
+                       "to_gap", "transfer_index", "patients_redirected"]].head(15)
+        st.dataframe(
+            cshow.style.format({"from_gap": "{:.1f}", "to_gap": "{:.1f}",
+                                "transfer_index": "{:.1f}",
+                                "patients_redirected": "{:,.0f}"}),
+            use_container_width=True, height=420,
+        )
+        st.caption(f"{len(cross)} pairs across {cross['to_country'].nunique()} destination "
+                   "countries. `transfer_index` is the modelled capacity that could move; "
+                   "`patients_redirected` scales with the transfer, not the raw gap.")
     foot()
 
 
