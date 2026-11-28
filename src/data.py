@@ -33,11 +33,18 @@ def _resolve(name: str, candidates: list[str]) -> Path | None:
     return None
 
 
-def build(rebuild: bool = False) -> duckdb.DuckDBPyConnection:
-    """Create (or open) the DuckDB database and register views."""
+def build(rebuild: bool = False, read_only: bool = False) -> duckdb.DuckDBPyConnection:
+    """Create (or open) the DuckDB database and register views.
+
+    ``read_only=True`` is for the app: DuckDB allows many read-only processes
+    against one writer, which is what lets more than one person use a deployed
+    demo at the same time. The pipeline writes, so it keeps the default.
+    """
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     fresh = rebuild or not DB_PATH.exists()
-    con = duckdb.connect(str(DB_PATH))
+    if read_only and fresh:
+        read_only = False          # nothing to open read-only yet
+    con = duckdb.connect(str(DB_PATH), read_only=read_only)
 
     if fresh:
         for table, fname in REQUIRED.items():
@@ -59,7 +66,12 @@ def build(rebuild: bool = False) -> duckdb.DuckDBPyConnection:
                     f"SELECT * FROM read_csv_auto('{path}', header=true, union_by_name=true)"
                 )
 
-    # Convenience views used by every module.
+    # Convenience views used by every module. They are stored in the database
+    # file, so a read-only connection (the deployed app) already sees them and
+    # must not try to recreate them.
+    if read_only:
+        return con
+
     con.execute(
         """
         CREATE OR REPLACE VIEW v_perf AS

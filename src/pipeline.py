@@ -39,6 +39,7 @@ import algorithms as algo          # noqa: E402
 import data as datalayer           # noqa: E402
 import external as ext             # noqa: E402
 import metrics                     # noqa: E402
+import proof as prooflayer         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -261,6 +262,15 @@ def run() -> dict:
         "factors": ext.load_reference_factors(),
         "allocation_demo": alloc,
     }
+    banner("9. THE SDG 12 CHARGE SHEET")
+    charge = prooflayer.claims(con, bundle)
+    charge.to_csv(OUT / "proof_claims.csv", index=False)
+    bundle["proof"] = charge
+    print(charge[["id", "headline", "value", "sdg_target"]].to_string(index=False))
+    for r in charge.itertuples():
+        print(f"\n  [{r.id} \u00b7 SDG {r.sdg_target}] {r.headline}")
+        print(f"    {r.method}")
+
     with (OUT / "analysis.pkl").open("wb") as fh:
         pickle.dump(bundle, fh)
     print(f"wrote {OUT / 'analysis.pkl'}")
