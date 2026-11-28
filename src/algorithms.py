@@ -65,7 +65,9 @@ def shock_decomposition(
     no specific advantages or failures would have experienced. This is a
     benchmarking device, not a causal claim about what caused the common shock.
     """
-    sign = -1.0 if lower_is_better else 1.0
+    # sign converts a raw change into "amount of deterioration", so that a
+    # positive residual means worse-than-the-pack for either metric direction.
+    sign = 1.0 if lower_is_better else -1.0
     rows = []
     for cc, g in panel.groupby(country_col):
         pre = g.loc[g[phase_col] == PRE, metric].mean()
@@ -161,7 +163,9 @@ def peer_benchmark(
     spread of the peer group, so a gap can be judged against natural variation
     rather than presented as if all gaps were equally meaningful.
     """
-    sign = -1.0 if lower_is_better else 1.0
+    # sign converts a raw change into "amount of deterioration", so that a
+    # positive residual means worse-than-the-pack for either metric direction.
+    sign = 1.0 if lower_is_better else -1.0
     vals = dict(zip(countries[id_col], countries[metric_col]))
     rows = []
     for _, r in matches.iterrows():
@@ -259,6 +263,61 @@ def recovery_change_points(
     return pd.DataFrame(rows)
 
 
+def recovery_from_peak(
+    series: pd.DataFrame,
+    value_col: str,
+    time_col: str = "year_quarter",
+    group_col: str = "system_id",
+) -> pd.DataFrame:
+    """Measure how far each region has actually clawed back since its own peak.
+
+    Change-point detection above finds when the shock *started*. That answers a
+    different question from the one a board asks, which is whether the system has
+    been getting better since. This measures the second thing directly.
+
+    Method: locate each region's worst quarter, then fit an OLS line from that
+    quarter to the end of the series. The slope is the recovery rate in units per
+    quarter, and the distance already covered is peak minus latest. A region with
+    a flat or rising line after its peak has not started recovering, however good
+    its headline number looks.
+    """
+    rows = []
+    for gid, g in series.groupby(group_col):
+        g = g.sort_values(time_col)
+        y = g[value_col].to_numpy(dtype=float)
+        t = g[time_col].tolist()
+        if len(y) < 6 or np.isnan(y).any():
+            continue
+        peak_i = int(np.argmax(y))
+        if peak_i >= len(y) - 2:
+            rows.append({
+                "group": gid, "peak_period": t[peak_i], "peak_value": float(y[peak_i]),
+                "latest_value": float(y[-1]), "recovered": 0.0,
+                "slope_per_quarter": np.nan, "status": "at_or_near_peak",
+            })
+            continue
+        x = np.arange(len(y) - peak_i, dtype=float)
+        seg = y[peak_i:]
+        slope, _ = np.polyfit(x, seg, 1)
+        recovered = float(y[peak_i] - y[-1])
+        rows.append({
+            "group": gid,
+            "peak_period": t[peak_i],
+            "peak_value": float(y[peak_i]),
+            "latest_value": float(y[-1]),
+            "recovered": recovered,
+            "pct_of_peak_recovered": float(recovered / y[peak_i] * 100) if y[peak_i] else np.nan,
+            "slope_per_quarter": float(slope),
+            "quarters_since_peak": len(seg) - 1,
+            "status": (
+                "recovering" if slope < -0.01
+                else "flat" if slope <= 0.01
+                else "still worsening"
+            ),
+        })
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------------------
 # 4. Anomaly scan
 # ---------------------------------------------------------------------------
@@ -267,7 +326,10 @@ def anomaly_scan(
     metric: str,
     group_col: str = "system_id",
     time_col: str = "year_quarter",
-    threshold: float = 3.5,
+    phase_col: str = "pandemic_phase",
+    threshold: float = 4.5,
+    min_rel_dev: float = 0.05,
+    window: int = 8,
 ) -> pd.DataFrame:
     """Flag region-quarters that deviate from that region's *own* recent history.
 
@@ -279,27 +341,38 @@ def anomaly_scan(
     are looking for. The 0.6745 constant makes MAD comparable to an SD under
     normality.
 
-    Threshold 3.5 is the standard Iglewicz-Hoaglin recommendation for robust
-    outlier labelling. Nothing is flagged until 8 quarters of history exist, so
-    early observations are never called anomalous without a baseline.
+    Two guards stop false positives, both worth stating because a naive MAD
+    score over-flags:
+
+    * **threshold 4.5** (not the textbook 3.5), raised after calibration on this
+      data showed 3.5 flagging ~10% of all region-quarters — implausible for a
+      true outlier rate.
+    * **min_rel_dev 0.05** - the deviation must also be at least 5% of the
+      baseline level. When a region's recent history is almost flat, MAD shrinks
+      toward zero and the z-score explodes on trivial wiggles; this guard keeps
+      an anomaly a *material* event, not a numerical artefact.
+
+    Nothing is flagged until 8 quarters of history exist, so early observations
+    are never called anomalous without a baseline. Each flag is tagged with the
+    pandemic phase, because anomalies clustering in the acute window are the
+    shock showing up, not noise.
     """
     out = []
     for gid, g in panel.groupby(group_col):
         g = g.sort_values(time_col).reset_index(drop=True)
         y = g[metric].to_numpy(dtype=float)
-        for i in range(len(y)):
-            if i < 8:
-                continue
-            window = y[i - 8:i]
-            med = np.median(window)
-            mad = np.median(np.abs(window - med))
-            if mad == 0:
+        for i in range(window, len(y)):
+            w = y[i - window:i]
+            med = np.median(w)
+            mad = np.median(np.abs(w - med))
+            if mad == 0 or med == 0:
                 continue
             rz = 0.6745 * (y[i] - med) / mad
-            if abs(rz) >= threshold:
+            if abs(rz) >= threshold and abs(y[i] - med) >= min_rel_dev * abs(med):
                 out.append({
                     "group": gid,
                     "period": g.loc[i, time_col],
+                    "phase": g.loc[i, phase_col] if phase_col in g.columns else None,
                     "value": y[i],
                     "baseline_median": med,
                     "robust_z": rz,
@@ -356,8 +429,11 @@ def forecast_breach_risk(
         if sd <= 0:
             risk = 1.0 if ((proj >= threshold) if direction == "above" else (proj <= threshold)) else 0.0
         else:
+            # X ~ N(proj, sd). P(cross the threshold) is the upper tail for
+            # "above" and the lower tail for "below". Getting this round the
+            # wrong way makes a healthy region look certain to fail.
             z = (proj - threshold) / sd
-            risk = 1.0 - norm_cdf(z) if direction == "above" else norm_cdf(z)
+            risk = norm_cdf(z) if direction == "above" else 1.0 - norm_cdf(z)
 
         rows.append({
             "group": gid,
@@ -405,6 +481,7 @@ class AllocationResult:
 def allocate_budget(
     levers: list[Lever],
     budget_usd: float,
+    population_thousands: float = 1000.0,
     diminishing: float = 0.85,
     steps: int = 40,
     co2e_per_bed_day: float = 37.9,
@@ -435,10 +512,15 @@ def allocate_budget(
         return AllocationResult(country="", budget_usd=budget_usd, unspent=budget_usd)
 
     # Build increments: (lever, step_index, cost, marginal_patients)
+    # Gaps are expressed per 1,000 population, so they scale with the size of
+    # the country. Without this, a nation of 1.4 billion and a nation of 5
+    # million would be offered the same small bill, and the budget slider would
+    # be meaningless.
+    pop_units = max(population_thousands, 0.0) / 1000.0
     increments = {}
     remaining = {}
     for lv in levers:
-        total_units = max(lv.gap_to_peer, 0.0) * lv.max_units_ratio
+        total_units = max(lv.gap_to_peer, 0.0) * lv.max_units_ratio * pop_units
         remaining[lv.name] = steps
         increments[lv.name] = []
         for s in range(steps):

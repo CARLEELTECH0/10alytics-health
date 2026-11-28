@@ -113,46 +113,73 @@ def _get_json(url: str, timeout: int = 30):
         return json.loads(resp.read().decode("utf-8"))
 
 
-def fetch_country_indicator(iso3: str, ind: Indicator, y0=2018, y1=2024):
-    """Return list of (year, value) with non-null values, newest first."""
-    url = WB_URL.format(iso3=iso3, code=ind.code, y0=y0, y1=y1)
+MULTI_URL = (
+    "https://api.worldbank.org/v2/country/{codes}/indicator/{code}"
+    "?format=json&date={y0}:{y1}&per_page=5000"
+)
+
+
+def fetch_indicator_all_countries(
+    iso3_codes: list[str], ind: Indicator, y0: int = 2018, y1: int = 2024
+) -> dict[str, list[tuple[int, float]]]:
+    """One request per indicator, all countries at once.
+
+    The World Bank API accepts semicolon-separated country codes, so the whole
+    panel costs six requests instead of 192. Sequential per-country fetching
+    takes minutes and hits timeouts; this takes seconds.
+    """
+    url = MULTI_URL.format(codes=";".join(iso3_codes), code=ind.code, y0=y0, y1=y1)
     try:
-        payload = _get_json(url)
-    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
-        print(f"  ! {iso3} {ind.code}: {exc}")
-        return []
+        payload = _get_json(url, timeout=60)
+    except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+        print(f"  ! {ind.code}: {exc}")
+        return {}
     if not isinstance(payload, list) or len(payload) < 2 or not payload[1]:
-        return []
-    rows = [(int(r["date"]), r["value"]) for r in payload[1] if r["value"] is not None]
-    return sorted(rows, key=lambda t: t[0], reverse=True)
+        return {}
+    out: dict[str, list[tuple[int, float]]] = {}
+    for r in payload[1]:
+        iso = r.get("countryiso3code") or (r.get("country") or {}).get("id")
+        if not iso or r.get("value") is None:
+            continue
+        out.setdefault(iso, []).append((int(r["date"]), float(r["value"])))
+    return {k: sorted(v, key=lambda t: -t[0]) for k, v in out.items()}
 
 
 def fetch_all(iso3_codes: list[str]) -> list[dict]:
     """Pull every declared indicator for every country. Returns tidy rows."""
     out: list[dict] = []
-    for iso3 in iso3_codes:
-        print(f"fetching {iso3} ...")
-        for ind in LIVE_INDICATORS:
-            series = fetch_country_indicator(iso3, ind)
+    for ind in LIVE_INDICATORS:
+        print(f"fetching {ind.code} ({ind.label}) ...")
+        series_by_country = fetch_indicator_all_countries(iso3_codes, ind)
+        missing = [c for c in iso3_codes if c not in series_by_country]
+        print(f"  got {len(series_by_country)}/{len(iso3_codes)} countries"
+              + (f"; missing {missing}" if missing else ""))
+        for iso3 in iso3_codes:
+            series = series_by_country.get(iso3, [])
             if not series:
                 out.append({
                     "iso3": iso3, "indicator_code": ind.code, "label": ind.label,
-                    "unit": ind.unit, "year": None, "value": None,
-                    "institution": ind.institution, "url": ind.url,
+                    "unit": ind.unit, "basis": "unavailable", "year": None,
+                    "value": None, "institution": ind.institution, "url": ind.url,
                     "retrieved": RETRIEVED,
                 })
                 continue
-            # Baseline = most recent pre-pandemic year; latest = newest available.
+            # Baseline = last pre-pandemic year; latest = newest available.
             pre = next((v for y, v in series if y <= 2019), None)
             latest_year, latest_val = series[0]
-            for tag, y, v in (("pre_pandemic", 2019, pre), ("latest", latest_year, latest_val)):
+            if pre is not None:
                 out.append({
                     "iso3": iso3, "indicator_code": ind.code, "label": ind.label,
-                    "unit": ind.unit, "year": y if tag == "latest" else 2019,
-                    "value": v, "basis": tag,
-                    "institution": ind.institution, "url": ind.url,
+                    "unit": ind.unit, "basis": "pre_pandemic", "year": 2019,
+                    "value": pre, "institution": ind.institution, "url": ind.url,
                     "retrieved": RETRIEVED,
                 })
+            out.append({
+                "iso3": iso3, "indicator_code": ind.code, "label": ind.label,
+                "unit": ind.unit, "basis": "latest", "year": latest_year,
+                "value": latest_val, "institution": ind.institution, "url": ind.url,
+                "retrieved": RETRIEVED,
+            })
     return out
 
 

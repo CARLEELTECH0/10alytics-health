@@ -1,0 +1,384 @@
+iso3,indicator_code,label,unit,basis,year,value,institution,url,retrieved
+AUS,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,55194.7585097428,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+AUS,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,64609.9865116088,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+AUT,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,49885.9947355204,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+AUT,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,58268.8787651601,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+BRA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,9029.83326681073,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+BRA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,10310.5486973693,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CAN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,46352.9695208927,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CAN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,55015.7066917734,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CHE,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,85872.9702303454,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CHE,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,107702.065940312,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CHN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,10342.9009524335,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+CHN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,13293.1162269366,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+DEU,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,47656.199739747,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+DEU,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,56103.7323182554,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+DNK,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,59404.2663247723,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+DNK,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,71026.4832271897,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+EGY,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,2962.98892023003,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+EGY,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,3338.47371043679,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ESP,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,29786.5245689007,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ESP,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,35326.7683069278,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ETH,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,793.473247218996,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ETH,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,1133.88279681256,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+FIN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,48358.1807773701,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+FIN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,53155.5451165897,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+FRA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,40408.2848574751,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+FRA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,46103.0840855884,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+GBR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,43160.6843971799,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+GBR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,53341.3131094262,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+IND,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,2041.42863698585,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+IND,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,2591.9916607122,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+IRL,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,81827.6688873996,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+IRL,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,112894.953240805,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ITA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,33812.788724868,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ITA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,40429.6224047352,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+JPN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,41424.8655601543,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+JPN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,33797.1014287876,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+KEN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,1960.40808854893,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+KEN,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,2133.46193404026,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+KOR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,33826.9443301597,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+KOR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,36238.639908315,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+MEX,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,10369.5553593527,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+MEX,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,13988.0423745241,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+MWI,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,580.889139762475,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+MWI,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,522.365366146003,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NGA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,3189.81286496183,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NGA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,1084.16041805058,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NLD,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,53554.9007491475,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NLD,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,67465.3208126875,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NOR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,79329.3075190012,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NOR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,89888.9535204758,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NZL,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,42872.2681243427,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+NZL,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,49432.3626396797,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+RWA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,823.355304065304,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+RWA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,1059.93709298801,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+SWE,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,51648.9892820514,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+SWE,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,57222.7100565003,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+TUR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,9395.23378001368,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+TUR,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,15892.7157287241,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+UGA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,822.171150036357,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+UGA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,1077.91278438613,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+USA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,65227.9565911038,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+USA,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,86169.6641581917,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ZAF,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,pre_pandemic,2019,6533.71121032856,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+ZAF,NY.GDP.PCAP.CD,gdp_per_capita_usd,current US$,latest,2024,6267.186814093,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/NY.GDP.PCAP.CD,2026-11-28
+AUS,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,15.9450637793133,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+AUS,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,17.7300159228367,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+AUT,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,18.9402993578561,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+AUT,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,20.6064031791903,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+BRA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,9.27307434876159,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+BRA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,11.0491844889702,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CAN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,17.5318595224519,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CAN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,19.7995907648324,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CHE,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,18.582145616847,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CHE,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,20.0190518226838,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CHN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,12.0613659717192,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+CHN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,14.665268836569,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+DEU,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,21.6283933065816,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+DEU,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,23.1955871731941,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+DNK,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,19.7143802297606,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+DNK,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,20.8660704666167,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+EGY,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,4.5935289970751,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+EGY,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,5.11629539338187,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ESP,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,19.3818276285973,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ESP,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,21.1454438932121,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ETH,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,3.03819036170098,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ETH,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,3.22998448410868,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+FIN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,22.061393842071,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+FIN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,23.8972369428395,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+FRA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,20.4100888765873,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+FRA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,22.1465618989138,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+GBR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,18.457958087858,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+GBR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,19.4997673608515,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+IND,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,6.22347304109804,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+IND,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,7.14651714039908,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+IRL,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,14.2437778846663,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+IRL,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,15.8920783803289,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ITA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,23.104171093177,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ITA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,24.624776723376,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+JPN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,28.6287707536412,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+JPN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,29.7807703973917,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+KEN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,2.74689322576961,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+KEN,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,2.96616899017204,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+KOR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,15.0634884441589,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+KOR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,19.2735131316057,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+MEX,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,7.33464157467799,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+MEX,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,8.24857017950351,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+MWI,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,2.76517585218182,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+MWI,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,2.58611915815843,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NGA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,2.97488504235954,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NGA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,3.04866208065127,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NLD,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,19.0648534024819,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NLD,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,20.4960775816586,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NOR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,17.3948556308139,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NOR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,18.7852406279027,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NZL,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,15.3016117661383,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+NZL,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,17.1957543080631,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+RWA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,3.35702522122747,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+RWA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,3.92606803328137,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+SWE,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,19.9506621429353,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+SWE,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,20.7467682423653,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+TUR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,8.52263227141434,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+TUR,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,10.2841810756946,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+UGA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,2.0364020510638,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+UGA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,2.18856638123782,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+USA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,15.6728852475003,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+USA,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,17.9287302134033,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ZAF,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,pre_pandemic,2019,5.94522019077183,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+ZAF,SP.POP.65UP.TO.ZS,pop_65plus_pct,% of total population,latest,2024,6.69054794339382,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.POP.65UP.TO.ZS,2026-11-28
+AUS,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.25421429,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+AUS,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,10.39852047,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+AUT,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.62530422,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+AUT,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,11.8325634,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+BRA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,9.61449146,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+BRA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,9.73092747,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CAN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,11.04823494,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CAN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,11.3095665,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CHE,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,11.42588997,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CHE,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,11.69096088,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CHN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,5.26516867,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+CHN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,5.94388866,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+DEU,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,11.42805386,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+DEU,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,12.26655293,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+DNK,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.18468761,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+DNK,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,9.38812923,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+EGY,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,4.5994668,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+EGY,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,4.88449335,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ESP,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,9.21539497,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ESP,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,9.2206583,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ETH,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,3.24287128,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ETH,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,2.80310345,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+FIN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,9.22295189,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+FIN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,10.47389507,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+FRA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,11.17058277,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+FRA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,11.53530598,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+GBR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,9.97954082,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+GBR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,11.133358,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+IND,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,2.95299792,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+IND,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,3.33944035,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+IRL,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,6.61860561,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+IRL,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,6.85410833,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ITA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,8.61536789,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ITA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,8.44437313,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+JPN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.96998405,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+JPN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,10.73979473,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+KEN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,4.36874676,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+KEN,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,4.35172892,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+KOR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,7.69397116,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+KOR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,8.67656994,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+MEX,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,5.3013463,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+MEX,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,5.50398684,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+MWI,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,6.37021732,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+MWI,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,6.53459597,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NGA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,2.98547053,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NGA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,4.19086456,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NLD,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,9.93616295,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NLD,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,10.00551128,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NOR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.43807507,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NOR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,9.42925453,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NZL,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,8.61898708,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+NZL,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,10.06186676,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+RWA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,4.91471481,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+RWA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,5.12708998,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+SWE,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,10.93444347,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+SWE,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2024,11.21510124,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+TUR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,4.35954332,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+TUR,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,4.27524424,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+UGA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,3.79341364,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+UGA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,4.23600149,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+USA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,16.54486084,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+USA,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,16.69414902,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ZAF,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,pre_pandemic,2019,8.24652863,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+ZAF,SH.XPD.CHEX.GD.ZS,health_spend_pct_gdp,% of GDP,latest,2023,8.90966797,World Bank / WHO Global Health Expenditure Database,https://data.worldbank.org/indicator/SH.XPD.CHEX.GD.ZS,2026-11-28
+AUS,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.808,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+AUS,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,4.086,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+AUT,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,5.318,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+AUT,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,5.515,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+BRA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.351,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+BRA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,2.357,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CAN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.418,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CAN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,2.819,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CHE,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.349,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CHE,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,4.477,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CHN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.255,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+CHN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,3.112,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+DEU,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.373,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+DEU,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,4.534,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+DNK,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.251,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+DNK,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2021,4.498,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+EGY,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.697,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+EGY,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2020,0.671,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ESP,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.376,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ESP,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,4.294,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ETH,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.089,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ETH,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,0.143,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+FIN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.566,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+FIN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2021,3.609,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+FRA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.243,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+FRA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,3.281,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+GBR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.932,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+GBR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,3.301,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+IND,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.889,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+IND,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2020,0.723,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+IRL,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.317,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+IRL,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,3.875,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ITA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.024,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ITA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,4.191,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+JPN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.485,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+JPN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,2.649,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+KEN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.16,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+KEN,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,0.289,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+KOR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.458,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+KOR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,2.61,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+MEX,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,2.46,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+MEX,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,2.588,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+MWI,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.15,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+MWI,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,0.054,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NGA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.356,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NGA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,0.38,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NLD,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.713,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NLD,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,3.876,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NOR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.578,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NOR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2023,4.975,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NZL,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.37,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+NZL,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,3.611,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+RWA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.117,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+RWA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,0.09,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+SWE,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,4.288,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+SWE,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2021,4.408,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+TUR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,1.884,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+TUR,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,2.236,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+UGA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,0.191,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+USA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,3.482,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+USA,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,3.681,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ZAF,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",pre_pandemic,2019,0.779,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+ZAF,SH.MED.PHYS.ZS,physicians_per_1000,"per 1,000 people",latest,2022,0.794,"World Bank / WHO, Global Health Workforce Statistics",https://data.worldbank.org/indicator/SH.MED.PHYS.ZS,2026-11-28
+AUS,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,87.3019647888406,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+AUS,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,87.6021469990446,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+AUT,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,68.3176044750522,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+AUT,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,69.4658181096788,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+BRA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,86.6797991084296,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+BRA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,87.8958549533146,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CAN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,81.7363672047941,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CAN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,82.7002565766633,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CHE,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,80.7792907322229,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CHE,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,85.4615370020764,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CHN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,62.7099151611328,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+CHN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,65.8946980998325,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+DEU,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,81.3053991689039,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+DEU,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,82.0211432579125,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+DNK,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,88.2096490810669,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+DNK,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,88.6960552688405,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+EGY,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,42.4812027332648,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+EGY,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,42.8004363938404,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ESP,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,79.6349761108307,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ESP,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,80.315199821207,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ETH,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,21.2486705780029,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ETH,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,23.6222839355469,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+FIN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,72.7431214358314,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+FIN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,74.2637190463636,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+FRA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,78.6890784549356,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+FRA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,78.7999750964116,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+GBR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,82.6699420738913,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+GBR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,83.2429544416085,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+IND,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,33.8139578818147,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+IND,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,35.3788972368389,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+IRL,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,63.2737009154127,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+IRL,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,64.3470379255585,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ITA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,69.5050010681153,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ITA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,69.6047535143071,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+JPN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,91.7164207898107,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+JPN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,92.1901718034531,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+KEN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,31.1895566421135,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+KEN,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,31.8937831721599,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+KOR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,81.2901063535619,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+KOR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,81.1682528469686,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+MEX,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,78.355984332992,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+MEX,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,79.7538805976118,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+MWI,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,16.1383746619001,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+MWI,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,17.268503531213,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NGA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,58.9611186427056,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NGA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,62.9755675573659,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NLD,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,93.8898028856479,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NLD,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,95.6396517079336,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NOR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,82.4935894878281,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NOR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,83.3293737928469,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NZL,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,83.804965871667,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+NZL,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,83.9370658833132,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+RWA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,22.9711026997362,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+RWA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,29.8849714294083,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+SWE,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,87.7088420242759,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+SWE,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,88.8559748346228,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+TUR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,88.6618152857124,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+TUR,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,89.3443122873887,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+UGA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,27.8369781799403,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+UGA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,31.2777698213557,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+USA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,80.1304793353594,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+USA,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,80.1247798047184,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ZAF,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,pre_pandemic,2019,63.4127255007908,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+ZAF,SP.URB.TOTL.IN.ZS,urban_pop_pct,% of total population,latest,2024,63.6917984858172,"World Bank, World Development Indicators",https://data.worldbank.org/indicator/SP.URB.TOTL.IN.ZS,2026-11-28
+AUS,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,16.1007065925773,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+AUS,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,14.0986639619808,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+AUT,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,7.74519365039325,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+AUT,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.32278424603578,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+BRA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,2.25869881785082,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+BRA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,2.31826466114939,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CAN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,16.190860373335,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CAN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,14.0072704088031,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CHE,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,4.47745146514166,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CHE,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,3.74568795220564,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CHN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,8.39147587098516,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+CHN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,9.31508933799393,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+DEU,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,8.38218043063623,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+DEU,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.94395663386317,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+DNK,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,5.17323991963432,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+DNK,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,4.2782054919933,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+EGY,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,2.20383858928624,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+EGY,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,2.50251380967098,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ESP,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,5.3981216422823,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ESP,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,4.50540688376633,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ETH,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.159693432847017,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ETH,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.146636636122491,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+FIN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,7.99426833424913,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+FIN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,5.53521221243539,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+FRA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,4.79214044818249,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+FRA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,4.00355772602595,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+GBR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,5.38832172660143,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+GBR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,4.22077337220883,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+IND,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,1.83688223212799,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+IND,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,2.17365173535787,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+IRL,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,7.30821291296457,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+IRL,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.03605774131313,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ITA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,5.56784056329278,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ITA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,5.07573834102673,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+JPN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,8.87456666113888,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+JPN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,7.84242057238933,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+KEN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.380387200105182,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+KEN,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.38344092060836,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+KOR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,12.6531894575046,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+KOR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,11.3622569893006,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+MEX,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,3.92542377851696,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+MEX,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,3.63738680384754,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+MWI,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.294726852321002,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+MWI,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.221419380007265,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NGA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.60197968413501,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NGA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.566917637661195,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NLD,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,9.10784361996519,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NLD,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.60188395966651,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NOR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,8.47933467666537,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NOR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,7.17830173255862,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NZL,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,7.49357181659055,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+NZL,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.01410207939509,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+RWA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.118588586832777,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+RWA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.162128792997641,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+SWE,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,3.8423518032643,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+SWE,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,3.57381645984766,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+TUR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,5.01913672458907,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+TUR,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,5.37926453268486,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+UGA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,0.1642944102063,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+UGA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,0.165048181856788,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+USA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,15.0439662080505,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+USA,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,13.6238622652793,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ZAF,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,pre_pandemic,2019,8.01412233375962,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
+ZAF,EN.GHG.CO2.PC.CE.AR5,co2_per_capita_t,t CO2e per capita,latest,2024,6.87684962627712,"World Bank, World Development Indicators (EDGAR)",https://data.worldbank.org/indicator/EN.GHG.CO2.PC.CE.AR5,2026-11-28
