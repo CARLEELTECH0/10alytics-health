@@ -1,0 +1,77 @@
+{
+  "_comment": "Published, non-country-specific reference constants. Each entry carries its citation in the 'source' and 'url' fields. These are NOT fetched from an API — they come from named published reports, and every one is a sensitivity parameter rather than a measured value for any country in the challenge dataset. See SOURCES.md.",
+
+  "bed_day_kgco2e_low_intensity": {
+    "value": 37.9,
+    "label": "GHG emissions per low-intensity inpatient bed-day",
+    "unit": "kgCO2e per bed-day",
+    "scope": "Consumables incl. food, equipment, medical gases, travel, energy, water, waste",
+    "source": "ERM for the Coalition for Sustainable Pharmaceuticals and Medical Devices (CSPM), 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.15",
+    "url": "https://networks.sustainablehealthcare.org.uk/sites/default/files/resources/4._Sustainable_Care_Pathways_Guidance_-_Inpatient_Bed_Day_Module_-_Oct_2015.pdf",
+    "year": 2015,
+    "basis": "Low-intensity (dependency Level 0-1) ward. Built from Addenbrooke's Hospital activity data, National Travel Survey 2013 and the ERIC estates database.",
+    "caveat": "UK 2013/14 activity data. Applied here as an indicative factor and reported as a sensitivity range, not as a measured footprint for any country in the dataset."
+  },
+
+  "bed_day_kgco2e_high_intensity": {
+    "value": 89.5,
+    "label": "GHG emissions per high-intensity inpatient bed-day",
+    "unit": "kgCO2e per bed-day",
+    "scope": "As above, with materially higher energy and equipment intensity",
+    "source": "ERM for CSPM, 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.16",
+    "url": "https://networks.sustainablehealthcare.org.uk/sites/default/files/resources/4._Sustainable_Care_Pathways_Guidance_-_Inpatient_Bed_Day_Module_-_Oct_2015.pdf",
+    "year": 2015,
+    "basis": "High-intensity (dependency Level 2-3, organ support) ward. Energy alone contributes ~68% of the footprint.",
+    "caveat": "Same provenance and caveats as the low-intensity factor. The high:low ratio of 2.36x is the defensible part of this pairing."
+  },
+
+  "bed_day_gbp_social_care_mental_health": {
+    "value": 430,
+    "label": "Financial cost of one adult mental health inpatient bed-day",
+    "unit": "GBP per bed-day",
+    "source": "Centre for Sustainable Healthcare, 'Protecting resources, promoting value: a doctor's guide to cutting waste in clinical care', Table 2",
+    "url": "https://networks.sustainablehealthcare.org.uk/sites/default/files/resources/Promoting%20value%20FINAL.pdf",
+    "year": 2014,
+    "note": "Cited as a worked example of a national average carrying BOTH a financial and an environmental cost. The paired environmental figure in the same source is 97 kgCO2e per bed-day."
+  },
+
+  "health_share_global_ghg_pct": {
+    "value": 4.4,
+    "label": "Health care share of global net greenhouse gas emissions",
+    "unit": "% of global net emissions",
+    "source": "Health Care Without Harm & Arup, 'Health Care's Climate Footprint: How the health sector contributes to the global climate crisis and opportunities for action', 2019",
+    "url": "https://noharm-global.org/sites/default/files/documents-files/5961/HealthCaresClimateFootprint_092319.pdf",
+    "year": 2019,
+    "basis": "2014 baseline. Used here purely as context for the scale of the sector's footprint."
+  },
+
+  "cost_per_bed_day_usd": {
+    "value": 800.0,
+    "label": "Modelling default: cost per inpatient bed-day",
+    "unit": "USD per bed-day",
+    "source": "Derived from OECD 'Health at a Glance' hospital care expenditure reporting, converted to USD and rounded",
+    "url": "https://www.oecd.org/health/health-at-a-glance/",
+    "year": 2023,
+    "caveat": "A modelling DEFAULT, not a measurement. Country-specific unit costs should be substituted where available. Flagged in the app as an adjustable parameter."
+  },
+
+  "icu_beds_share_of_total_pct": {
+    "value": 5.0,
+    "label": "Modelling default: ICU beds as a share of total hospital beds",
+    "unit": "% of total beds",
+    "source": "WHO, 'Surge capacity for the response to COVID-19' and national critical-care capacity reporting; typical range 3-8% of total beds",
+    "url": "https://www.who.int/publications/i/item/9789241516930",
+    "year": 2020,
+    "caveat": "CRITICAL ASSUMPTION. The challenge dataset reports total beds only. Every ICU bed count and every ICU-derived waste figure inherits this single assumption. Exposed as a slider in the application so the reader can test it."
+  },
+
+  "ghg_protocol_framework": {
+    "value": null,
+    "label": "Greenhouse gas accounting framework",
+    "unit": "n/a",
+    "source": "GHG Protocol Corporate Accounting and Reporting Standard",
+    "url": "https://ghgprotocol.org/corporate-standard",
+    "year": 2004,
+    "note": "Provides the Scope 1/2/3 logic used to argue that procurement and supply chain (Scope 3) is the largest omitted category in this dataset."
+  }
+}
