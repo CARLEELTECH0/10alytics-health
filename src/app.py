@@ -20,7 +20,9 @@ import streamlit as st
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import algorithms as algo          # noqa: E402
 import data as datalayer           # noqa: E402
+import inventory                   # noqa: E402
 import metrics                     # noqa: E402
+import network as netlayer         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -160,6 +162,244 @@ def _proof(b: dict) -> pd.DataFrame:
     return prooflayer.claims(get_con(), b)
 
 
+# --------------------------------------------------------------------------
+def page_live(b: dict) -> None:
+    """The product: what is about to be wasted tonight, and where it should go.
+
+    Three lanes, one board, each answering a question a duty manager actually
+    asks at 03:00 - can I rescue this stock, is there a bed, is there a
+    clinician. Every lane ends in a number the viewer can act on, and every
+    number is re-derivable from the supplied dataset or labelled as a fixture.
+    """
+    stock, radar, pairs = b["stock"], b["radar"], b["radar_pairs"]
+    docs = b["doctors"]
+    t, dt = stock["totals"], docs["totals"]
+
+    st.markdown("### Tonight, three things are wasted that do not have to be")
+    st.markdown(
+        "**Medicine** that expires on a shelf because the ward that needs it is "
+        "20 km away. **A bed** in a region next door while this one turns patients "
+        "away. **A clinician** who is off duty and 18 minutes from a full "
+        "emergency department. None of these is a shortage. Every one is a "
+        "*visibility* failure — and that is exactly the waste SDG 12 exists to stop."
+    )
+
+    live = st.session_state.setdefault("live", {})
+    c1, c2, c3, c4 = st.columns(4)
+    kpi(c1, "Medicine expiring ≤ 45 days", f"${t['at_risk_usd']:,.0f}",
+        f"{t['at_risk']} batches across {t['items']} items")
+    kpi(c2, "Rescuable before it dies", f"${t['rescuable_usd']:,.0f}",
+        f"{t['rescuable']} batches still have ≥ 7 days of shelf life")
+    kpi(c3, "Beds idle in a critical country", f"{int(radar['idle'].sum())}",
+        "regions in the supplied data's Idle band")
+    kpi(c4, "Off-duty cover matched", f"{dt['shifts_assigned']} shifts",
+        f"{dt['matched']} of {dt['requests']} requests filled")
+
+    if live.get("booked"):
+        st.success(
+            f"**{live['booked']:,} transfers booked.** "
+            f"${live['value']:,.0f} of medicine moved to a region that will use it, "
+            f"{live['shifts']} clinician shifts covered, {live['beds']} idle beds "
+            f"opened to transfer. Nothing here was bought or built."
+        )
+
+    tab_med, tab_bed, tab_doc, tab_search, tab_road = st.tabs(
+        ["💊 Rescue board", "🛏️ Bed radar", "🩺 Doctor surge",
+         "🔍 Find a medicine", "🚁 Phase 2"])
+
+    # ---------------------------------------------------------------- meds --
+    with tab_med:
+        st.markdown("#### Rescue board — expiring stock routed to the region that needs it")
+        st.caption(
+            "A batch is **stranded** when its own facility cannot consume it before "
+            "expiry. Calendar expiry is irrelevant: a 200-day batch in a clinic that "
+            "moves two a week is the real emergency. Destinations are ranked by "
+            "`level_z + surge_z` in the batch's own clinical family — need, plus change "
+            "in need — never by a generic 'busy hospital' score."
+        )
+        m = stock["matches"]
+        if m.empty:
+            st.info("No rescuable batch has a qualifying destination.")
+        else:
+            shown = m.head(14).copy()
+            shown["value"] = shown["stranded_usd"].map(lambda v: f"${v:,.0f}")
+            shown["shelf life"] = shown["days_to_expiry"].map(lambda d: f"{d} d")
+            shown = shown.rename(columns={
+                "item": "medicine", "from_region": "held at",
+                "to_region": "send to", "stranded_qty": "units",
+                "dest_pull_z": "need score", "route": "why",
+            })[["medicine", "held at", "send to", "units", "shelf life",
+                "value", "need score", "why"]]
+            st.dataframe(shown, hide_index=True, width="stretch")
+            a, bb, cc = st.columns([1.1, 1.1, 2.2])
+            if a.button(f"Book all {len(m)} transfers", type="primary",
+                        key="book_stock"):
+                live.update(booked=len(m) + len(docs["matches"]),
+                            value=t["matched_usd"],
+                            shifts=dt["shifts_assigned"],
+                            beds=int(radar.loc[radar["idle"], "beds_free"].sum()))
+                st.rerun()
+            bb.metric("value rescued", f"${t['matched_usd']:,.0f}")
+            cc.metric("routes", f"{t['same_country']} same country · "
+                                f"{t['cross_border']} cross-border")
+            st.caption(
+                "The ledger is a fixture: the challenge pack ships no inventory, "
+                "batch or expiry columns. The engine is real code over the real 212 "
+                "regions and their real clinical profiles — swap the feed, keep the "
+                "engine.")
+        foot()
+
+    # ----------------------------------------------------------------- beds --
+    with tab_bed:
+        st.markdown("#### Bed radar — critical regions, and where the spare beds are")
+        st.caption(
+            "Same coverage-gap definition as the evidence page, so the console and "
+            "the charge sheet can never disagree. A pair is only shown as "
+            "**domestically resolvable** when the critical region's own country owns "
+            "an idle region to send the patient to."
+        )
+        resolvable = int(pairs["resolvable_domestically"].sum()) if not pairs.empty else 0
+        if resolvable == 0:
+            st.warning(
+                f"**{int(radar['full'].sum())} critical regions, "
+                f"{int(radar['idle'].sum())} idle regions, "
+                f"{resolvable} countries holding both.** No critical region can be "
+                "fixed by a transfer inside its own border. That is why the plan is a "
+                "cross-border movement of capacity, not a building programme.")
+        pp = pairs.copy()
+        if not pp.empty:
+            pp["gap"] = pp["from_gap"].map(lambda v: f"{v:.0f}")
+            pp["spare beds"] = pp["beds_free"].map(
+                lambda v: "—" if v == 0 else f"{v:,}")
+            st.dataframe(
+                pp.rename(columns={
+                    "from_region": "critical region", "from_country": "country",
+                    "to_region": "idle region available", "gap": "gap (0-100)",
+                })[["critical region", "country", "gap (0-100)",
+                    "idle region available", "spare beds"]],
+                hide_index=True, width="stretch")
+        st.markdown("##### Idle capacity, ranked")
+        idle = radar[radar["idle"]].nsmallest(10, "coverage_gap")
+        st.dataframe(
+            idle[["system_name", "country_name", "coverage_gap", "beds_free",
+                  "beds_per_1000", "clinicians_per_1000"]].rename(columns={
+                "system_name": "region", "country_name": "country",
+                "coverage_gap": "gap", "beds_free": "beds free",
+                "beds_per_1000": "beds / 1,000",
+                "clinicians_per_1000": "clinicians / 1,000"}).round(2),
+            hide_index=True, width="stretch")
+        foot()
+
+    # -------------------------------------------------------------- doctors --
+    with tab_doc:
+        st.markdown("#### Doctor surge — off-duty cover, and how far it actually reaches")
+        st.caption(
+            "The clinicians already exist: the supplied `doctors_per_1000` sizes the "
+            "roster. So this lane is never about *people*, it is about *reach*. "
+            "Travel is linear in the gap between two regions' positions in their own "
+            "country's ordering — the only spatial fact the pack contains."
+        )
+        radius = st.slider("Travel radius (minutes)", 10, 60, 20, step=5,
+                           key="doctor_radius")
+        curve = docs["curve"]
+        row = curve[curve["radius_min"] <= radius].iloc[-1]
+        # Scope the pool to the countries that actually have an open request.
+        # The global establishment is real but meaningless to a duty manager:
+        # the number that decides the shift is how many are inside the ring.
+        live_iso = set(docs["requests"]["iso3"])
+        pool = docs["roster"][docs["roster"]["iso3"].isin(live_iso)]
+        reach = int(pool["shifts_available"].sum())
+        d1, d2, d3 = st.columns(3)
+        d1.metric("requests in the queue", int(row["requests_total"]))
+        d2.metric("shifts needed", int(row["shifts_needed"]))
+        d3.metric(f"shifts filled at {radius} min", int(row["shifts_filled"]),
+                  f"{row['cover_pct']:.0f}% of need")
+        st.caption(
+            f"The roster holds **{reach:,} callable shifts** across the "
+            f"**{len(live_iso)} countries with an open request** — sized from the "
+            "supplied `doctors_per_1000` × regional population, not invented. "
+            "Drag the radius and watch that pool go from unusable to sufficient.")
+        fig = px.line(curve, x="radius_min", y="cover_pct", markers=True,
+                      labels={"radius_min": "travel radius (minutes)",
+                              "cover_pct": "share of need covered (%)"})
+        fig.update_layout(height=260, margin=dict(l=0, r=0, t=10, b=0),
+                          yaxis_range=[0, 105])
+        st.plotly_chart(fig, width="stretch")
+        st.info(
+            "**The whole network flips between 15 and 20 minutes.** At a 15-minute "
+            "radius nobody is reachable; at 20 every request is filled by a clinician "
+            "in the next region. The constraint is not headcount — it is the travel "
+            "ring you are willing to draw.")
+        req = docs["requests"][["system_name", "specialty", "pull_z",
+                                "icu_occupancy_pct", "shifts_needed"]]
+        st.markdown("##### Open requests")
+        st.dataframe(req.rename(columns={
+            "system_name": "region", "specialty": "specialty needed",
+            "pull_z": "need score", "icu_occupancy_pct": "ICU %",
+            "shifts_needed": "shifts needed"}).round(2),
+            hide_index=True, width="stretch")
+        st.markdown("##### Matches")
+        st.dataframe(docs["matches"].rename(columns={
+            "request_region": "region", "specialty_needed": "needs",
+            "source_region": "clinician comes from", "travel_min": "minutes",
+            "shifts_assigned": "shifts", "fit": "fit"}),
+            hide_index=True, width="stretch")
+        foot()
+
+    # --------------------------------------------------------------- search --
+    with tab_search:
+        st.markdown("#### Find a medicine — ranked by which one dies first")
+        st.caption(
+            "The nurse's question is 'who has this near me'. The answer is ordered "
+            "by soonest expiry, because the stock you rescue first is the stock that "
+            "expires first — not the biggest pile. Already-expired batches are held "
+            "back: they can only be disposed of, not rescued.")
+        qa, qb = st.columns([3, 1.15])
+        q = qa.text_input("Medicine or item", value="",
+                          placeholder="e.g. insulin, amoxicillin, oxygen")
+        show_exp = qb.checkbox("Include expired", value=False,
+                               help="Show the disposal view — batches past expiry.")
+        led = b["stock"]["risk"]
+        res = inventory.search_stock(led, q, limit=15, include_expired=show_exp)
+        if res.empty:
+            st.warning("Nothing matches that search.")
+        else:
+            show = res[["item", "system_name", "country_name", "qty",
+                        "daily_use", "days_to_expiry", "risk_band"]].copy()
+            show["cover"] = (show["qty"] / show["daily_use"].clip(lower=0.01))
+            show = show.rename(columns={
+                "item": "medicine", "system_name": "region",
+                "country_name": "country", "qty": "on hand",
+                "daily_use": "used / day", "days_to_expiry": "days left",
+                "risk_band": "status", "cover": "days of cover"}).round(1)
+            st.dataframe(show, hide_index=True, width="stretch")
+            if not show_exp:
+                st.caption(
+                    "**Days of cover** is stock ÷ daily use. A batch can have 200 "
+                    "days of cover and 12 days left — that is precisely a stranded "
+                    "batch, and the rescue board is what moves it.")
+        foot()
+
+    # ------------------------------------------------------------- roadmap --
+    with tab_road:
+        st.markdown("#### Phase 2 — autonomous delivery, once the match exists")
+        st.caption(
+            "Deliberately last. A drone is a courier; it cannot decide what to send. "
+            "The hard part — the expiry-versus-demand match — is already running above. "
+            "This is the last mile, and it is a roadmap, not a claim.")
+        r1, r2, r3 = st.columns(3)
+        r1.markdown("**Today**\n\nMatch made. Transfer booked. Human drives it.")
+        r2.markdown("**Phase 2**\n\nCold-chain drone picks up the flagged batch "
+                    "and flies the 18-minute ring the doctor lane already measures.")
+        r3.markdown("**Phase 3**\n\nClosed loop: the drone's delivery confirms the "
+                    "match, and the scanner re-ranks the remaining shelf life.")
+        st.markdown(
+            "> The 18-minute number on the doctor lane is the same ring a drone "
+            "would have to beat. That is why the roadmap is credible: the constraint "
+            "is already measured, not asserted.")
+        foot()
+
+
 def page_proof(b: dict) -> None:
     """The exhibit: the supplied dataset, read as evidence that SDG 12 fails.
 
@@ -210,8 +450,8 @@ def page_proof(b: dict) -> None:
 
     c1, c2, _ = st.columns([1.2, 1.2, 1.6])
     c1.button("What to do about it  \u2192", type="primary",
-              on_click=_go, args=("The decision",))
-    c2.button("See the operating plan", on_click=_go, args=("Operations console",))
+              on_click=_go, args=("The plan",))
+    c2.button("See the operating plan", on_click=_go, args=("Operations",))
 
     with st.expander("Reproduce every number on this page"):
         st.caption("Each row is one query against the supplied CSVs. "
@@ -814,18 +1054,20 @@ def page_method(b: dict) -> None:
 
 def main() -> None:
     st.title("MEDINE")
-    st.markdown("**Prevent healthcare waste instead of measuring it.**")
-    st.caption("MEDINE \u00b7 Predictive Healthcare Liquidity & Dispatch Network \u00b7 capacity, "
-               "supplies and waste \u00b7 SDG 12 & 3 \u00b7 32 countries, 212 regions \u00b7 synthetic challenge data")
+    st.markdown("**Catch the waste before it happens — then move it to where it is needed.**")
+    st.caption("MEDINE \u00b7 Predictive Healthcare Liquidity & Dispatch Network \u00b7 "
+               "capacity, supplies and waste \u00b7 SDG 12 & 3 \u00b7 32 countries, 212 regions "
+               "\u00b7 synthetic challenge data")
 
     b = load_bundle()
 
     with st.sidebar:
         st.markdown("### MEDINE")
         page = st.radio("Go to", [
-            "The failure",
-            "The decision",
-            "Operations console",
+            "Live board",
+            "The evidence",
+            "The plan",
+            "Operations",
             "Capacity & shock",
             "Supply & procurement",
             "Waste & environment",
@@ -833,15 +1075,16 @@ def main() -> None:
             "Method & sources",
         ], label_visibility="collapsed", key="nav")
         st.divider()
-        st.caption("Every other dashboard shows what is already wasted. "
+        st.caption("Every other dashboard shows you what is already wasted. "
                    "MEDINE shows what is *about* to be wasted, and where to send it.")
         st.divider()
         st.caption(FOOTER)
 
     {
-        "The failure": page_proof,
-        "The decision": page_decision,
-        "Operations console": page_console,
+        "Live board": page_live,
+        "The evidence": page_proof,
+        "The plan": page_decision,
+        "Operations": page_console,
         "Capacity & shock": page_capacity,
         "Supply & procurement": page_supply,
         "Waste & environment": page_waste,

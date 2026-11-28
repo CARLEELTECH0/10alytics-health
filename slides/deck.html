@@ -51,6 +51,10 @@
   .nav{position:absolute;right:7vw;bottom:3.2vh;color:var(--dim);font-size:12px}
   .progress{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0;transition:width .25s}
   .split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  .ev{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:13px 16px}
+  .ev b{font-size:clamp(13px,1.2vw,17px);display:block;margin:.3em 0}
+  .evn{font-size:clamp(18px,1.9vw,27px);font-weight:800;color:var(--accent);letter-spacing:-.01em;line-height:1.15}
+  .evs{font-size:clamp(10px,.88vw,12.5px);color:var(--dim);line-height:1.45;margin-top:.35em}
   @media(max-width:820px){.g4,.g3,.g2,.split{grid-template-columns:1fr}}
   code{background:#0e1730;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
     font-size:.92em;color:var(--accent2)}
@@ -85,18 +89,53 @@
     <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>github.com/CARLEELTECH0/10alytics-health</span></div>
   </section>
 
-  <!-- 2 PROBLEM -->
+  <!-- 2 THE VERDICT -->
   <section class="slide center">
-    <h3>The scenario</h3>
-    <h2>A regional health authority leaves the pandemic with a board asking one question</h2>
-    <div class="big-q" style="margin-top:2vh">“Why are we still behind — and what do we do about it?”</div>
-    <div class="grid g3" style="margin-top:5vh">
-      <div class="card"><div class="kpi">32</div><div class="lbl">countries</div></div>
-      <div class="card"><div class="kpi">212</div><div class="lbl">fictional regions</div></div>
-      <div class="card"><div class="kpi">28</div><div class="lbl">quarters · 2018–2024</div></div>
+    <h3>The verdict</h3>
+    <h2>Your dataset already proves SDG 12 is failing</h2>
+    <p class="dim" style="margin:0 0 2.2vh">Six statistics the supplied columns exist to reveal. Every one is
+       re-derivable from the file and column named beneath it. None of them is our model.</p>
+    <div class="grid g3">
+      <div class="ev">
+        <div class="lbl">SDG 12.7 · procurement</div><b>Money does not buy outcomes</b>
+        <div class="evn">r = −0.049</div>
+        <div class="evs">0.2% of readmission variation across 5,936 country-quarters.
+          <code>spend_per_capita × readmission_30d</code></div>
+      </div>
+      <div class="ev">
+        <div class="lbl">SDG 12.2 · resource use</div><b>Capacity is in the wrong place</b>
+        <div class="evn">52 / 57 / 0</div>
+        <div class="evs">regions critical, regions idle, countries holding both.
+          <code>health_system.csv</code></div>
+      </div>
+      <div class="ev">
+        <div class="lbl">SDG 12.7 · procurement</div><b>Bought, never delivered</b>
+        <div class="evn">23 of 32</div>
+        <div class="evs">countries still carry a backlog; median <b>+3.23 weeks</b> above their own
+          pre-pandemic wait. <code>elective_wait_weeks</code></div>
+      </div>
+      <div class="ev">
+        <div class="lbl">SDG 12.7 · procurement</div><b>Workforce consumed faster than produced</b>
+        <div class="evn">58.1 → 63.7</div>
+        <div class="evs">burnout while vacancy rose 6.77 → 7.99%; r(vacancy, burnout) = +0.58.
+          <code>workforce.csv</code></div>
+      </div>
+      <div class="ev">
+        <div class="lbl">SDG 12.7 · procurement</div><b>One shock, thirty-two failures</b>
+        <div class="evn">11.1 pt spread</div>
+        <div class="evs">left over after an identical −10.72 pt pandemic shock hit every country.
+          <code>ed_4hr_pct</code></div>
+      </div>
+      <div class="ev">
+        <div class="lbl">SDG 12.5 · waste prevention</div><b>The annual bill for wasted care</b>
+        <div class="evn">791M bed-days</div>
+        <div class="evs">$632bn and 30–70.8 Mt CO2e a year. Modelled from readmission, length of stay
+          and ICU overcapacity.</div>
+      </div>
     </div>
-    <p class="dim" style="margin-top:3vh">The data proves the damage. It does not answer the question. Neither does a chart.</p>
-    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>2 / 12</span></div>
+    <p style="margin:2.6vh 0 0">Not one of these six is a <b>shortage</b>. All six are <b class="accent">allocation</b>
+       failures — which is precisely the waste SDG 12 exists to stop.</p>
+    <div class="foot"><span>Synthetic challenge data — every claim cites its file and column</span><span>2 / 12</span></div>
   </section>
 
   <!-- 3 INSIGHT -->
@@ -271,7 +310,7 @@
       <span class="accent">turned into a decision.</span></h1>
     <div class="row" style="margin-top:3vh">
       <div class="card" style="flex:1;min-width:220px">
-        <div class="lbl">Live demo</div><p>Streamlit app — 6 pages</p>
+        <div class="lbl">Live demo</div><p>Streamlit app — 8 pages</p>
         <div class="lbl" style="margin-top:12px">Report</div><p><code>docs/REPORT.md</code></p>
       </div>
       <div class="card" style="flex:1;min-width:220px">

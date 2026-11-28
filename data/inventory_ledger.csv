@@ -1,0 +1,968 @@
+batch_id,item,family,unit,unit_usd,system_id,system_name,country_name,iso3,income_group,qty,daily_use,expiry_date
+B003-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,3,United Kingdom Region 03,United Kingdom,GBR,High income,512,6.47,2027-03-06
+B003-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,3,United Kingdom Region 03,United Kingdom,GBR,High income,804,3.43,2027-01-12
+B003-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,3,United Kingdom Region 03,United Kingdom,GBR,High income,2401,11.65,2027-02-24
+B003-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,3,United Kingdom Region 03,United Kingdom,GBR,High income,824,8.75,2026-12-26
+B003-MET-04,Metformin 500mg,diabetes,tablet,0.03,3,United Kingdom Region 03,United Kingdom,GBR,High income,1294,8.63,2027-01-24
+B003-ORA-14,Oral rehydration salts,universal,sachet,0.07,3,United Kingdom Region 03,United Kingdom,GBR,High income,616,7.38,2027-02-24
+B010-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,10,United Kingdom Region 10,United Kingdom,GBR,High income,196,1.09,2026-12-17
+B010-ORA-14,Oral rehydration salts,universal,sachet,0.07,10,United Kingdom Region 10,United Kingdom,GBR,High income,2109,32.64,2027-01-04
+B010-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,10,United Kingdom Region 10,United Kingdom,GBR,High income,1338,11.92,2027-03-05
+B010-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,10,United Kingdom Region 10,United Kingdom,GBR,High income,1837,8.5,2027-05-03
+B013-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,13,Ireland Region 01,Ireland,IRL,High income,3796,17.06,2027-05-26
+B013-PAR-13,Paracetamol 500mg,universal,tablet,0.01,13,Ireland Region 01,Ireland,IRL,High income,657,3.97,2027-03-12
+B013-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,13,Ireland Region 01,Ireland,IRL,High income,540,10.57,2027-05-20
+B014-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,14,Ireland Region 02,Ireland,IRL,High income,934,24.08,2027-04-30
+B014-PAR-13,Paracetamol 500mg,universal,tablet,0.01,14,Ireland Region 02,Ireland,IRL,High income,1341,9.96,2027-03-04
+B014-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,14,Ireland Region 02,Ireland,IRL,High income,424,1.8,2027-02-18
+B018-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,18,Ireland Region 06,Ireland,IRL,High income,748,4.62,2026-12-11
+B018-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,18,Ireland Region 06,Ireland,IRL,High income,567,2.82,2027-01-22
+B018-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,18,Ireland Region 06,Ireland,IRL,High income,689,4.47,2026-11-16
+B018-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,18,Ireland Region 06,Ireland,IRL,High income,1388,6.22,2027-05-08
+B018-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,18,Ireland Region 06,Ireland,IRL,High income,409,2.12,2027-06-25
+B025-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,25,France Region 05,France,FRA,High income,185,1.21,2027-04-15
+B025-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,25,France Region 05,France,FRA,High income,97,1.61,2027-06-17
+B025-PAR-13,Paracetamol 500mg,universal,tablet,0.01,25,France Region 05,France,FRA,High income,2236,40.92,2027-03-22
+B025-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,25,France Region 05,France,FRA,High income,587,4.9,2027-05-23
+B028-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,28,France Region 08,France,FRA,High income,527,8.14,2026-12-09
+B028-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,28,France Region 08,France,FRA,High income,715,4.59,2026-12-28
+B028-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,28,France Region 08,France,FRA,High income,261,1.1,2027-06-12
+B028-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,28,France Region 08,France,FRA,High income,1723,13.24,2027-01-05
+B028-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,28,France Region 08,France,FRA,High income,1028,8.06,2027-06-06
+B028-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,28,France Region 08,France,FRA,High income,664,18.07,2027-01-14
+B030-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,30,Germany Region 02,Germany,DEU,High income,279,1.79,2027-05-20
+B030-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,30,Germany Region 02,Germany,DEU,High income,2283,12.72,2027-05-04
+B030-ORA-14,Oral rehydration salts,universal,sachet,0.07,30,Germany Region 02,Germany,DEU,High income,999,6.05,2027-04-14
+B030-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,30,Germany Region 02,Germany,DEU,High income,1460,13.47,2027-06-19
+B030-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,30,Germany Region 02,Germany,DEU,High income,715,5.2,2026-12-17
+B030-OND-10,Ondansetron 4mg,cancer,tablet,0.19,30,Germany Region 02,Germany,DEU,High income,1486,6.79,2027-05-18
+B031-ORA-14,Oral rehydration salts,universal,sachet,0.07,31,Germany Region 03,Germany,DEU,High income,770,9.31,2027-03-01
+B031-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,31,Germany Region 03,Germany,DEU,High income,564,2.87,2027-02-09
+B031-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,31,Germany Region 03,Germany,DEU,High income,1125,10.43,2027-03-11
+B031-OND-10,Ondansetron 4mg,cancer,tablet,0.19,31,Germany Region 03,Germany,DEU,High income,3540,18.62,2026-12-29
+B031-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,31,Germany Region 03,Germany,DEU,High income,766,15.2,2026-12-29
+B033-ORA-14,Oral rehydration salts,universal,sachet,0.07,33,Germany Region 05,Germany,DEU,High income,733,3.37,2027-01-31
+B033-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,33,Germany Region 05,Germany,DEU,High income,743,5.15,2027-03-03
+B033-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,33,Germany Region 05,Germany,DEU,High income,1063,6.44,2027-02-20
+B033-OND-10,Ondansetron 4mg,cancer,tablet,0.19,33,Germany Region 05,Germany,DEU,High income,3526,15.76,2026-12-26
+B037-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,37,Netherlands Region 01,Netherlands,NLD,High income,257,9.93,2027-02-16
+B037-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,37,Netherlands Region 01,Netherlands,NLD,High income,274,3.12,2026-12-07
+B037-OND-10,Ondansetron 4mg,cancer,tablet,0.19,37,Netherlands Region 01,Netherlands,NLD,High income,2869,70.7,2027-06-09
+B037-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,37,Netherlands Region 01,Netherlands,NLD,High income,276,2.16,2027-05-23
+B037-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,37,Netherlands Region 01,Netherlands,NLD,High income,101,0.91,2026-12-16
+B038-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,38,Netherlands Region 02,Netherlands,NLD,High income,554,2.67,2026-12-08
+B038-OND-10,Ondansetron 4mg,cancer,tablet,0.19,38,Netherlands Region 02,Netherlands,NLD,High income,3616,35.12,2027-05-13
+B038-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,38,Netherlands Region 02,Netherlands,NLD,High income,299,2.52,2027-03-13
+B038-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,38,Netherlands Region 02,Netherlands,NLD,High income,118,6.17,2027-04-16
+B038-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,38,Netherlands Region 02,Netherlands,NLD,High income,741,3.29,2027-03-28
+B042-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,42,Netherlands Region 06,Netherlands,NLD,High income,1953,24.27,2027-01-03
+B042-ORA-14,Oral rehydration salts,universal,sachet,0.07,42,Netherlands Region 06,Netherlands,NLD,High income,1050,4.75,2027-04-28
+B042-MET-04,Metformin 500mg,diabetes,tablet,0.03,42,Netherlands Region 06,Netherlands,NLD,High income,234,1.74,2027-02-03
+B042-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,42,Netherlands Region 06,Netherlands,NLD,High income,320,1.54,2027-02-09
+B042-PAR-13,Paracetamol 500mg,universal,tablet,0.01,42,Netherlands Region 06,Netherlands,NLD,High income,1396,7.26,2027-02-01
+B042-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,42,Netherlands Region 06,Netherlands,NLD,High income,313,5.63,2027-04-22
+B045-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,45,Austria Region 01,Austria,AUT,High income,1130,6.49,2027-04-27
+B045-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,45,Austria Region 01,Austria,AUT,High income,3422,44.62,2026-12-13
+B045-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,45,Austria Region 01,Austria,AUT,High income,4406,23.81,2027-05-18
+B047-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,47,Austria Region 03,Austria,AUT,High income,611,2.88,2027-05-09
+B047-PAR-13,Paracetamol 500mg,universal,tablet,0.01,47,Austria Region 03,Austria,AUT,High income,1704,7.74,2027-06-20
+B047-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,47,Austria Region 03,Austria,AUT,High income,884,4.24,2026-12-02
+B047-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,47,Austria Region 03,Austria,AUT,High income,611,3.84,2026-11-17
+B047-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,47,Austria Region 03,Austria,AUT,High income,261,1.14,2027-01-04
+B047-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,47,Austria Region 03,Austria,AUT,High income,675,4.2,2027-03-30
+B050-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,50,Austria Region 06,Austria,AUT,High income,590,7.61,2027-02-04
+B050-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,50,Austria Region 06,Austria,AUT,High income,641,4.83,2027-06-17
+B050-ORA-14,Oral rehydration salts,universal,sachet,0.07,50,Austria Region 06,Austria,AUT,High income,2155,12.71,2027-01-19
+B050-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,50,Austria Region 06,Austria,AUT,High income,426,17.93,2027-03-19
+B050-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,50,Austria Region 06,Austria,AUT,High income,1224,7.83,2027-06-23
+B057-PAR-13,Paracetamol 500mg,universal,tablet,0.01,57,Switzerland Region 05,Switzerland,CHE,High income,4190,26.45,2027-03-24
+B057-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,57,Switzerland Region 05,Switzerland,CHE,High income,130,0.9,2027-01-31
+B057-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,57,Switzerland Region 05,Switzerland,CHE,High income,388,2.07,2026-11-29
+B060-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,60,Switzerland Region 08,Switzerland,CHE,High income,841,3.68,2026-12-14
+B060-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,60,Switzerland Region 08,Switzerland,CHE,High income,258,5.07,2026-12-15
+B060-PAR-13,Paracetamol 500mg,universal,tablet,0.01,60,Switzerland Region 08,Switzerland,CHE,High income,1436,26.14,2027-02-03
+B060-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,60,Switzerland Region 08,Switzerland,CHE,High income,556,13.37,2027-04-27
+B060-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,60,Switzerland Region 08,Switzerland,CHE,High income,1848,43.17,2026-11-17
+B060-ORA-14,Oral rehydration salts,universal,sachet,0.07,60,Switzerland Region 08,Switzerland,CHE,High income,3411,128.09,2027-04-20
+B064-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,64,Sweden Region 04,Sweden,SWE,High income,935,11.97,2026-12-05
+B064-ORA-14,Oral rehydration salts,universal,sachet,0.07,64,Sweden Region 04,Sweden,SWE,High income,704,8.12,2027-05-06
+B064-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,64,Sweden Region 04,Sweden,SWE,High income,818,3.44,2027-01-29
+B075-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,75,Norway Region 07,Norway,NOR,High income,1237,9.74,2027-06-19
+B075-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,75,Norway Region 07,Norway,NOR,High income,407,1.89,2027-06-18
+B075-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,75,Norway Region 07,Norway,NOR,High income,704,3.85,2027-06-12
+B075-OND-10,Ondansetron 4mg,cancer,tablet,0.19,75,Norway Region 07,Norway,NOR,High income,4013,67.07,2027-01-17
+B075-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,75,Norway Region 07,Norway,NOR,High income,722,3.81,2026-12-07
+B093-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,93,Spain Region 01,Spain,ESP,High income,1198,6.65,2027-04-17
+B093-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,93,Spain Region 01,Spain,ESP,High income,2012,39.47,2027-05-15
+B093-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,93,Spain Region 01,Spain,ESP,High income,1488,9.87,2027-05-02
+B093-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,93,Spain Region 01,Spain,ESP,High income,466,3.47,2027-03-17
+B093-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,93,Spain Region 01,Spain,ESP,High income,601,3.76,2027-05-18
+B093-MET-04,Metformin 500mg,diabetes,tablet,0.03,93,Spain Region 01,Spain,ESP,High income,321,1.88,2027-06-01
+B097-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,97,Spain Region 05,Spain,ESP,High income,966,6.49,2027-01-07
+B097-OND-10,Ondansetron 4mg,cancer,tablet,0.19,97,Spain Region 05,Spain,ESP,High income,2863,23.72,2027-03-10
+B097-MET-04,Metformin 500mg,diabetes,tablet,0.03,97,Spain Region 05,Spain,ESP,High income,381,1.91,2027-01-09
+B097-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,97,Spain Region 05,Spain,ESP,High income,1541,15.72,2027-03-25
+B097-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,97,Spain Region 05,Spain,ESP,High income,3832,115.08,2027-03-22
+B097-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,97,Spain Region 05,Spain,ESP,High income,1384,7.2,2027-06-06
+B102-ORA-14,Oral rehydration salts,universal,sachet,0.07,102,Italy Region 02,Italy,ITA,High income,1703,12.86,2027-06-04
+B102-MET-04,Metformin 500mg,diabetes,tablet,0.03,102,Italy Region 02,Italy,ITA,High income,1275,19.41,2026-12-02
+B102-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,102,Italy Region 02,Italy,ITA,High income,611,4.13,2027-06-21
+B102-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,102,Italy Region 02,Italy,ITA,High income,195,4.17,2027-06-19
+B102-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,102,Italy Region 02,Italy,ITA,High income,449,2.06,2027-01-29
+B102-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,102,Italy Region 02,Italy,ITA,High income,563,2.88,2027-04-21
+B103-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,103,Italy Region 03,Italy,ITA,High income,511,23.45,2027-05-24
+B103-PAR-13,Paracetamol 500mg,universal,tablet,0.01,103,Italy Region 03,Italy,ITA,High income,706,5.23,2027-06-19
+B103-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,103,Italy Region 03,Italy,ITA,High income,1654,7.27,2027-03-06
+B103-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,103,Italy Region 03,Italy,ITA,High income,512,16.82,2027-01-26
+B103-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,103,Italy Region 03,Italy,ITA,High income,404,23.16,2027-01-15
+B103-MET-04,Metformin 500mg,diabetes,tablet,0.03,103,Italy Region 03,Italy,ITA,High income,149,0.72,2027-02-12
+B106-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,106,Italy Region 06,Italy,ITA,High income,975,4.98,2027-02-01
+B106-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,106,Italy Region 06,Italy,ITA,High income,695,6.6,2027-04-17
+B106-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,106,Italy Region 06,Italy,ITA,High income,701,5.76,2027-02-02
+B106-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,106,Italy Region 06,Italy,ITA,High income,760,5.6,2027-02-10
+B112-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,112,United States Region 04,United States,USA,High income,1205,15.17,2027-02-17
+B112-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,112,United States Region 04,United States,USA,High income,139,1.21,2026-12-02
+B112-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,112,United States Region 04,United States,USA,High income,134,1.39,2026-12-18
+B112-MET-04,Metformin 500mg,diabetes,tablet,0.03,112,United States Region 04,United States,USA,High income,254,5.54,2027-04-10
+B117-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,117,United States Region 09,United States,USA,High income,542,3.44,2026-12-30
+B117-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,117,United States Region 09,United States,USA,High income,1577,7.12,2027-05-22
+B117-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,117,United States Region 09,United States,USA,High income,1601,8.38,2027-06-23
+B117-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,117,United States Region 09,United States,USA,High income,849,4.32,2027-03-11
+B122-MET-04,Metformin 500mg,diabetes,tablet,0.03,122,Canada Region 02,Canada,CAN,High income,1982,18.41,2027-04-06
+B122-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,122,Canada Region 02,Canada,CAN,High income,871,4.57,2026-12-09
+B122-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,122,Canada Region 02,Canada,CAN,High income,243,2.9,2027-03-27
+B122-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,122,Canada Region 02,Canada,CAN,High income,850,19.0,2026-12-11
+B123-MET-04,Metformin 500mg,diabetes,tablet,0.03,123,Canada Region 03,Canada,CAN,High income,1677,12.1,2027-01-25
+B123-PAR-13,Paracetamol 500mg,universal,tablet,0.01,123,Canada Region 03,Canada,CAN,High income,863,18.96,2027-05-04
+B123-OND-10,Ondansetron 4mg,cancer,tablet,0.19,123,Canada Region 03,Canada,CAN,High income,5997,38.03,2027-03-22
+B123-ORA-14,Oral rehydration salts,universal,sachet,0.07,123,Canada Region 03,Canada,CAN,High income,2153,30.68,2027-05-18
+B135-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,135,Australia Region 07,Australia,AUS,High income,608,13.57,2027-02-15
+B135-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,135,Australia Region 07,Australia,AUS,High income,406,8.52,2027-05-20
+B135-OND-10,Ondansetron 4mg,cancer,tablet,0.19,135,Australia Region 07,Australia,AUS,High income,1104,6.01,2027-06-10
+B135-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,135,Australia Region 07,Australia,AUS,High income,1642,8.57,2027-04-11
+B135-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,135,Australia Region 07,Australia,AUS,High income,218,2.7,2027-01-01
+B138-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,138,New Zealand Region 02,New Zealand,NZL,High income,335,2.05,2027-05-17
+B138-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,138,New Zealand Region 02,New Zealand,NZL,High income,176,0.96,2026-12-04
+B138-OND-10,Ondansetron 4mg,cancer,tablet,0.19,138,New Zealand Region 02,New Zealand,NZL,High income,1543,28.99,2027-01-09
+B138-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,138,New Zealand Region 02,New Zealand,NZL,High income,299,2.24,2027-04-09
+B143-ORA-14,Oral rehydration salts,universal,sachet,0.07,143,New Zealand Region 07,New Zealand,NZL,High income,2311,12.61,2027-02-04
+B143-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,143,New Zealand Region 07,New Zealand,NZL,High income,605,2.69,2027-03-29
+B143-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,143,New Zealand Region 07,New Zealand,NZL,High income,357,4.42,2027-03-14
+B144-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,144,New Zealand Region 08,New Zealand,NZL,High income,958,10.28,2027-04-13
+B144-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,144,New Zealand Region 08,New Zealand,NZL,High income,443,6.71,2026-11-17
+B144-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,144,New Zealand Region 08,New Zealand,NZL,High income,740,3.22,2027-05-24
+B149-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,149,Japan Region 05,Japan,JPN,High income,1150,15.89,2027-04-02
+B149-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,149,Japan Region 05,Japan,JPN,High income,764,8.99,2027-05-31
+B149-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,149,Japan Region 05,Japan,JPN,High income,2300,20.78,2027-03-28
+B149-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,149,Japan Region 05,Japan,JPN,High income,774,8.73,2026-12-24
+B149-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,149,Japan Region 05,Japan,JPN,High income,668,14.07,2027-04-06
+B149-OND-10,Ondansetron 4mg,cancer,tablet,0.19,149,Japan Region 05,Japan,JPN,High income,1051,10.35,2027-03-02
+B154-OND-10,Ondansetron 4mg,cancer,tablet,0.19,154,South Korea Region 02,South Korea,KOR,High income,1197,7.79,2027-01-27
+B154-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,154,South Korea Region 02,South Korea,KOR,High income,1320,5.6,2027-06-03
+B154-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,154,South Korea Region 02,South Korea,KOR,High income,1566,7.89,2027-06-14
+B154-PAR-13,Paracetamol 500mg,universal,tablet,0.01,154,South Korea Region 02,South Korea,KOR,High income,707,22.66,2027-02-07
+B160-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,160,South Korea Region 08,South Korea,KOR,High income,1594,6.67,2027-05-21
+B160-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,160,South Korea Region 08,South Korea,KOR,High income,420,6.16,2027-03-14
+B160-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,160,South Korea Region 08,South Korea,KOR,High income,1211,73.53,2027-05-04
+B160-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,160,South Korea Region 08,South Korea,KOR,High income,477,3.16,2027-01-28
+B160-MET-04,Metformin 500mg,diabetes,tablet,0.03,160,South Korea Region 08,South Korea,KOR,High income,469,2.45,2027-01-18
+B160-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,160,South Korea Region 08,South Korea,KOR,High income,167,1.49,2026-12-20
+B169-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,1354,81.76,2027-06-10
+B169-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,376,2.62,2027-03-26
+B169-PAR-13,Paracetamol 500mg,universal,tablet,0.01,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,4076,19.26,2027-02-27
+B169-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,979,5.83,2027-03-06
+B169-OND-10,Ondansetron 4mg,cancer,tablet,0.19,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,4188,55.55,2027-04-11
+B169-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,169,Türkiye Region 01,Türkiye,TUR,Upper middle income,2332,11.79,2026-12-15
+B171-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,171,Türkiye Region 03,Türkiye,TUR,Upper middle income,454,4.2,2027-03-27
+B171-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,171,Türkiye Region 03,Türkiye,TUR,Upper middle income,229,0.98,2027-06-15
+B171-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,171,Türkiye Region 03,Türkiye,TUR,Upper middle income,1275,12.74,2027-02-03
+B171-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,171,Türkiye Region 03,Türkiye,TUR,Upper middle income,767,22.93,2027-05-24
+B171-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,171,Türkiye Region 03,Türkiye,TUR,Upper middle income,2478,14.69,2026-12-07
+B173-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,173,China Region 01,China,CHN,Upper middle income,676,3.11,2027-05-17
+B173-PAR-13,Paracetamol 500mg,universal,tablet,0.01,173,China Region 01,China,CHN,Upper middle income,481,2.3,2027-01-09
+B173-ORA-14,Oral rehydration salts,universal,sachet,0.07,173,China Region 01,China,CHN,Upper middle income,722,3.29,2027-03-25
+B173-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,173,China Region 01,China,CHN,Upper middle income,1152,20.69,2027-04-08
+B176-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,176,China Region 04,China,CHN,Upper middle income,220,1.09,2027-04-07
+B176-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,176,China Region 04,China,CHN,Upper middle income,1364,12.46,2027-06-13
+B176-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,176,China Region 04,China,CHN,Upper middle income,573,9.85,2027-03-11
+B176-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,176,China Region 04,China,CHN,Upper middle income,2832,43.31,2027-02-12
+B178-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,178,South Africa Region 02,South Africa,ZAF,Upper middle income,902,24.24,2027-06-15
+B178-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,178,South Africa Region 02,South Africa,ZAF,Upper middle income,881,3.95,2027-01-16
+B178-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,178,South Africa Region 02,South Africa,ZAF,Upper middle income,269,1.42,2027-05-03
+B179-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,179,South Africa Region 03,South Africa,ZAF,Upper middle income,2003,20.72,2026-12-22
+B179-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,179,South Africa Region 03,South Africa,ZAF,Upper middle income,990,29.61,2027-04-13
+B179-ORA-14,Oral rehydration salts,universal,sachet,0.07,179,South Africa Region 03,South Africa,ZAF,Upper middle income,1647,10.87,2026-12-20
+B179-PAR-13,Paracetamol 500mg,universal,tablet,0.01,179,South Africa Region 03,South Africa,ZAF,Upper middle income,453,3.02,2027-01-11
+B179-MET-04,Metformin 500mg,diabetes,tablet,0.03,179,South Africa Region 03,South Africa,ZAF,Upper middle income,1905,33.03,2027-02-13
+B179-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,179,South Africa Region 03,South Africa,ZAF,Upper middle income,899,6.95,2027-04-20
+B189-MET-04,Metformin 500mg,diabetes,tablet,0.03,189,Kenya Region 01,Kenya,KEN,Lower middle income,632,9.12,2027-03-30
+B189-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,189,Kenya Region 01,Kenya,KEN,Lower middle income,309,3.17,2026-11-16
+B189-OND-10,Ondansetron 4mg,cancer,tablet,0.19,189,Kenya Region 01,Kenya,KEN,Lower middle income,1981,18.9,2027-01-25
+B189-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,189,Kenya Region 01,Kenya,KEN,Lower middle income,459,2.42,2027-03-13
+B191-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,191,Kenya Region 03,Kenya,KEN,Lower middle income,250,1.25,2027-04-02
+B191-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,191,Kenya Region 03,Kenya,KEN,Lower middle income,2372,18.98,2027-04-07
+B191-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,191,Kenya Region 03,Kenya,KEN,Lower middle income,1912,24.77,2026-11-28
+B195-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,195,Egypt Region 03,Egypt,EGY,Lower middle income,313,5.17,2027-05-14
+B195-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,195,Egypt Region 03,Egypt,EGY,Lower middle income,462,2.25,2027-05-21
+B195-MET-04,Metformin 500mg,diabetes,tablet,0.03,195,Egypt Region 03,Egypt,EGY,Lower middle income,472,2.31,2026-11-25
+B196-MET-04,Metformin 500mg,diabetes,tablet,0.03,196,Egypt Region 04,Egypt,EGY,Lower middle income,1271,5.73,2027-06-14
+B196-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,196,Egypt Region 04,Egypt,EGY,Lower middle income,2707,28.27,2027-03-16
+B196-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,196,Egypt Region 04,Egypt,EGY,Lower middle income,580,2.48,2027-04-23
+B198-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,198,Ethiopia Region 02,Ethiopia,ETH,Low income,68,0.31,2027-06-17
+B198-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,198,Ethiopia Region 02,Ethiopia,ETH,Low income,128,1.86,2027-01-21
+B198-PAR-13,Paracetamol 500mg,universal,tablet,0.01,198,Ethiopia Region 02,Ethiopia,ETH,Low income,1016,9.15,2027-04-22
+B198-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,198,Ethiopia Region 02,Ethiopia,ETH,Low income,49,1.68,2027-04-18
+B002-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,2,United Kingdom Region 02,United Kingdom,GBR,High income,1210,18.1,2027-05-26
+B002-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,2,United Kingdom Region 02,United Kingdom,GBR,High income,442,22.24,2027-05-28
+B002-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,2,United Kingdom Region 02,United Kingdom,GBR,High income,1304,7.71,2027-04-04
+B002-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,2,United Kingdom Region 02,United Kingdom,GBR,High income,644,3.73,2027-03-02
+B002-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,2,United Kingdom Region 02,United Kingdom,GBR,High income,809,3.82,2027-02-17
+B006-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,6,United Kingdom Region 06,United Kingdom,GBR,High income,1181,10.85,2027-04-10
+B006-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,6,United Kingdom Region 06,United Kingdom,GBR,High income,396,3.41,2026-12-03
+B006-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,6,United Kingdom Region 06,United Kingdom,GBR,High income,210,1.18,2027-06-16
+B007-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,7,United Kingdom Region 07,United Kingdom,GBR,High income,522,2.59,2026-12-21
+B007-PAR-13,Paracetamol 500mg,universal,tablet,0.01,7,United Kingdom Region 07,United Kingdom,GBR,High income,516,4.96,2027-03-08
+B007-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,7,United Kingdom Region 07,United Kingdom,GBR,High income,1336,63.37,2027-06-13
+B007-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,7,United Kingdom Region 07,United Kingdom,GBR,High income,521,8.2,2026-12-27
+B008-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,8,United Kingdom Region 08,United Kingdom,GBR,High income,706,12.79,2027-03-18
+B008-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,8,United Kingdom Region 08,United Kingdom,GBR,High income,815,13.13,2026-12-27
+B008-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,8,United Kingdom Region 08,United Kingdom,GBR,High income,618,3.56,2026-12-08
+B009-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,9,United Kingdom Region 09,United Kingdom,GBR,High income,1648,36.3,2027-02-16
+B009-PAR-13,Paracetamol 500mg,universal,tablet,0.01,9,United Kingdom Region 09,United Kingdom,GBR,High income,249,3.32,2027-02-10
+B009-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,9,United Kingdom Region 09,United Kingdom,GBR,High income,3801,52.16,2027-02-07
+B009-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,9,United Kingdom Region 09,United Kingdom,GBR,High income,116,0.79,2026-11-28
+B009-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,9,United Kingdom Region 09,United Kingdom,GBR,High income,306,2.29,2027-01-31
+B009-OND-10,Ondansetron 4mg,cancer,tablet,0.19,9,United Kingdom Region 09,United Kingdom,GBR,High income,2807,101.49,2027-02-15
+B015-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,15,Ireland Region 03,Ireland,IRL,High income,822,6.53,2027-02-27
+B015-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,15,Ireland Region 03,Ireland,IRL,High income,1710,7.76,2027-05-11
+B015-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,15,Ireland Region 03,Ireland,IRL,High income,7400,31.01,2026-11-27
+B015-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,15,Ireland Region 03,Ireland,IRL,High income,2419,14.01,2027-03-19
+B024-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,24,France Region 04,France,FRA,High income,161,0.7,2027-06-19
+B024-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,24,France Region 04,France,FRA,High income,1879,45.01,2027-04-27
+B024-PAR-13,Paracetamol 500mg,universal,tablet,0.01,24,France Region 04,France,FRA,High income,711,4.53,2026-12-09
+B024-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,24,France Region 04,France,FRA,High income,2162,18.39,2026-12-06
+B024-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,24,France Region 04,France,FRA,High income,191,1.53,2026-12-30
+B024-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,24,France Region 04,France,FRA,High income,873,52.42,2027-04-10
+B026-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,26,France Region 06,France,FRA,High income,627,5.07,2027-05-30
+B026-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,26,France Region 06,France,FRA,High income,594,5.11,2027-06-06
+B026-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,26,France Region 06,France,FRA,High income,412,7.37,2027-02-03
+B026-ORA-14,Oral rehydration salts,universal,sachet,0.07,26,France Region 06,France,FRA,High income,1317,8.06,2027-01-27
+B034-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,34,Germany Region 06,Germany,DEU,High income,3116,13.53,2027-06-01
+B034-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,34,Germany Region 06,Germany,DEU,High income,945,5.05,2027-06-25
+B034-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,34,Germany Region 06,Germany,DEU,High income,119,2.0,2027-03-18
+B036-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,36,Germany Region 08,Germany,DEU,High income,3846,17.54,2026-11-26
+B036-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,36,Germany Region 08,Germany,DEU,High income,184,1.1,2027-02-03
+B036-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,36,Germany Region 08,Germany,DEU,High income,122,0.55,2027-03-08
+B036-ORA-14,Oral rehydration salts,universal,sachet,0.07,36,Germany Region 08,Germany,DEU,High income,1042,19.67,2027-01-28
+B036-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,36,Germany Region 08,Germany,DEU,High income,1072,5.5,2027-01-20
+B039-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,39,Netherlands Region 03,Netherlands,NLD,High income,2416,31.98,2027-01-02
+B039-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,39,Netherlands Region 03,Netherlands,NLD,High income,689,4.67,2027-04-12
+B039-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,39,Netherlands Region 03,Netherlands,NLD,High income,199,0.88,2027-03-01
+B039-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,39,Netherlands Region 03,Netherlands,NLD,High income,723,3.1,2026-11-27
+B039-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,39,Netherlands Region 03,Netherlands,NLD,High income,493,2.1,2027-05-23
+B043-ORA-14,Oral rehydration salts,universal,sachet,0.07,43,Netherlands Region 07,Netherlands,NLD,High income,1233,8.32,2027-04-06
+B043-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,43,Netherlands Region 07,Netherlands,NLD,High income,677,10.85,2027-05-28
+B043-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,43,Netherlands Region 07,Netherlands,NLD,High income,1437,9.96,2027-04-14
+B043-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,43,Netherlands Region 07,Netherlands,NLD,High income,702,14.64,2027-03-17
+B051-MET-04,Metformin 500mg,diabetes,tablet,0.03,51,Austria Region 07,Austria,AUT,High income,471,2.98,2027-06-24
+B051-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,51,Austria Region 07,Austria,AUT,High income,2501,20.8,2027-05-02
+B051-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,51,Austria Region 07,Austria,AUT,High income,171,1.28,2027-03-02
+B051-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,51,Austria Region 07,Austria,AUT,High income,568,2.82,2027-06-09
+B051-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,51,Austria Region 07,Austria,AUT,High income,967,55.24,2027-04-28
+B056-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,56,Switzerland Region 04,Switzerland,CHE,High income,799,3.69,2027-02-24
+B056-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,56,Switzerland Region 04,Switzerland,CHE,High income,673,8.0,2027-01-30
+B056-PAR-13,Paracetamol 500mg,universal,tablet,0.01,56,Switzerland Region 04,Switzerland,CHE,High income,882,14.91,2026-11-25
+B056-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,56,Switzerland Region 04,Switzerland,CHE,High income,562,21.15,2027-04-26
+B059-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,59,Switzerland Region 07,Switzerland,CHE,High income,395,1.7,2027-05-17
+B059-MET-04,Metformin 500mg,diabetes,tablet,0.03,59,Switzerland Region 07,Switzerland,CHE,High income,304,3.53,2027-04-03
+B059-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,59,Switzerland Region 07,Switzerland,CHE,High income,950,5.29,2027-03-11
+B059-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,59,Switzerland Region 07,Switzerland,CHE,High income,949,15.27,2027-01-15
+B059-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,59,Switzerland Region 07,Switzerland,CHE,High income,990,11.56,2027-03-27
+B063-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,63,Sweden Region 03,Sweden,SWE,High income,926,34.07,2027-01-22
+B063-MET-04,Metformin 500mg,diabetes,tablet,0.03,63,Sweden Region 03,Sweden,SWE,High income,444,9.59,2026-12-29
+B063-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,63,Sweden Region 03,Sweden,SWE,High income,634,6.03,2027-01-16
+B068-OND-10,Ondansetron 4mg,cancer,tablet,0.19,68,Sweden Region 08,Sweden,SWE,High income,922,6.96,2027-02-04
+B068-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,68,Sweden Region 08,Sweden,SWE,High income,933,7.34,2027-03-14
+B068-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,68,Sweden Region 08,Sweden,SWE,High income,2045,10.11,2027-03-24
+B068-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,68,Sweden Region 08,Sweden,SWE,High income,685,6.1,2027-02-01
+B068-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,68,Sweden Region 08,Sweden,SWE,High income,2763,15.51,2027-04-18
+B069-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,69,Norway Region 01,Norway,NOR,High income,972,7.68,2027-02-04
+B069-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,69,Norway Region 01,Norway,NOR,High income,1959,8.87,2026-12-04
+B069-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,69,Norway Region 01,Norway,NOR,High income,260,1.57,2026-11-20
+B069-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,69,Norway Region 01,Norway,NOR,High income,4213,18.06,2027-04-02
+B069-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,69,Norway Region 01,Norway,NOR,High income,1050,5.47,2027-03-25
+B069-PAR-13,Paracetamol 500mg,universal,tablet,0.01,69,Norway Region 01,Norway,NOR,High income,1885,23.44,2027-02-25
+B072-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,72,Norway Region 04,Norway,NOR,High income,256,7.51,2027-01-13
+B072-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,72,Norway Region 04,Norway,NOR,High income,126,0.95,2027-02-15
+B072-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,72,Norway Region 04,Norway,NOR,High income,671,2.82,2027-01-25
+B076-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,76,Norway Region 08,Norway,NOR,High income,226,1.58,2027-03-23
+B076-ORA-14,Oral rehydration salts,universal,sachet,0.07,76,Norway Region 08,Norway,NOR,High income,9516,49.8,2026-12-04
+B076-MET-04,Metformin 500mg,diabetes,tablet,0.03,76,Norway Region 08,Norway,NOR,High income,903,14.47,2027-03-29
+B076-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,76,Norway Region 08,Norway,NOR,High income,909,42.96,2027-04-27
+B076-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,76,Norway Region 08,Norway,NOR,High income,600,3.79,2026-12-26
+B076-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,76,Norway Region 08,Norway,NOR,High income,227,4.15,2026-12-31
+B077-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,77,Denmark Region 01,Denmark,DNK,High income,422,9.16,2026-12-04
+B077-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,77,Denmark Region 01,Denmark,DNK,High income,152,2.4,2027-04-23
+B077-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,77,Denmark Region 01,Denmark,DNK,High income,828,3.59,2026-11-28
+B077-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,77,Denmark Region 01,Denmark,DNK,High income,372,4.14,2027-02-26
+B085-PAR-13,Paracetamol 500mg,universal,tablet,0.01,85,Finland Region 01,Finland,FIN,High income,560,3.58,2027-05-15
+B085-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,85,Finland Region 01,Finland,FIN,High income,736,5.07,2026-11-19
+B085-ORA-14,Oral rehydration salts,universal,sachet,0.07,85,Finland Region 01,Finland,FIN,High income,749,6.62,2027-04-12
+B085-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,85,Finland Region 01,Finland,FIN,High income,1290,7.19,2027-03-04
+B085-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,85,Finland Region 01,Finland,FIN,High income,926,4.35,2027-06-23
+B085-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,85,Finland Region 01,Finland,FIN,High income,1577,9.31,2027-05-18
+B088-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,88,Finland Region 04,Finland,FIN,High income,253,1.9,2026-12-01
+B088-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,88,Finland Region 04,Finland,FIN,High income,955,4.24,2027-06-23
+B088-ORA-14,Oral rehydration salts,universal,sachet,0.07,88,Finland Region 04,Finland,FIN,High income,869,4.52,2027-06-06
+B090-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,90,Finland Region 06,Finland,FIN,High income,715,10.95,2027-06-19
+B090-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,90,Finland Region 06,Finland,FIN,High income,980,6.9,2027-01-26
+B090-PAR-13,Paracetamol 500mg,universal,tablet,0.01,90,Finland Region 06,Finland,FIN,High income,1334,7.65,2027-04-29
+B090-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,90,Finland Region 06,Finland,FIN,High income,830,11.3,2027-03-21
+B090-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,90,Finland Region 06,Finland,FIN,High income,768,17.03,2026-12-05
+B090-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,90,Finland Region 06,Finland,FIN,High income,195,0.95,2027-02-10
+B091-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,91,Finland Region 07,Finland,FIN,High income,956,4.9,2027-02-19
+B091-PAR-13,Paracetamol 500mg,universal,tablet,0.01,91,Finland Region 07,Finland,FIN,High income,1648,11.18,2027-02-04
+B091-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,91,Finland Region 07,Finland,FIN,High income,294,1.56,2026-11-16
+B091-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,91,Finland Region 07,Finland,FIN,High income,284,2.0,2026-12-06
+B091-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,91,Finland Region 07,Finland,FIN,High income,372,2.94,2027-03-17
+B095-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,95,Spain Region 03,Spain,ESP,High income,625,4.93,2026-12-06
+B095-ORA-14,Oral rehydration salts,universal,sachet,0.07,95,Spain Region 03,Spain,ESP,High income,2286,12.73,2026-12-28
+B095-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,95,Spain Region 03,Spain,ESP,High income,1172,9.02,2027-05-29
+B099-PAR-13,Paracetamol 500mg,universal,tablet,0.01,99,Spain Region 07,Spain,ESP,High income,838,4.76,2027-05-10
+B099-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,99,Spain Region 07,Spain,ESP,High income,1034,12.13,2027-06-21
+B099-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,99,Spain Region 07,Spain,ESP,High income,1251,25.23,2027-01-21
+B099-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,99,Spain Region 07,Spain,ESP,High income,616,5.79,2027-04-25
+B099-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,99,Spain Region 07,Spain,ESP,High income,191,0.99,2027-01-26
+B099-ORA-14,Oral rehydration salts,universal,sachet,0.07,99,Spain Region 07,Spain,ESP,High income,1283,36.81,2027-01-20
+B104-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,104,Italy Region 04,Italy,ITA,High income,3251,16.39,2026-11-25
+B104-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,104,Italy Region 04,Italy,ITA,High income,893,4.5,2026-12-23
+B104-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,104,Italy Region 04,Italy,ITA,High income,140,0.66,2027-01-22
+B104-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,104,Italy Region 04,Italy,ITA,High income,610,13.64,2027-03-08
+B104-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,104,Italy Region 04,Italy,ITA,High income,774,7.64,2027-01-21
+B104-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,104,Italy Region 04,Italy,ITA,High income,359,1.59,2027-01-23
+B105-PAR-13,Paracetamol 500mg,universal,tablet,0.01,105,Italy Region 05,Italy,ITA,High income,973,6.3,2027-03-17
+B105-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,105,Italy Region 05,Italy,ITA,High income,1925,16.35,2027-03-14
+B105-OND-10,Ondansetron 4mg,cancer,tablet,0.19,105,Italy Region 05,Italy,ITA,High income,1402,7.0,2027-06-04
+B105-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,105,Italy Region 05,Italy,ITA,High income,726,4.42,2027-02-28
+B105-MET-04,Metformin 500mg,diabetes,tablet,0.03,105,Italy Region 05,Italy,ITA,High income,678,4.23,2027-01-23
+B107-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,107,Italy Region 07,Italy,ITA,High income,919,14.26,2027-05-21
+B107-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,107,Italy Region 07,Italy,ITA,High income,1425,9.69,2027-06-15
+B107-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,107,Italy Region 07,Italy,ITA,High income,1108,49.17,2027-04-08
+B107-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,107,Italy Region 07,Italy,ITA,High income,281,1.24,2026-12-13
+B107-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,107,Italy Region 07,Italy,ITA,High income,1568,10.83,2026-12-29
+B107-OND-10,Ondansetron 4mg,cancer,tablet,0.19,107,Italy Region 07,Italy,ITA,High income,2987,27.5,2027-02-16
+B113-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,113,United States Region 05,United States,USA,High income,1064,8.81,2027-05-12
+B113-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,113,United States Region 05,United States,USA,High income,969,32.03,2027-06-04
+B113-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,113,United States Region 05,United States,USA,High income,298,3.43,2027-06-22
+B114-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,114,United States Region 06,United States,USA,High income,559,22.29,2026-11-30
+B114-ORA-14,Oral rehydration salts,universal,sachet,0.07,114,United States Region 06,United States,USA,High income,5251,97.6,2026-11-22
+B114-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,114,United States Region 06,United States,USA,High income,435,2.77,2027-03-09
+B124-OND-10,Ondansetron 4mg,cancer,tablet,0.19,124,Canada Region 04,Canada,CAN,High income,4389,22.86,2027-02-15
+B124-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,124,Canada Region 04,Canada,CAN,High income,467,2.05,2027-03-22
+B124-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,124,Canada Region 04,Canada,CAN,High income,429,2.43,2026-12-24
+B124-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,124,Canada Region 04,Canada,CAN,High income,224,4.0,2027-03-04
+B124-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,124,Canada Region 04,Canada,CAN,High income,4336,25.12,2027-02-03
+B125-OND-10,Ondansetron 4mg,cancer,tablet,0.19,125,Canada Region 05,Canada,CAN,High income,4785,101.37,2026-11-29
+B125-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,125,Canada Region 05,Canada,CAN,High income,564,4.55,2027-05-21
+B125-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,125,Canada Region 05,Canada,CAN,High income,12847,141.41,2027-03-15
+B125-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,125,Canada Region 05,Canada,CAN,High income,5426,43.11,2026-12-27
+B125-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,125,Canada Region 05,Canada,CAN,High income,293,1.82,2026-12-25
+B126-MET-04,Metformin 500mg,diabetes,tablet,0.03,126,Canada Region 06,Canada,CAN,High income,711,13.92,2027-01-16
+B126-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,126,Canada Region 06,Canada,CAN,High income,277,2.27,2027-06-24
+B126-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,126,Canada Region 06,Canada,CAN,High income,1228,57.95,2026-12-28
+B126-ORA-14,Oral rehydration salts,universal,sachet,0.07,126,Canada Region 06,Canada,CAN,High income,1929,9.88,2027-04-16
+B126-PAR-13,Paracetamol 500mg,universal,tablet,0.01,126,Canada Region 06,Canada,CAN,High income,995,10.04,2027-05-26
+B126-OND-10,Ondansetron 4mg,cancer,tablet,0.19,126,Canada Region 06,Canada,CAN,High income,753,9.01,2027-02-25
+B128-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,128,Canada Region 08,Canada,CAN,High income,2204,21.03,2026-11-21
+B128-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,128,Canada Region 08,Canada,CAN,High income,1866,14.17,2027-04-23
+B128-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,128,Canada Region 08,Canada,CAN,High income,749,14.17,2027-03-17
+B129-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,129,Australia Region 01,Australia,AUS,High income,2703,29.71,2027-06-25
+B129-OND-10,Ondansetron 4mg,cancer,tablet,0.19,129,Australia Region 01,Australia,AUS,High income,4584,25.1,2027-05-17
+B129-PAR-13,Paracetamol 500mg,universal,tablet,0.01,129,Australia Region 01,Australia,AUS,High income,767,8.67,2027-01-07
+B129-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,129,Australia Region 01,Australia,AUS,High income,512,25.59,2026-11-17
+B129-MET-04,Metformin 500mg,diabetes,tablet,0.03,129,Australia Region 01,Australia,AUS,High income,208,0.88,2027-02-22
+B129-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,129,Australia Region 01,Australia,AUS,High income,325,1.85,2027-03-22
+B132-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,132,Australia Region 04,Australia,AUS,High income,278,8.76,2027-03-09
+B132-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,132,Australia Region 04,Australia,AUS,High income,1187,8.13,2027-03-19
+B132-MET-04,Metformin 500mg,diabetes,tablet,0.03,132,Australia Region 04,Australia,AUS,High income,383,6.4,2027-06-24
+B133-MET-04,Metformin 500mg,diabetes,tablet,0.03,133,Australia Region 05,Australia,AUS,High income,297,1.38,2027-03-19
+B133-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,133,Australia Region 05,Australia,AUS,High income,2084,26.49,2027-01-26
+B133-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,133,Australia Region 05,Australia,AUS,High income,502,7.25,2027-04-13
+B133-ORA-14,Oral rehydration salts,universal,sachet,0.07,133,Australia Region 05,Australia,AUS,High income,3359,46.78,2027-03-03
+B133-PAR-13,Paracetamol 500mg,universal,tablet,0.01,133,Australia Region 05,Australia,AUS,High income,601,3.19,2027-01-06
+B137-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,137,New Zealand Region 01,New Zealand,NZL,High income,237,2.88,2027-04-07
+B137-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,137,New Zealand Region 01,New Zealand,NZL,High income,610,4.4,2027-06-01
+B137-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,137,New Zealand Region 01,New Zealand,NZL,High income,508,3.96,2027-04-07
+B137-MET-04,Metformin 500mg,diabetes,tablet,0.03,137,New Zealand Region 01,New Zealand,NZL,High income,1003,23.42,2027-03-06
+B137-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,137,New Zealand Region 01,New Zealand,NZL,High income,880,14.87,2027-02-23
+B148-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,148,Japan Region 04,Japan,JPN,High income,353,22.85,2027-06-23
+B148-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,148,Japan Region 04,Japan,JPN,High income,295,3.15,2026-12-06
+B148-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,148,Japan Region 04,Japan,JPN,High income,3869,23.73,2027-01-14
+B148-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,148,Japan Region 04,Japan,JPN,High income,315,6.82,2027-04-23
+B152-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,152,Japan Region 08,Japan,JPN,High income,176,0.9,2027-02-13
+B152-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,152,Japan Region 08,Japan,JPN,High income,1283,71.89,2027-03-25
+B152-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,152,Japan Region 08,Japan,JPN,High income,869,12.67,2027-01-18
+B152-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,152,Japan Region 08,Japan,JPN,High income,318,3.17,2027-05-09
+B152-OND-10,Ondansetron 4mg,cancer,tablet,0.19,152,Japan Region 08,Japan,JPN,High income,1384,8.93,2027-01-29
+B152-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,152,Japan Region 08,Japan,JPN,High income,272,2.22,2027-01-17
+B153-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,153,South Korea Region 01,South Korea,KOR,High income,401,1.71,2027-03-24
+B153-MET-04,Metformin 500mg,diabetes,tablet,0.03,153,South Korea Region 01,South Korea,KOR,High income,492,2.42,2027-05-10
+B153-PAR-13,Paracetamol 500mg,universal,tablet,0.01,153,South Korea Region 01,South Korea,KOR,High income,332,2.04,2027-01-15
+B153-OND-10,Ondansetron 4mg,cancer,tablet,0.19,153,South Korea Region 01,South Korea,KOR,High income,892,5.52,2027-02-09
+B162-ORA-14,Oral rehydration salts,universal,sachet,0.07,162,Brazil Region 02,Brazil,BRA,Upper middle income,708,3.71,2027-05-10
+B162-OND-10,Ondansetron 4mg,cancer,tablet,0.19,162,Brazil Region 02,Brazil,BRA,Upper middle income,4249,83.07,2027-06-12
+B162-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,162,Brazil Region 02,Brazil,BRA,Upper middle income,3737,26.15,2027-03-21
+B162-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,162,Brazil Region 02,Brazil,BRA,Upper middle income,438,3.76,2027-02-10
+B162-MET-04,Metformin 500mg,diabetes,tablet,0.03,162,Brazil Region 02,Brazil,BRA,Upper middle income,337,9.45,2027-06-08
+B170-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,1540,76.67,2027-03-01
+B170-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,1481,31.42,2027-05-03
+B170-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,1483,9.18,2027-02-19
+B170-OND-10,Ondansetron 4mg,cancer,tablet,0.19,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,496,3.6,2026-12-31
+B170-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,1684,16.12,2027-06-04
+B170-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,170,Türkiye Region 02,Türkiye,TUR,Upper middle income,409,4.4,2027-01-17
+B172-PAR-13,Paracetamol 500mg,universal,tablet,0.01,172,Türkiye Region 04,Türkiye,TUR,Upper middle income,1016,40.24,2027-05-12
+B172-ORA-14,Oral rehydration salts,universal,sachet,0.07,172,Türkiye Region 04,Türkiye,TUR,Upper middle income,1178,5.2,2027-05-08
+B172-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,172,Türkiye Region 04,Türkiye,TUR,Upper middle income,308,2.02,2027-06-13
+B172-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,172,Türkiye Region 04,Türkiye,TUR,Upper middle income,188,1.07,2027-03-31
+B172-OND-10,Ondansetron 4mg,cancer,tablet,0.19,172,Türkiye Region 04,Türkiye,TUR,Upper middle income,3122,15.77,2027-05-07
+B175-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,175,China Region 03,China,CHN,Upper middle income,596,2.67,2026-12-19
+B175-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,175,China Region 03,China,CHN,Upper middle income,3899,88.3,2027-05-13
+B175-OND-10,Ondansetron 4mg,cancer,tablet,0.19,175,China Region 03,China,CHN,Upper middle income,4604,22.48,2027-06-06
+B175-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,175,China Region 03,China,CHN,Upper middle income,122,0.51,2027-04-19
+B175-ORA-14,Oral rehydration salts,universal,sachet,0.07,175,China Region 03,China,CHN,Upper middle income,1443,71.09,2027-03-23
+B175-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,175,China Region 03,China,CHN,Upper middle income,1337,15.58,2027-02-01
+B180-PAR-13,Paracetamol 500mg,universal,tablet,0.01,180,South Africa Region 04,South Africa,ZAF,Upper middle income,868,3.93,2027-06-13
+B180-MET-04,Metformin 500mg,diabetes,tablet,0.03,180,South Africa Region 04,South Africa,ZAF,Upper middle income,770,5.26,2027-04-25
+B180-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,180,South Africa Region 04,South Africa,ZAF,Upper middle income,1055,18.78,2027-06-09
+B183-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,183,India Region 03,India,IND,Lower middle income,2445,152.02,2026-11-16
+B183-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,183,India Region 03,India,IND,Lower middle income,302,1.72,2027-02-12
+B183-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,183,India Region 03,India,IND,Lower middle income,833,5.66,2027-04-16
+B183-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,183,India Region 03,India,IND,Lower middle income,2237,19.25,2027-04-23
+B183-PAR-13,Paracetamol 500mg,universal,tablet,0.01,183,India Region 03,India,IND,Lower middle income,1180,6.29,2027-03-21
+B183-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,183,India Region 03,India,IND,Lower middle income,359,3.18,2027-04-19
+B184-PAR-13,Paracetamol 500mg,universal,tablet,0.01,184,India Region 04,India,IND,Lower middle income,3844,25.6,2027-05-06
+B184-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,184,India Region 04,India,IND,Lower middle income,358,7.82,2027-02-26
+B184-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,184,India Region 04,India,IND,Lower middle income,1800,25.04,2027-02-23
+B188-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,188,Nigeria Region 04,Nigeria,NGA,Lower middle income,384,1.78,2027-04-22
+B188-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,188,Nigeria Region 04,Nigeria,NGA,Lower middle income,1231,6.72,2027-03-19
+B188-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,188,Nigeria Region 04,Nigeria,NGA,Lower middle income,267,1.34,2027-02-07
+B188-ORA-14,Oral rehydration salts,universal,sachet,0.07,188,Nigeria Region 04,Nigeria,NGA,Lower middle income,1818,9.53,2027-03-10
+B192-ORA-14,Oral rehydration salts,universal,sachet,0.07,192,Kenya Region 04,Kenya,KEN,Lower middle income,474,2.44,2027-03-18
+B192-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,192,Kenya Region 04,Kenya,KEN,Lower middle income,642,7.08,2026-11-19
+B192-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,192,Kenya Region 04,Kenya,KEN,Lower middle income,573,4.8,2027-03-26
+B192-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,192,Kenya Region 04,Kenya,KEN,Lower middle income,549,7.47,2027-02-05
+B192-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,192,Kenya Region 04,Kenya,KEN,Lower middle income,1865,30.24,2027-03-30
+B192-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,192,Kenya Region 04,Kenya,KEN,Lower middle income,432,16.37,2027-04-27
+B193-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,193,Egypt Region 01,Egypt,EGY,Lower middle income,429,2.76,2027-02-05
+B193-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,193,Egypt Region 01,Egypt,EGY,Lower middle income,349,1.87,2027-03-12
+B193-PAR-13,Paracetamol 500mg,universal,tablet,0.01,193,Egypt Region 01,Egypt,EGY,Lower middle income,2577,118.96,2026-11-21
+B193-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,193,Egypt Region 01,Egypt,EGY,Lower middle income,254,1.23,2026-12-16
+B193-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,193,Egypt Region 01,Egypt,EGY,Lower middle income,1050,4.94,2026-12-11
+B202-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,202,Uganda Region 02,Uganda,UGA,Low income,581,27.0,2027-03-13
+B202-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,202,Uganda Region 02,Uganda,UGA,Low income,1175,18.77,2027-03-22
+B202-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,202,Uganda Region 02,Uganda,UGA,Low income,141,2.38,2027-03-29
+B202-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,202,Uganda Region 02,Uganda,UGA,Low income,413,4.76,2027-05-04
+B202-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,202,Uganda Region 02,Uganda,UGA,Low income,1529,26.61,2027-01-25
+B205-PAR-13,Paracetamol 500mg,universal,tablet,0.01,205,Malawi Region 01,Malawi,MWI,Low income,2188,32.29,2026-12-12
+B205-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,205,Malawi Region 01,Malawi,MWI,Low income,232,8.2,2027-05-14
+B205-OND-10,Ondansetron 4mg,cancer,tablet,0.19,205,Malawi Region 01,Malawi,MWI,Low income,2152,51.86,2027-05-11
+B205-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,205,Malawi Region 01,Malawi,MWI,Low income,1573,8.29,2027-06-02
+B205-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,205,Malawi Region 01,Malawi,MWI,Low income,1098,12.78,2026-11-26
+B205-MET-04,Metformin 500mg,diabetes,tablet,0.03,205,Malawi Region 01,Malawi,MWI,Low income,300,1.99,2026-12-06
+B206-MET-04,Metformin 500mg,diabetes,tablet,0.03,206,Malawi Region 02,Malawi,MWI,Low income,174,0.91,2026-12-10
+B206-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,206,Malawi Region 02,Malawi,MWI,Low income,240,8.78,2027-02-14
+B206-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,206,Malawi Region 02,Malawi,MWI,Low income,509,3.47,2027-05-24
+B206-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,206,Malawi Region 02,Malawi,MWI,Low income,777,23.23,2027-04-27
+B206-PAR-13,Paracetamol 500mg,universal,tablet,0.01,206,Malawi Region 02,Malawi,MWI,Low income,1303,8.14,2027-03-24
+B209-ORA-14,Oral rehydration salts,universal,sachet,0.07,209,Rwanda Region 01,Rwanda,RWA,Low income,1881,20.04,2027-04-08
+B209-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,209,Rwanda Region 01,Rwanda,RWA,Low income,722,6.88,2027-04-29
+B209-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,209,Rwanda Region 01,Rwanda,RWA,Low income,451,2.24,2027-03-08
+B211-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,211,Rwanda Region 03,Rwanda,RWA,Low income,723,20.1,2027-06-14
+B211-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,211,Rwanda Region 03,Rwanda,RWA,Low income,1439,10.73,2027-03-04
+B211-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,211,Rwanda Region 03,Rwanda,RWA,Low income,660,3.16,2027-02-21
+B001-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,1,United Kingdom Region 01,United Kingdom,GBR,High income,1443,7.83,2027-01-26
+B001-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,1,United Kingdom Region 01,United Kingdom,GBR,High income,726,4.46,2027-03-11
+B001-MET-04,Metformin 500mg,diabetes,tablet,0.03,1,United Kingdom Region 01,United Kingdom,GBR,High income,439,2.59,2027-05-26
+B001-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,1,United Kingdom Region 01,United Kingdom,GBR,High income,324,1.64,2027-06-07
+B001-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,1,United Kingdom Region 01,United Kingdom,GBR,High income,3612,36.12,2027-03-13
+B001-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,1,United Kingdom Region 01,United Kingdom,GBR,High income,2584,11.33,2027-01-13
+B004-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,4,United Kingdom Region 04,United Kingdom,GBR,High income,376,2.37,2027-05-08
+B004-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,4,United Kingdom Region 04,United Kingdom,GBR,High income,675,5.75,2027-03-15
+B004-PAR-13,Paracetamol 500mg,universal,tablet,0.01,4,United Kingdom Region 04,United Kingdom,GBR,High income,2028,15.74,2027-04-20
+B005-PAR-13,Paracetamol 500mg,universal,tablet,0.01,5,United Kingdom Region 05,United Kingdom,GBR,High income,4055,25.6,2027-01-16
+B005-MET-04,Metformin 500mg,diabetes,tablet,0.03,5,United Kingdom Region 05,United Kingdom,GBR,High income,643,19.52,2027-05-16
+B005-OND-10,Ondansetron 4mg,cancer,tablet,0.19,5,United Kingdom Region 05,United Kingdom,GBR,High income,2766,16.59,2027-04-04
+B016-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,16,Ireland Region 04,Ireland,IRL,High income,1295,12.93,2027-05-20
+B016-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,16,Ireland Region 04,Ireland,IRL,High income,2638,38.89,2027-06-12
+B016-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,16,Ireland Region 04,Ireland,IRL,High income,340,1.79,2026-12-24
+B016-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,16,Ireland Region 04,Ireland,IRL,High income,365,2.92,2027-03-05
+B016-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,16,Ireland Region 04,Ireland,IRL,High income,436,3.11,2027-01-11
+B016-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,16,Ireland Region 04,Ireland,IRL,High income,2348,61.94,2027-03-16
+B029-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,29,Germany Region 01,Germany,DEU,High income,1712,11.71,2027-06-18
+B029-PAR-13,Paracetamol 500mg,universal,tablet,0.01,29,Germany Region 01,Germany,DEU,High income,1294,7.68,2027-06-23
+B029-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,29,Germany Region 01,Germany,DEU,High income,1394,9.42,2027-05-15
+B029-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,29,Germany Region 01,Germany,DEU,High income,235,1.12,2027-06-14
+B032-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,32,Germany Region 04,Germany,DEU,High income,4859,78.98,2027-02-21
+B032-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,32,Germany Region 04,Germany,DEU,High income,2774,13.34,2027-03-23
+B032-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,32,Germany Region 04,Germany,DEU,High income,558,5.38,2027-06-18
+B032-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,32,Germany Region 04,Germany,DEU,High income,1665,29.37,2027-03-09
+B035-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,35,Germany Region 07,Germany,DEU,High income,378,1.98,2026-11-19
+B035-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,35,Germany Region 07,Germany,DEU,High income,531,2.84,2027-05-13
+B035-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,35,Germany Region 07,Germany,DEU,High income,1078,5.45,2027-01-18
+B035-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,35,Germany Region 07,Germany,DEU,High income,359,1.81,2026-11-26
+B040-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,40,Netherlands Region 04,Netherlands,NLD,High income,434,2.42,2027-06-11
+B040-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,40,Netherlands Region 04,Netherlands,NLD,High income,7702,124.47,2026-11-26
+B040-ORA-14,Oral rehydration salts,universal,sachet,0.07,40,Netherlands Region 04,Netherlands,NLD,High income,2162,12.01,2027-03-24
+B044-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,44,Netherlands Region 08,Netherlands,NLD,High income,1788,8.78,2027-05-20
+B044-PAR-13,Paracetamol 500mg,universal,tablet,0.01,44,Netherlands Region 08,Netherlands,NLD,High income,500,2.25,2027-05-16
+B044-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,44,Netherlands Region 08,Netherlands,NLD,High income,9525,75.81,2027-03-26
+B044-ORA-14,Oral rehydration salts,universal,sachet,0.07,44,Netherlands Region 08,Netherlands,NLD,High income,1836,7.96,2026-12-12
+B044-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,44,Netherlands Region 08,Netherlands,NLD,High income,735,31.4,2027-02-19
+B044-MET-04,Metformin 500mg,diabetes,tablet,0.03,44,Netherlands Region 08,Netherlands,NLD,High income,113,0.8,2027-01-06
+B046-OND-10,Ondansetron 4mg,cancer,tablet,0.19,46,Austria Region 02,Austria,AUT,High income,4642,94.76,2027-06-14
+B046-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,46,Austria Region 02,Austria,AUT,High income,315,7.25,2027-06-21
+B046-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,46,Austria Region 02,Austria,AUT,High income,523,3.61,2027-03-24
+B046-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,46,Austria Region 02,Austria,AUT,High income,1162,15.17,2027-03-12
+B048-OND-10,Ondansetron 4mg,cancer,tablet,0.19,48,Austria Region 04,Austria,AUT,High income,1162,6.92,2027-02-07
+B048-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,48,Austria Region 04,Austria,AUT,High income,485,4.35,2026-12-04
+B048-ORA-14,Oral rehydration salts,universal,sachet,0.07,48,Austria Region 04,Austria,AUT,High income,934,4.23,2027-04-04
+B048-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,48,Austria Region 04,Austria,AUT,High income,7506,43.74,2027-06-23
+B052-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,52,Austria Region 08,Austria,AUT,High income,1500,20.35,2027-03-19
+B052-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,52,Austria Region 08,Austria,AUT,High income,731,4.58,2027-03-04
+B052-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,52,Austria Region 08,Austria,AUT,High income,1194,6.67,2027-01-09
+B052-MET-04,Metformin 500mg,diabetes,tablet,0.03,52,Austria Region 08,Austria,AUT,High income,205,4.62,2027-04-03
+B052-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,52,Austria Region 08,Austria,AUT,High income,326,1.85,2027-06-13
+B053-MET-04,Metformin 500mg,diabetes,tablet,0.03,53,Switzerland Region 01,Switzerland,CHE,High income,142,0.86,2027-01-02
+B053-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,53,Switzerland Region 01,Switzerland,CHE,High income,2262,14.74,2026-12-10
+B053-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,53,Switzerland Region 01,Switzerland,CHE,High income,418,4.43,2026-11-28
+B053-PAR-13,Paracetamol 500mg,universal,tablet,0.01,53,Switzerland Region 01,Switzerland,CHE,High income,3231,14.21,2026-11-23
+B053-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,53,Switzerland Region 01,Switzerland,CHE,High income,579,13.95,2027-06-05
+B054-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,54,Switzerland Region 02,Switzerland,CHE,High income,167,0.79,2027-04-06
+B054-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,54,Switzerland Region 02,Switzerland,CHE,High income,2085,26.78,2027-06-17
+B054-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,54,Switzerland Region 02,Switzerland,CHE,High income,919,4.68,2027-05-30
+B054-MET-04,Metformin 500mg,diabetes,tablet,0.03,54,Switzerland Region 02,Switzerland,CHE,High income,369,2.69,2027-06-21
+B054-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,54,Switzerland Region 02,Switzerland,CHE,High income,1505,18.47,2026-12-01
+B065-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,65,Sweden Region 05,Sweden,SWE,High income,1177,10.49,2027-04-08
+B065-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,65,Sweden Region 05,Sweden,SWE,High income,461,4.22,2027-06-10
+B065-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,65,Sweden Region 05,Sweden,SWE,High income,211,1.86,2026-11-17
+B065-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,65,Sweden Region 05,Sweden,SWE,High income,730,15.82,2027-02-15
+B065-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,65,Sweden Region 05,Sweden,SWE,High income,753,3.88,2027-05-27
+B065-PAR-13,Paracetamol 500mg,universal,tablet,0.01,65,Sweden Region 05,Sweden,SWE,High income,853,4.56,2026-12-08
+B067-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,67,Sweden Region 07,Sweden,SWE,High income,125,2.65,2026-12-25
+B067-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,67,Sweden Region 07,Sweden,SWE,High income,1763,16.39,2027-03-05
+B067-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,67,Sweden Region 07,Sweden,SWE,High income,667,3.08,2027-06-15
+B067-ORA-14,Oral rehydration salts,universal,sachet,0.07,67,Sweden Region 07,Sweden,SWE,High income,844,4.73,2027-06-06
+B067-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,67,Sweden Region 07,Sweden,SWE,High income,289,1.53,2026-11-23
+B067-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,67,Sweden Region 07,Sweden,SWE,High income,4447,22.12,2026-12-29
+B070-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,70,Norway Region 02,Norway,NOR,High income,2478,18.88,2026-12-11
+B070-MET-04,Metformin 500mg,diabetes,tablet,0.03,70,Norway Region 02,Norway,NOR,High income,1184,67.58,2027-04-28
+B070-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,70,Norway Region 02,Norway,NOR,High income,413,4.31,2027-05-09
+B070-ORA-14,Oral rehydration salts,universal,sachet,0.07,70,Norway Region 02,Norway,NOR,High income,802,17.26,2027-03-10
+B070-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,70,Norway Region 02,Norway,NOR,High income,590,10.56,2026-12-19
+B074-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,74,Norway Region 06,Norway,NOR,High income,217,1.1,2026-12-22
+B074-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,74,Norway Region 06,Norway,NOR,High income,232,3.01,2027-04-12
+B074-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,74,Norway Region 06,Norway,NOR,High income,1116,6.61,2026-11-18
+B074-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,74,Norway Region 06,Norway,NOR,High income,89,0.43,2027-03-14
+B074-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,74,Norway Region 06,Norway,NOR,High income,908,5.29,2027-04-17
+B078-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,78,Denmark Region 02,Denmark,DNK,High income,465,2.51,2026-12-21
+B078-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,78,Denmark Region 02,Denmark,DNK,High income,746,3.36,2027-04-13
+B078-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,78,Denmark Region 02,Denmark,DNK,High income,1489,7.71,2026-12-19
+B078-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,78,Denmark Region 02,Denmark,DNK,High income,2736,12.85,2026-12-21
+B080-ORA-14,Oral rehydration salts,universal,sachet,0.07,80,Denmark Region 04,Denmark,DNK,High income,1595,30.05,2026-12-08
+B080-MET-04,Metformin 500mg,diabetes,tablet,0.03,80,Denmark Region 04,Denmark,DNK,High income,908,3.83,2027-01-20
+B080-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,80,Denmark Region 04,Denmark,DNK,High income,151,0.91,2027-02-06
+B080-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,80,Denmark Region 04,Denmark,DNK,High income,1149,5.66,2027-03-21
+B080-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,80,Denmark Region 04,Denmark,DNK,High income,1313,12.57,2026-12-19
+B082-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,82,Denmark Region 06,Denmark,DNK,High income,1030,5.05,2027-02-12
+B082-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,82,Denmark Region 06,Denmark,DNK,High income,301,16.56,2027-04-09
+B082-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,82,Denmark Region 06,Denmark,DNK,High income,575,3.31,2027-05-31
+B082-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,82,Denmark Region 06,Denmark,DNK,High income,2459,14.64,2027-02-17
+B083-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,83,Denmark Region 07,Denmark,DNK,High income,963,7.25,2027-03-13
+B083-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,83,Denmark Region 07,Denmark,DNK,High income,314,2.83,2027-02-17
+B083-OND-10,Ondansetron 4mg,cancer,tablet,0.19,83,Denmark Region 07,Denmark,DNK,High income,2329,12.53,2027-04-05
+B092-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,92,Finland Region 08,Finland,FIN,High income,1320,5.94,2026-11-16
+B092-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,92,Finland Region 08,Finland,FIN,High income,1017,9.83,2026-12-14
+B092-ORA-14,Oral rehydration salts,universal,sachet,0.07,92,Finland Region 08,Finland,FIN,High income,634,4.37,2026-12-20
+B092-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,92,Finland Region 08,Finland,FIN,High income,480,5.0,2027-05-24
+B092-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,92,Finland Region 08,Finland,FIN,High income,7219,70.63,2027-04-22
+B092-MET-04,Metformin 500mg,diabetes,tablet,0.03,92,Finland Region 08,Finland,FIN,High income,772,5.45,2026-12-07
+B094-OND-10,Ondansetron 4mg,cancer,tablet,0.19,94,Spain Region 02,Spain,ESP,High income,6198,68.55,2027-06-10
+B094-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,94,Spain Region 02,Spain,ESP,High income,176,2.1,2027-04-08
+B094-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,94,Spain Region 02,Spain,ESP,High income,896,4.57,2026-11-18
+B094-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,94,Spain Region 02,Spain,ESP,High income,1885,11.74,2026-11-19
+B094-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,94,Spain Region 02,Spain,ESP,High income,473,5.1,2026-12-08
+B096-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,96,Spain Region 04,Spain,ESP,High income,891,5.53,2027-03-28
+B096-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,96,Spain Region 04,Spain,ESP,High income,1960,8.67,2027-05-10
+B096-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,96,Spain Region 04,Spain,ESP,High income,603,5.61,2027-01-17
+B096-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,96,Spain Region 04,Spain,ESP,High income,226,10.28,2026-12-13
+B098-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,98,Spain Region 06,Spain,ESP,High income,533,17.19,2027-02-10
+B098-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,98,Spain Region 06,Spain,ESP,High income,1467,21.4,2027-03-13
+B098-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,98,Spain Region 06,Spain,ESP,High income,4169,60.19,2027-06-11
+B101-OND-10,Ondansetron 4mg,cancer,tablet,0.19,101,Italy Region 01,Italy,ITA,High income,1353,9.49,2027-03-01
+B101-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,101,Italy Region 01,Italy,ITA,High income,314,1.81,2027-04-26
+B101-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,101,Italy Region 01,Italy,ITA,High income,525,16.73,2027-02-02
+B108-ORA-14,Oral rehydration salts,universal,sachet,0.07,108,Italy Region 08,Italy,ITA,High income,793,11.69,2027-04-03
+B108-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,108,Italy Region 08,Italy,ITA,High income,706,3.77,2027-06-07
+B108-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,108,Italy Region 08,Italy,ITA,High income,227,8.48,2027-05-02
+B111-OND-10,Ondansetron 4mg,cancer,tablet,0.19,111,United States Region 03,United States,USA,High income,6006,50.04,2027-05-05
+B111-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,111,United States Region 03,United States,USA,High income,2352,21.83,2027-05-09
+B111-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,111,United States Region 03,United States,USA,High income,86,1.28,2027-01-25
+B115-OND-10,Ondansetron 4mg,cancer,tablet,0.19,115,United States Region 07,United States,USA,High income,405,1.98,2027-06-05
+B115-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,115,United States Region 07,United States,USA,High income,5282,29.46,2027-05-13
+B115-PAR-13,Paracetamol 500mg,universal,tablet,0.01,115,United States Region 07,United States,USA,High income,664,3.42,2027-06-01
+B118-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,118,United States Region 10,United States,USA,High income,628,9.4,2027-03-24
+B118-ORA-14,Oral rehydration salts,universal,sachet,0.07,118,United States Region 10,United States,USA,High income,1090,5.13,2027-05-08
+B118-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,118,United States Region 10,United States,USA,High income,604,3.24,2026-12-24
+B120-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,120,United States Region 12,United States,USA,High income,1632,52.66,2027-02-20
+B120-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,120,United States Region 12,United States,USA,High income,111,0.64,2027-05-24
+B120-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,120,United States Region 12,United States,USA,High income,598,2.7,2027-05-01
+B120-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,120,United States Region 12,United States,USA,High income,358,10.84,2026-12-06
+B121-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,121,Canada Region 01,Canada,CAN,High income,1578,8.29,2026-12-24
+B121-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,121,Canada Region 01,Canada,CAN,High income,259,2.65,2027-04-13
+B121-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,121,Canada Region 01,Canada,CAN,High income,334,2.13,2027-05-18
+B121-MET-04,Metformin 500mg,diabetes,tablet,0.03,121,Canada Region 01,Canada,CAN,High income,4235,29.98,2027-05-12
+B121-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,121,Canada Region 01,Canada,CAN,High income,338,1.84,2026-11-19
+B131-MET-04,Metformin 500mg,diabetes,tablet,0.03,131,Australia Region 03,Australia,AUS,High income,434,2.81,2026-11-26
+B131-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,131,Australia Region 03,Australia,AUS,High income,1440,9.39,2027-05-22
+B131-PAR-13,Paracetamol 500mg,universal,tablet,0.01,131,Australia Region 03,Australia,AUS,High income,1197,8.05,2027-04-26
+B131-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,131,Australia Region 03,Australia,AUS,High income,2557,11.14,2027-06-15
+B136-OND-10,Ondansetron 4mg,cancer,tablet,0.19,136,Australia Region 08,Australia,AUS,High income,1103,6.16,2027-03-01
+B136-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,136,Australia Region 08,Australia,AUS,High income,2442,14.73,2027-02-24
+B136-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,136,Australia Region 08,Australia,AUS,High income,530,2.33,2027-04-11
+B136-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,136,Australia Region 08,Australia,AUS,High income,319,1.88,2027-02-19
+B141-PAR-13,Paracetamol 500mg,universal,tablet,0.01,141,New Zealand Region 05,New Zealand,NZL,High income,1584,13.54,2027-01-27
+B141-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,141,New Zealand Region 05,New Zealand,NZL,High income,362,3.19,2027-05-03
+B141-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,141,New Zealand Region 05,New Zealand,NZL,High income,1769,18.34,2027-06-09
+B141-OND-10,Ondansetron 4mg,cancer,tablet,0.19,141,New Zealand Region 05,New Zealand,NZL,High income,7937,60.44,2026-12-16
+B141-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,141,New Zealand Region 05,New Zealand,NZL,High income,558,2.95,2027-06-08
+B141-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,141,New Zealand Region 05,New Zealand,NZL,High income,1096,14.52,2027-04-15
+B142-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,142,New Zealand Region 06,New Zealand,NZL,High income,1479,15.77,2027-05-14
+B142-ORA-14,Oral rehydration salts,universal,sachet,0.07,142,New Zealand Region 06,New Zealand,NZL,High income,1107,47.65,2026-11-16
+B142-PAR-13,Paracetamol 500mg,universal,tablet,0.01,142,New Zealand Region 06,New Zealand,NZL,High income,1748,7.45,2026-12-10
+B146-MET-04,Metformin 500mg,diabetes,tablet,0.03,146,Japan Region 02,Japan,JPN,High income,1280,11.51,2027-06-12
+B146-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,146,Japan Region 02,Japan,JPN,High income,532,2.38,2026-11-20
+B146-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,146,Japan Region 02,Japan,JPN,High income,546,3.01,2026-12-27
+B146-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,146,Japan Region 02,Japan,JPN,High income,1262,6.16,2027-06-20
+B146-OND-10,Ondansetron 4mg,cancer,tablet,0.19,146,Japan Region 02,Japan,JPN,High income,2292,27.71,2027-01-11
+B146-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,146,Japan Region 02,Japan,JPN,High income,234,0.98,2026-12-10
+B147-PAR-13,Paracetamol 500mg,universal,tablet,0.01,147,Japan Region 03,Japan,JPN,High income,577,4.6,2027-04-01
+B147-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,147,Japan Region 03,Japan,JPN,High income,466,2.71,2027-03-25
+B147-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,147,Japan Region 03,Japan,JPN,High income,365,5.28,2027-02-09
+B151-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,151,Japan Region 07,Japan,JPN,High income,550,11.79,2026-11-24
+B151-OND-10,Ondansetron 4mg,cancer,tablet,0.19,151,Japan Region 07,Japan,JPN,High income,3926,20.03,2027-04-04
+B151-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,151,Japan Region 07,Japan,JPN,High income,132,0.83,2027-01-11
+B151-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,151,Japan Region 07,Japan,JPN,High income,1160,55.79,2026-12-17
+B155-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,155,South Korea Region 03,South Korea,KOR,High income,676,5.38,2027-06-19
+B155-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,155,South Korea Region 03,South Korea,KOR,High income,1215,6.15,2027-06-14
+B155-PAR-13,Paracetamol 500mg,universal,tablet,0.01,155,South Korea Region 03,South Korea,KOR,High income,1685,20.17,2026-11-28
+B155-ORA-14,Oral rehydration salts,universal,sachet,0.07,155,South Korea Region 03,South Korea,KOR,High income,1288,6.73,2027-02-06
+B155-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,155,South Korea Region 03,South Korea,KOR,High income,245,1.14,2026-11-21
+B155-MET-04,Metformin 500mg,diabetes,tablet,0.03,155,South Korea Region 03,South Korea,KOR,High income,1919,14.53,2027-04-29
+B156-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,156,South Korea Region 04,South Korea,KOR,High income,1828,8.75,2027-05-11
+B156-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,156,South Korea Region 04,South Korea,KOR,High income,1670,93.82,2027-01-02
+B156-OND-10,Ondansetron 4mg,cancer,tablet,0.19,156,South Korea Region 04,South Korea,KOR,High income,15497,119.4,2027-01-17
+B156-MET-04,Metformin 500mg,diabetes,tablet,0.03,156,South Korea Region 04,South Korea,KOR,High income,237,1.66,2026-12-13
+B157-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,157,South Korea Region 05,South Korea,KOR,High income,1978,68.26,2027-03-23
+B157-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,157,South Korea Region 05,South Korea,KOR,High income,2359,80.77,2027-04-06
+B157-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,157,South Korea Region 05,South Korea,KOR,High income,129,0.89,2027-06-23
+B157-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,157,South Korea Region 05,South Korea,KOR,High income,1238,5.51,2027-03-05
+B157-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,157,South Korea Region 05,South Korea,KOR,High income,907,16.86,2027-02-01
+B158-ORA-14,Oral rehydration salts,universal,sachet,0.07,158,South Korea Region 06,South Korea,KOR,High income,2001,28.51,2027-01-14
+B158-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,158,South Korea Region 06,South Korea,KOR,High income,1033,4.96,2027-04-08
+B158-OND-10,Ondansetron 4mg,cancer,tablet,0.19,158,South Korea Region 06,South Korea,KOR,High income,4451,93.45,2027-01-16
+B158-MET-04,Metformin 500mg,diabetes,tablet,0.03,158,South Korea Region 06,South Korea,KOR,High income,186,1.01,2027-06-20
+B158-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,158,South Korea Region 06,South Korea,KOR,High income,1012,15.78,2027-02-20
+B167-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,167,Mexico Region 03,Mexico,MEX,Upper middle income,255,1.51,2027-02-02
+B167-PAR-13,Paracetamol 500mg,universal,tablet,0.01,167,Mexico Region 03,Mexico,MEX,Upper middle income,664,11.79,2026-12-23
+B167-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,167,Mexico Region 03,Mexico,MEX,Upper middle income,547,2.58,2026-12-11
+B177-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,177,South Africa Region 01,South Africa,ZAF,Upper middle income,307,1.81,2026-11-26
+B177-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,177,South Africa Region 01,South Africa,ZAF,Upper middle income,930,11.47,2027-03-25
+B177-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,177,South Africa Region 01,South Africa,ZAF,Upper middle income,607,5.29,2026-12-05
+B177-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,177,South Africa Region 01,South Africa,ZAF,Upper middle income,699,3.0,2027-03-22
+B177-MET-04,Metformin 500mg,diabetes,tablet,0.03,177,South Africa Region 01,South Africa,ZAF,Upper middle income,877,6.6,2027-05-20
+B177-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,177,South Africa Region 01,South Africa,ZAF,Upper middle income,1558,66.93,2027-04-18
+B181-OND-10,Ondansetron 4mg,cancer,tablet,0.19,181,India Region 01,India,IND,Lower middle income,431,2.72,2027-04-16
+B181-ORA-14,Oral rehydration salts,universal,sachet,0.07,181,India Region 01,India,IND,Lower middle income,2543,25.95,2027-04-15
+B181-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,181,India Region 01,India,IND,Lower middle income,1210,13.26,2026-12-14
+B181-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,181,India Region 01,India,IND,Lower middle income,310,2.01,2027-05-10
+B181-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,181,India Region 01,India,IND,Lower middle income,873,7.09,2027-05-17
+B182-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,182,India Region 02,India,IND,Lower middle income,575,6.11,2027-01-04
+B182-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,182,India Region 02,India,IND,Lower middle income,432,2.45,2027-03-16
+B182-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,182,India Region 02,India,IND,Lower middle income,560,2.97,2026-12-28
+B187-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,187,Nigeria Region 03,Nigeria,NGA,Lower middle income,816,3.81,2026-12-22
+B187-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,187,Nigeria Region 03,Nigeria,NGA,Lower middle income,512,7.56,2026-11-25
+B187-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,187,Nigeria Region 03,Nigeria,NGA,Lower middle income,846,13.32,2026-12-31
+B187-ORA-14,Oral rehydration salts,universal,sachet,0.07,187,Nigeria Region 03,Nigeria,NGA,Lower middle income,1920,8.46,2026-11-16
+B187-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,187,Nigeria Region 03,Nigeria,NGA,Lower middle income,1378,8.2,2026-12-20
+B190-PAR-13,Paracetamol 500mg,universal,tablet,0.01,190,Kenya Region 02,Kenya,KEN,Lower middle income,1025,61.99,2027-01-25
+B190-ORA-14,Oral rehydration salts,universal,sachet,0.07,190,Kenya Region 02,Kenya,KEN,Lower middle income,758,6.7,2027-01-07
+B190-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,190,Kenya Region 02,Kenya,KEN,Lower middle income,927,4.52,2027-04-05
+B190-OND-10,Ondansetron 4mg,cancer,tablet,0.19,190,Kenya Region 02,Kenya,KEN,Lower middle income,3274,34.24,2027-05-24
+B197-ORA-14,Oral rehydration salts,universal,sachet,0.07,197,Ethiopia Region 01,Ethiopia,ETH,Low income,1147,8.68,2026-11-30
+B197-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,197,Ethiopia Region 01,Ethiopia,ETH,Low income,391,3.28,2026-11-16
+B197-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,197,Ethiopia Region 01,Ethiopia,ETH,Low income,1769,7.43,2027-01-11
+B197-PAR-13,Paracetamol 500mg,universal,tablet,0.01,197,Ethiopia Region 01,Ethiopia,ETH,Low income,304,2.33,2027-06-18
+B199-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,199,Ethiopia Region 03,Ethiopia,ETH,Low income,84,0.53,2027-04-25
+B199-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,199,Ethiopia Region 03,Ethiopia,ETH,Low income,1967,10.47,2026-12-20
+B199-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,199,Ethiopia Region 03,Ethiopia,ETH,Low income,746,3.11,2027-01-24
+B199-OND-10,Ondansetron 4mg,cancer,tablet,0.19,199,Ethiopia Region 03,Ethiopia,ETH,Low income,2450,11.34,2027-03-13
+B199-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,199,Ethiopia Region 03,Ethiopia,ETH,Low income,1149,7.07,2027-06-21
+B199-ORA-14,Oral rehydration salts,universal,sachet,0.07,199,Ethiopia Region 03,Ethiopia,ETH,Low income,1866,7.95,2026-12-10
+B207-ORA-14,Oral rehydration salts,universal,sachet,0.07,207,Malawi Region 03,Malawi,MWI,Low income,1961,14.03,2027-05-26
+B207-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,207,Malawi Region 03,Malawi,MWI,Low income,360,2.22,2027-06-17
+B207-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,207,Malawi Region 03,Malawi,MWI,Low income,252,1.27,2026-11-24
+B207-MET-04,Metformin 500mg,diabetes,tablet,0.03,207,Malawi Region 03,Malawi,MWI,Low income,516,8.52,2026-11-19
+B207-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,207,Malawi Region 03,Malawi,MWI,Low income,5118,50.6,2027-04-08
+B207-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,207,Malawi Region 03,Malawi,MWI,Low income,291,5.2,2027-02-05
+B210-MET-04,Metformin 500mg,diabetes,tablet,0.03,210,Rwanda Region 02,Rwanda,RWA,Low income,747,6.2,2027-01-23
+B210-ORA-14,Oral rehydration salts,universal,sachet,0.07,210,Rwanda Region 02,Rwanda,RWA,Low income,1858,10.81,2026-11-29
+B210-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,210,Rwanda Region 02,Rwanda,RWA,Low income,914,13.72,2027-03-01
+B210-PAR-13,Paracetamol 500mg,universal,tablet,0.01,210,Rwanda Region 02,Rwanda,RWA,Low income,310,1.51,2027-03-01
+B212-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,212,Rwanda Region 04,Rwanda,RWA,Low income,303,12.4,2026-12-15
+B212-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,212,Rwanda Region 04,Rwanda,RWA,Low income,296,1.93,2027-03-15
+B212-MET-04,Metformin 500mg,diabetes,tablet,0.03,212,Rwanda Region 04,Rwanda,RWA,Low income,377,4.1,2027-03-10
+B011-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,11,United Kingdom Region 11,United Kingdom,GBR,High income,1909,8.33,2026-11-30
+B011-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,11,United Kingdom Region 11,United Kingdom,GBR,High income,734,15.17,2027-04-07
+B011-OND-10,Ondansetron 4mg,cancer,tablet,0.19,11,United Kingdom Region 11,United Kingdom,GBR,High income,732,44.9,2027-05-05
+B011-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,11,United Kingdom Region 11,United Kingdom,GBR,High income,602,10.97,2027-04-24
+B011-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,11,United Kingdom Region 11,United Kingdom,GBR,High income,423,1.92,2026-12-09
+B011-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,11,United Kingdom Region 11,United Kingdom,GBR,High income,663,8.36,2027-02-12
+B012-PAR-13,Paracetamol 500mg,universal,tablet,0.01,12,United Kingdom Region 12,United Kingdom,GBR,High income,454,6.65,2027-05-13
+B012-MET-04,Metformin 500mg,diabetes,tablet,0.03,12,United Kingdom Region 12,United Kingdom,GBR,High income,359,3.18,2027-03-01
+B012-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,12,United Kingdom Region 12,United Kingdom,GBR,High income,472,3.89,2027-01-08
+B017-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,17,Ireland Region 05,Ireland,IRL,High income,346,1.46,2027-02-24
+B017-MET-04,Metformin 500mg,diabetes,tablet,0.03,17,Ireland Region 05,Ireland,IRL,High income,488,15.23,2027-02-14
+B017-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,17,Ireland Region 05,Ireland,IRL,High income,1189,6.12,2027-02-13
+B017-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,17,Ireland Region 05,Ireland,IRL,High income,382,2.41,2027-05-26
+B017-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,17,Ireland Region 05,Ireland,IRL,High income,350,2.23,2027-03-15
+B017-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,17,Ireland Region 05,Ireland,IRL,High income,327,3.53,2027-03-19
+B019-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,19,Ireland Region 07,Ireland,IRL,High income,3894,53.42,2026-12-16
+B019-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,19,Ireland Region 07,Ireland,IRL,High income,1321,32.82,2026-11-16
+B019-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,19,Ireland Region 07,Ireland,IRL,High income,1040,13.11,2026-12-11
+B019-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,19,Ireland Region 07,Ireland,IRL,High income,719,3.92,2027-04-08
+B019-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,19,Ireland Region 07,Ireland,IRL,High income,486,6.09,2027-05-31
+B019-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,19,Ireland Region 07,Ireland,IRL,High income,455,6.54,2027-04-26
+B020-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,20,Ireland Region 08,Ireland,IRL,High income,353,3.94,2027-05-14
+B020-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,20,Ireland Region 08,Ireland,IRL,High income,640,4.06,2027-06-10
+B020-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,20,Ireland Region 08,Ireland,IRL,High income,711,3.38,2026-11-20
+B021-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,21,France Region 01,France,FRA,High income,1482,20.24,2027-05-06
+B021-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,21,France Region 01,France,FRA,High income,1457,24.92,2027-05-27
+B021-MET-04,Metformin 500mg,diabetes,tablet,0.03,21,France Region 01,France,FRA,High income,1074,58.01,2026-11-22
+B022-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,22,France Region 02,France,FRA,High income,1273,21.79,2027-05-01
+B022-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,22,France Region 02,France,FRA,High income,358,3.36,2027-03-31
+B022-ORA-14,Oral rehydration salts,universal,sachet,0.07,22,France Region 02,France,FRA,High income,1976,28.62,2027-03-31
+B022-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,22,France Region 02,France,FRA,High income,397,5.71,2027-02-06
+B022-PAR-13,Paracetamol 500mg,universal,tablet,0.01,22,France Region 02,France,FRA,High income,745,10.86,2027-06-10
+B022-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,22,France Region 02,France,FRA,High income,2592,20.67,2026-11-30
+B023-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,23,France Region 03,France,FRA,High income,782,4.0,2027-01-21
+B023-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,23,France Region 03,France,FRA,High income,808,6.25,2027-01-18
+B023-PAR-13,Paracetamol 500mg,universal,tablet,0.01,23,France Region 03,France,FRA,High income,876,21.96,2027-04-26
+B023-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,23,France Region 03,France,FRA,High income,912,6.68,2027-03-22
+B023-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,23,France Region 03,France,FRA,High income,327,2.63,2027-05-25
+B023-ORA-14,Oral rehydration salts,universal,sachet,0.07,23,France Region 03,France,FRA,High income,555,3.16,2027-02-05
+B027-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,27,France Region 07,France,FRA,High income,540,5.52,2027-06-17
+B027-PAR-13,Paracetamol 500mg,universal,tablet,0.01,27,France Region 07,France,FRA,High income,2760,23.67,2027-06-02
+B027-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,27,France Region 07,France,FRA,High income,1750,13.0,2027-02-07
+B027-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,27,France Region 07,France,FRA,High income,1067,6.07,2026-12-26
+B041-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,41,Netherlands Region 05,Netherlands,NLD,High income,357,5.32,2027-01-21
+B041-ORA-14,Oral rehydration salts,universal,sachet,0.07,41,Netherlands Region 05,Netherlands,NLD,High income,2154,17.08,2027-03-09
+B041-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,41,Netherlands Region 05,Netherlands,NLD,High income,519,5.93,2027-05-30
+B041-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,41,Netherlands Region 05,Netherlands,NLD,High income,759,11.87,2026-11-23
+B041-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,41,Netherlands Region 05,Netherlands,NLD,High income,130,0.97,2027-04-08
+B049-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,49,Austria Region 05,Austria,AUT,High income,2245,12.54,2027-06-16
+B049-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,49,Austria Region 05,Austria,AUT,High income,1348,5.69,2027-02-16
+B049-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,49,Austria Region 05,Austria,AUT,High income,284,1.47,2027-03-31
+B049-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,49,Austria Region 05,Austria,AUT,High income,829,11.89,2027-03-30
+B055-OND-10,Ondansetron 4mg,cancer,tablet,0.19,55,Switzerland Region 03,Switzerland,CHE,High income,4532,23.13,2027-01-21
+B055-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,55,Switzerland Region 03,Switzerland,CHE,High income,1275,22.65,2027-04-19
+B055-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,55,Switzerland Region 03,Switzerland,CHE,High income,467,3.07,2026-11-17
+B055-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,55,Switzerland Region 03,Switzerland,CHE,High income,624,3.27,2027-05-09
+B055-ORA-14,Oral rehydration salts,universal,sachet,0.07,55,Switzerland Region 03,Switzerland,CHE,High income,1631,23.18,2027-05-12
+B055-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,55,Switzerland Region 03,Switzerland,CHE,High income,2834,14.99,2027-06-09
+B058-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,58,Switzerland Region 06,Switzerland,CHE,High income,647,5.41,2027-06-18
+B058-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,58,Switzerland Region 06,Switzerland,CHE,High income,402,1.71,2027-01-29
+B058-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,58,Switzerland Region 06,Switzerland,CHE,High income,557,3.37,2027-06-05
+B058-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,58,Switzerland Region 06,Switzerland,CHE,High income,122,5.44,2027-05-29
+B061-ORA-14,Oral rehydration salts,universal,sachet,0.07,61,Sweden Region 01,Sweden,SWE,High income,1507,10.84,2027-04-27
+B061-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,61,Sweden Region 01,Sweden,SWE,High income,158,1.48,2026-11-25
+B061-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,61,Sweden Region 01,Sweden,SWE,High income,836,3.63,2026-12-29
+B061-PAR-13,Paracetamol 500mg,universal,tablet,0.01,61,Sweden Region 01,Sweden,SWE,High income,2707,24.89,2027-06-16
+B061-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,61,Sweden Region 01,Sweden,SWE,High income,220,1.02,2026-11-28
+B062-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,62,Sweden Region 02,Sweden,SWE,High income,5045,70.76,2027-03-19
+B062-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,62,Sweden Region 02,Sweden,SWE,High income,1996,11.22,2027-02-04
+B062-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,62,Sweden Region 02,Sweden,SWE,High income,548,2.39,2027-02-14
+B062-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,62,Sweden Region 02,Sweden,SWE,High income,1734,67.07,2027-04-06
+B062-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,62,Sweden Region 02,Sweden,SWE,High income,947,4.23,2027-06-19
+B062-OND-10,Ondansetron 4mg,cancer,tablet,0.19,62,Sweden Region 02,Sweden,SWE,High income,2233,44.95,2027-01-30
+B066-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,66,Sweden Region 06,Sweden,SWE,High income,2492,13.08,2027-02-02
+B066-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,66,Sweden Region 06,Sweden,SWE,High income,314,2.19,2027-06-09
+B066-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,66,Sweden Region 06,Sweden,SWE,High income,1022,7.03,2026-11-29
+B066-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,66,Sweden Region 06,Sweden,SWE,High income,463,30.04,2027-06-10
+B071-OND-10,Ondansetron 4mg,cancer,tablet,0.19,71,Norway Region 03,Norway,NOR,High income,1737,79.17,2026-12-02
+B071-MET-04,Metformin 500mg,diabetes,tablet,0.03,71,Norway Region 03,Norway,NOR,High income,359,4.94,2026-12-24
+B071-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,71,Norway Region 03,Norway,NOR,High income,237,2.39,2027-06-20
+B071-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,71,Norway Region 03,Norway,NOR,High income,1963,35.94,2027-05-24
+B071-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,71,Norway Region 03,Norway,NOR,High income,323,4.54,2027-05-02
+B071-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,71,Norway Region 03,Norway,NOR,High income,1026,4.3,2026-11-25
+B073-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,73,Norway Region 05,Norway,NOR,High income,1711,8.98,2027-01-20
+B073-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,73,Norway Region 05,Norway,NOR,High income,518,3.63,2027-04-17
+B073-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,73,Norway Region 05,Norway,NOR,High income,2199,52.1,2026-11-22
+B073-MET-04,Metformin 500mg,diabetes,tablet,0.03,73,Norway Region 05,Norway,NOR,High income,449,22.87,2027-02-22
+B079-OND-10,Ondansetron 4mg,cancer,tablet,0.19,79,Denmark Region 03,Denmark,DNK,High income,1020,11.12,2027-03-14
+B079-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,79,Denmark Region 03,Denmark,DNK,High income,1550,14.17,2027-01-22
+B079-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,79,Denmark Region 03,Denmark,DNK,High income,604,2.93,2027-03-15
+B079-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,79,Denmark Region 03,Denmark,DNK,High income,331,1.92,2026-12-24
+B079-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,79,Denmark Region 03,Denmark,DNK,High income,1291,19.74,2027-01-05
+B079-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,79,Denmark Region 03,Denmark,DNK,High income,918,9.07,2027-03-13
+B081-ORA-14,Oral rehydration salts,universal,sachet,0.07,81,Denmark Region 05,Denmark,DNK,High income,427,5.69,2027-05-11
+B081-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,81,Denmark Region 05,Denmark,DNK,High income,387,3.87,2027-06-12
+B081-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,81,Denmark Region 05,Denmark,DNK,High income,1144,7.57,2026-12-30
+B081-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,81,Denmark Region 05,Denmark,DNK,High income,1187,9.93,2026-11-30
+B081-MET-04,Metformin 500mg,diabetes,tablet,0.03,81,Denmark Region 05,Denmark,DNK,High income,250,1.57,2027-05-19
+B084-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,84,Denmark Region 08,Denmark,DNK,High income,745,9.22,2026-12-23
+B084-MET-04,Metformin 500mg,diabetes,tablet,0.03,84,Denmark Region 08,Denmark,DNK,High income,130,1.22,2027-02-13
+B084-ORA-14,Oral rehydration salts,universal,sachet,0.07,84,Denmark Region 08,Denmark,DNK,High income,1136,5.86,2027-02-08
+B084-OND-10,Ondansetron 4mg,cancer,tablet,0.19,84,Denmark Region 08,Denmark,DNK,High income,4870,35.74,2027-01-25
+B084-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,84,Denmark Region 08,Denmark,DNK,High income,556,2.62,2027-05-30
+B086-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,86,Finland Region 02,Finland,FIN,High income,767,23.44,2027-05-08
+B086-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,86,Finland Region 02,Finland,FIN,High income,1652,35.19,2027-03-12
+B086-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,86,Finland Region 02,Finland,FIN,High income,124,3.18,2027-02-22
+B086-ORA-14,Oral rehydration salts,universal,sachet,0.07,86,Finland Region 02,Finland,FIN,High income,283,1.82,2027-06-07
+B087-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,87,Finland Region 03,Finland,FIN,High income,1485,25.62,2027-06-21
+B087-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,87,Finland Region 03,Finland,FIN,High income,188,1.11,2027-01-23
+B087-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,87,Finland Region 03,Finland,FIN,High income,465,2.49,2027-01-25
+B087-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,87,Finland Region 03,Finland,FIN,High income,360,2.02,2027-05-22
+B087-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,87,Finland Region 03,Finland,FIN,High income,1175,33.24,2027-05-07
+B087-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,87,Finland Region 03,Finland,FIN,High income,272,1.18,2027-01-09
+B089-ORA-14,Oral rehydration salts,universal,sachet,0.07,89,Finland Region 05,Finland,FIN,High income,311,2.18,2027-04-14
+B089-OND-10,Ondansetron 4mg,cancer,tablet,0.19,89,Finland Region 05,Finland,FIN,High income,914,6.94,2027-05-30
+B089-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,89,Finland Region 05,Finland,FIN,High income,1027,13.56,2027-01-23
+B089-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,89,Finland Region 05,Finland,FIN,High income,3449,20.09,2027-06-20
+B089-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,89,Finland Region 05,Finland,FIN,High income,699,3.51,2026-11-19
+B100-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,100,Spain Region 08,Spain,ESP,High income,2330,22.9,2026-12-09
+B100-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,100,Spain Region 08,Spain,ESP,High income,343,4.48,2027-01-22
+B100-MET-04,Metformin 500mg,diabetes,tablet,0.03,100,Spain Region 08,Spain,ESP,High income,645,4.02,2026-11-24
+B109-MET-04,Metformin 500mg,diabetes,tablet,0.03,109,United States Region 01,United States,USA,High income,768,4.64,2026-11-23
+B109-ORA-14,Oral rehydration salts,universal,sachet,0.07,109,United States Region 01,United States,USA,High income,4128,27.79,2026-12-17
+B109-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,109,United States Region 01,United States,USA,High income,876,5.65,2026-12-31
+B109-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,109,United States Region 01,United States,USA,High income,264,3.67,2027-01-16
+B109-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,109,United States Region 01,United States,USA,High income,1287,6.64,2026-11-29
+B109-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,109,United States Region 01,United States,USA,High income,560,22.27,2027-02-23
+B110-PAR-13,Paracetamol 500mg,universal,tablet,0.01,110,United States Region 02,United States,USA,High income,1422,9.17,2027-03-11
+B110-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,110,United States Region 02,United States,USA,High income,492,11.02,2027-06-05
+B110-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,110,United States Region 02,United States,USA,High income,920,34.03,2027-05-23
+B110-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,110,United States Region 02,United States,USA,High income,1326,19.66,2027-05-03
+B110-MET-04,Metformin 500mg,diabetes,tablet,0.03,110,United States Region 02,United States,USA,High income,1418,6.32,2027-02-10
+B116-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,116,United States Region 08,United States,USA,High income,315,2.09,2027-03-08
+B116-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,116,United States Region 08,United States,USA,High income,715,4.65,2027-05-19
+B116-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,116,United States Region 08,United States,USA,High income,1585,28.85,2027-05-08
+B119-PAR-13,Paracetamol 500mg,universal,tablet,0.01,119,United States Region 11,United States,USA,High income,435,27.09,2027-02-11
+B119-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,119,United States Region 11,United States,USA,High income,149,0.68,2027-01-05
+B119-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,119,United States Region 11,United States,USA,High income,607,21.74,2027-02-02
+B119-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,119,United States Region 11,United States,USA,High income,434,1.83,2027-01-23
+B127-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,127,Canada Region 07,Canada,CAN,High income,256,1.29,2026-12-17
+B127-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,127,Canada Region 07,Canada,CAN,High income,358,4.09,2026-11-17
+B127-ORA-14,Oral rehydration salts,universal,sachet,0.07,127,Canada Region 07,Canada,CAN,High income,1439,7.12,2027-06-12
+B127-OND-10,Ondansetron 4mg,cancer,tablet,0.19,127,Canada Region 07,Canada,CAN,High income,1340,16.1,2026-12-27
+B127-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,127,Canada Region 07,Canada,CAN,High income,430,4.63,2027-04-18
+B130-MET-04,Metformin 500mg,diabetes,tablet,0.03,130,Australia Region 02,Australia,AUS,High income,529,4.32,2026-12-27
+B130-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,130,Australia Region 02,Australia,AUS,High income,9040,470.28,2026-12-18
+B130-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,130,Australia Region 02,Australia,AUS,High income,487,9.45,2027-05-04
+B130-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,130,Australia Region 02,Australia,AUS,High income,775,4.59,2026-11-23
+B134-ORA-14,Oral rehydration salts,universal,sachet,0.07,134,Australia Region 06,Australia,AUS,High income,2803,44.71,2027-01-05
+B134-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,134,Australia Region 06,Australia,AUS,High income,176,1.26,2027-06-23
+B134-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,134,Australia Region 06,Australia,AUS,High income,789,18.81,2027-05-14
+B134-PAR-13,Paracetamol 500mg,universal,tablet,0.01,134,Australia Region 06,Australia,AUS,High income,618,24.69,2026-12-18
+B134-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,134,Australia Region 06,Australia,AUS,High income,1566,18.48,2027-02-12
+B139-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,139,New Zealand Region 03,New Zealand,NZL,High income,870,6.36,2027-06-09
+B139-ORA-14,Oral rehydration salts,universal,sachet,0.07,139,New Zealand Region 03,New Zealand,NZL,High income,1394,5.92,2027-03-07
+B139-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,139,New Zealand Region 03,New Zealand,NZL,High income,123,1.38,2027-06-18
+B139-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,139,New Zealand Region 03,New Zealand,NZL,High income,2074,9.32,2027-04-10
+B140-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,140,New Zealand Region 04,New Zealand,NZL,High income,1120,8.01,2026-12-05
+B140-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,140,New Zealand Region 04,New Zealand,NZL,High income,519,2.22,2027-04-17
+B140-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,140,New Zealand Region 04,New Zealand,NZL,High income,827,12.32,2027-03-09
+B140-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,140,New Zealand Region 04,New Zealand,NZL,High income,923,11.06,2027-04-08
+B140-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,140,New Zealand Region 04,New Zealand,NZL,High income,325,1.54,2027-02-20
+B140-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,140,New Zealand Region 04,New Zealand,NZL,High income,869,11.72,2027-03-31
+B145-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,145,Japan Region 01,Japan,JPN,High income,189,0.91,2027-02-15
+B145-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,145,Japan Region 01,Japan,JPN,High income,895,13.0,2026-12-03
+B145-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,145,Japan Region 01,Japan,JPN,High income,1052,14.65,2027-06-24
+B145-PAR-13,Paracetamol 500mg,universal,tablet,0.01,145,Japan Region 01,Japan,JPN,High income,858,8.04,2027-05-12
+B150-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,150,Japan Region 06,Japan,JPN,High income,763,4.43,2027-03-16
+B150-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,150,Japan Region 06,Japan,JPN,High income,486,2.06,2027-06-07
+B150-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,150,Japan Region 06,Japan,JPN,High income,105,6.6,2027-04-20
+B150-OND-10,Ondansetron 4mg,cancer,tablet,0.19,150,Japan Region 06,Japan,JPN,High income,2047,9.47,2027-05-31
+B159-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,159,South Korea Region 07,South Korea,KOR,High income,1075,8.66,2027-05-10
+B159-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,159,South Korea Region 07,South Korea,KOR,High income,578,4.56,2027-05-06
+B159-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,159,South Korea Region 07,South Korea,KOR,High income,818,6.55,2027-01-10
+B161-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,161,Brazil Region 01,Brazil,BRA,Upper middle income,2575,77.18,2027-03-14
+B161-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,161,Brazil Region 01,Brazil,BRA,Upper middle income,5443,53.09,2026-11-28
+B161-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,161,Brazil Region 01,Brazil,BRA,Upper middle income,567,3.59,2026-11-24
+B161-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,161,Brazil Region 01,Brazil,BRA,Upper middle income,888,8.76,2027-03-05
+B161-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,161,Brazil Region 01,Brazil,BRA,Upper middle income,856,21.05,2027-06-19
+B163-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,163,Brazil Region 03,Brazil,BRA,Upper middle income,138,0.74,2026-11-21
+B163-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,163,Brazil Region 03,Brazil,BRA,Upper middle income,1184,20.24,2027-03-01
+B163-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,163,Brazil Region 03,Brazil,BRA,Upper middle income,148,1.03,2027-06-05
+B163-MET-04,Metformin 500mg,diabetes,tablet,0.03,163,Brazil Region 03,Brazil,BRA,Upper middle income,632,10.16,2026-12-28
+B163-ORA-14,Oral rehydration salts,universal,sachet,0.07,163,Brazil Region 03,Brazil,BRA,Upper middle income,1357,6.51,2027-03-02
+B163-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,163,Brazil Region 03,Brazil,BRA,Upper middle income,989,8.43,2027-05-16
+B164-PAR-13,Paracetamol 500mg,universal,tablet,0.01,164,Brazil Region 04,Brazil,BRA,Upper middle income,582,7.53,2027-02-11
+B164-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,164,Brazil Region 04,Brazil,BRA,Upper middle income,2672,19.08,2027-03-15
+B164-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,164,Brazil Region 04,Brazil,BRA,Upper middle income,111,3.02,2026-12-30
+B164-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,164,Brazil Region 04,Brazil,BRA,Upper middle income,417,3.8,2027-04-30
+B165-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,165,Mexico Region 01,Mexico,MEX,Upper middle income,692,4.37,2026-12-04
+B165-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,165,Mexico Region 01,Mexico,MEX,Upper middle income,3617,28.34,2027-01-09
+B165-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,165,Mexico Region 01,Mexico,MEX,Upper middle income,1292,10.46,2027-06-07
+B165-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,165,Mexico Region 01,Mexico,MEX,Upper middle income,257,2.36,2027-04-02
+B165-MET-04,Metformin 500mg,diabetes,tablet,0.03,165,Mexico Region 01,Mexico,MEX,Upper middle income,539,16.67,2027-06-15
+B166-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,166,Mexico Region 02,Mexico,MEX,Upper middle income,250,4.83,2026-12-15
+B166-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,166,Mexico Region 02,Mexico,MEX,Upper middle income,360,1.52,2026-11-30
+B166-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,166,Mexico Region 02,Mexico,MEX,Upper middle income,1978,23.73,2027-06-17
+B168-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,168,Mexico Region 04,Mexico,MEX,Upper middle income,791,8.98,2027-04-23
+B168-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,168,Mexico Region 04,Mexico,MEX,Upper middle income,783,4.76,2027-04-15
+B168-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,168,Mexico Region 04,Mexico,MEX,Upper middle income,354,10.4,2027-03-07
+B168-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,168,Mexico Region 04,Mexico,MEX,Upper middle income,1016,25.55,2026-11-19
+B168-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,168,Mexico Region 04,Mexico,MEX,Upper middle income,643,8.34,2027-04-21
+B174-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,174,China Region 02,China,CHN,Upper middle income,2044,11.64,2027-03-25
+B174-MET-04,Metformin 500mg,diabetes,tablet,0.03,174,China Region 02,China,CHN,Upper middle income,1027,27.09,2027-04-13
+B174-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,174,China Region 02,China,CHN,Upper middle income,992,19.74,2027-06-17
+B185-ORA-14,Oral rehydration salts,universal,sachet,0.07,185,Nigeria Region 01,Nigeria,NGA,Lower middle income,680,9.38,2027-05-18
+B185-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,185,Nigeria Region 01,Nigeria,NGA,Lower middle income,1095,5.11,2027-04-16
+B185-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,185,Nigeria Region 01,Nigeria,NGA,Lower middle income,354,2.9,2027-01-13
+B185-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,185,Nigeria Region 01,Nigeria,NGA,Lower middle income,256,1.66,2027-04-30
+B186-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,186,Nigeria Region 02,Nigeria,NGA,Lower middle income,1769,8.18,2027-03-17
+B186-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,186,Nigeria Region 02,Nigeria,NGA,Lower middle income,468,5.54,2027-05-12
+B186-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,186,Nigeria Region 02,Nigeria,NGA,Lower middle income,69,0.29,2026-12-20
+B186-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,186,Nigeria Region 02,Nigeria,NGA,Lower middle income,561,3.28,2027-02-04
+B194-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,194,Egypt Region 02,Egypt,EGY,Lower middle income,1195,5.72,2027-01-07
+B194-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,194,Egypt Region 02,Egypt,EGY,Lower middle income,1170,5.66,2027-03-18
+B194-SAL-01,Salbutamol inhaler 100mcg,respiratory,inhaler,2.4,194,Egypt Region 02,Egypt,EGY,Lower middle income,75,2.25,2027-05-16
+B194-MET-04,Metformin 500mg,diabetes,tablet,0.03,194,Egypt Region 02,Egypt,EGY,Lower middle income,1299,8.06,2027-03-07
+B194-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,194,Egypt Region 02,Egypt,EGY,Lower middle income,1065,5.99,2027-06-09
+B194-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,194,Egypt Region 02,Egypt,EGY,Lower middle income,2607,12.42,2027-02-17
+B200-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,200,Ethiopia Region 04,Ethiopia,ETH,Low income,773,10.4,2027-02-27
+B200-MET-04,Metformin 500mg,diabetes,tablet,0.03,200,Ethiopia Region 04,Ethiopia,ETH,Low income,136,1.38,2027-04-26
+B200-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,200,Ethiopia Region 04,Ethiopia,ETH,Low income,424,4.24,2026-12-26
+B200-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,200,Ethiopia Region 04,Ethiopia,ETH,Low income,3553,48.96,2027-05-12
+B200-ORA-14,Oral rehydration salts,universal,sachet,0.07,200,Ethiopia Region 04,Ethiopia,ETH,Low income,1143,8.88,2027-01-03
+B200-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,200,Ethiopia Region 04,Ethiopia,ETH,Low income,756,11.0,2027-04-01
+B201-BIS-09,Bisoprolol 5mg,cardiovascular,tablet,0.04,201,Uganda Region 01,Uganda,UGA,Low income,439,4.41,2026-11-22
+B201-INS-05,Insulin glargine 100IU,diabetes,pen,11.5,201,Uganda Region 01,Uganda,UGA,Low income,429,1.81,2027-01-20
+B201-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,201,Uganda Region 01,Uganda,UGA,Low income,630,3.19,2027-06-08
+B201-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,201,Uganda Region 01,Uganda,UGA,Low income,5316,111.51,2027-03-23
+B201-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,201,Uganda Region 01,Uganda,UGA,Low income,816,10.45,2027-03-01
+B203-ORA-14,Oral rehydration salts,universal,sachet,0.07,203,Uganda Region 03,Uganda,UGA,Low income,1548,13.54,2027-04-10
+B203-AMO-00,Amoxicillin 500mg,respiratory,capsule,0.11,203,Uganda Region 03,Uganda,UGA,Low income,813,12.44,2026-11-24
+B203-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,203,Uganda Region 03,Uganda,UGA,Low income,574,26.21,2027-06-23
+B203-PAR-13,Paracetamol 500mg,universal,tablet,0.01,203,Uganda Region 03,Uganda,UGA,Low income,336,2.54,2027-01-31
+B203-FIL-11,Filgrastim 300mcg,cancer,vial,32.0,203,Uganda Region 03,Uganda,UGA,Low income,1519,6.86,2026-11-28
+B203-OND-10,Ondansetron 4mg,cancer,tablet,0.19,203,Uganda Region 03,Uganda,UGA,Low income,2112,43.67,2026-11-29
+B204-GLI-06,Gliclazide 80mg,diabetes,tablet,0.04,204,Uganda Region 04,Uganda,UGA,Low income,294,6.42,2027-06-17
+B204-AML-08,Amlodipine 5mg,cardiovascular,tablet,0.03,204,Uganda Region 04,Uganda,UGA,Low income,2000,72.16,2027-03-24
+B204-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,204,Uganda Region 04,Uganda,UGA,Low income,553,12.59,2027-06-19
+B204-CEF-02,Ceftriaxone 1g vial,respiratory,vial,0.85,204,Uganda Region 04,Uganda,UGA,Low income,322,2.21,2027-04-13
+B208-MOR-12,Morphine 10mg/ml,cancer,ampoule,1.8,208,Malawi Region 04,Malawi,MWI,Low income,2488,100.18,2027-06-06
+B208-OXY-03,"Oxygen mask, adult",respiratory,mask,1.1,208,Malawi Region 04,Malawi,MWI,Low income,247,10.78,2027-01-22
+B208-ATO-07,Atorvastatin 20mg,cardiovascular,tablet,0.05,208,Malawi Region 04,Malawi,MWI,Low income,862,4.5,2027-01-29
+B208-ORA-14,Oral rehydration salts,universal,sachet,0.07,208,Malawi Region 04,Malawi,MWI,Low income,575,3.39,2027-04-05
+B208-OXY-15,Oxytocin 10IU,universal,ampoule,0.32,208,Malawi Region 04,Malawi,MWI,Low income,1039,5.98,2027-05-21

@@ -72,18 +72,34 @@ def build(rebuild: bool = False, read_only: bool = False) -> duckdb.DuckDBPyConn
     if read_only:
         return con
 
+    # A region is the unit the warehouse actually plans against (212 of them,
+    # many per country), so carry its name and its urban/rural class through
+    # every query rather than labelling a region by its country.
+    region_cols = (
+        "s.system_name, s.area_type, s.hospitals_count,"
+        if has_region_dim(con)
+        else "'Region ' || lpad(CAST(p.system_id AS VARCHAR),3,'0') AS system_name,"
+             " 'Unknown' AS area_type, NULL AS hospitals_count,"
+    )
+    region_join = (
+        "LEFT JOIN dim_health_system s USING (system_id)"
+        if has_region_dim(con)
+        else ""
+    )
     con.execute(
-        """
+        f"""
         CREATE OR REPLACE VIEW v_perf AS
         SELECT
             p.*,
+            {region_cols}
             c.country_name, c.iso3, c.who_region, c.income_group,
             c.is_oecd_member, c.is_eu_member, c.healthcare_model,
             c.population_millions,
             d.year, d.quarter, d.year_quarter, d.pandemic_phase, d.is_acute_pandemic
         FROM fact_health_performance p
-        JOIN country c USING (country_id)
-        JOIN date d USING (date_id)
+        {region_join}
+        JOIN country c ON c.country_id = p.country_id
+        JOIN date d ON d.date_id = p.date_id
         """
     )
     con.execute(

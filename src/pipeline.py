@@ -39,6 +39,7 @@ import algorithms as algo          # noqa: E402
 import data as datalayer           # noqa: E402
 import external as ext             # noqa: E402
 import metrics                     # noqa: E402
+import network as netlayer         # noqa: E402
 import proof as prooflayer         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -270,6 +271,33 @@ def run() -> dict:
     for r in charge.itertuples():
         print(f"\n  [{r.id} \u00b7 SDG {r.sdg_target}] {r.headline}")
         print(f"    {r.method}")
+
+    banner("10. THE LIVE BOARD (stock, beds, doctors)")
+    stock = netlayer.stock_bundle(con)
+    radar = netlayer.capacity_radar(con, supply=supply)
+    pairs = netlayer.radar_matches(radar)
+    docs = netlayer.doctor_network(con, supply=supply)
+    bundle["stock"] = stock
+    bundle["radar"] = radar
+    bundle["radar_pairs"] = pairs
+    bundle["doctors"] = docs
+    print("  stock at risk 45d :", f"{stock['totals']['at_risk']} batches",
+          f"${stock['totals']['at_risk_usd']:,.0f}")
+    print("  rescuable now     :", f"{stock['totals']['rescuable']} batches",
+          f"${stock['totals']['rescuable_usd']:,.0f}")
+    print("  rescue matches    :", stock["totals"]["matched"],
+          f"${stock['totals']['matched_usd']:,.0f}")
+    print("  radar             :", int(radar["full"].sum()), "critical,",
+          int(radar["idle"].sum()), "idle,",
+          int(pairs["resolvable_domestically"].sum()), "domestically resolvable")
+    print("  doctors           :", docs["totals"]["requests"], "requests,",
+          docs["totals"]["matched"], "filled,",
+          docs["totals"]["shifts_assigned"], "shifts")
+    stock["risk"].to_csv(OUT / "stock_risk.csv", index=False)
+    stock["matches"].to_csv(OUT / "stock_matches.csv", index=False)
+    docs["requests"].to_csv(OUT / "doctor_requests.csv", index=False)
+    docs["matches"].to_csv(OUT / "doctor_matches.csv", index=False)
+    docs["curve"].to_csv(OUT / "doctor_curve.csv", index=False)
 
     with (OUT / "analysis.pkl").open("wb") as fh:
         pickle.dump(bundle, fh)
