@@ -34,10 +34,23 @@ st.set_page_config(page_title="MEDINE", page_icon="🩺", layout="wide")
 
 
 # --------------------------------------------------------------------------
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner="Building the analysis bundle (first run only)…")
 def load_bundle() -> dict:
-    with (OUT / "analysis.pkl").open("rb") as fh:
-        return pickle.load(fh)
+    """Read the pipeline's bundle, or build it if this is a cold checkout.
+
+    ``out/`` is a build artefact and is not committed, so a fresh clone (and a
+    fresh deploy) has no bundle. Rebuilding here means the app boots from the
+    data alone with no manual step.
+    """
+    pkl = OUT / "analysis.pkl"
+    if pkl.exists():
+        try:
+            with pkl.open("rb") as fh:
+                return pickle.load(fh)
+        except Exception:
+            pass                      # stale or unreadable: rebuild
+    import pipeline
+    return pipeline.run()
 
 
 @st.cache_resource(show_spinner=False)
@@ -459,9 +472,6 @@ def main() -> None:
     st.caption("Healthcare capacity, supplies and waste \u00b7 32 countries \u00b7 212 regions "
                "\u00b7 2018-2024 \u00b7 SDG 3 & 12")
 
-    if not (OUT / "analysis.pkl").exists():
-        st.error("`out/analysis.pkl` not found. Run `./.venv/bin/python src/pipeline.py` first.")
-        st.stop()
     b = load_bundle()
 
     with st.sidebar:

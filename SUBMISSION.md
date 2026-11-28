@@ -66,9 +66,10 @@
 
 1. **Publish the video** — `video/medine_demo.mp4` plus the copy in
    `video/VIDEO_PACKAGE.md`. Public, not unlisted.
-2. **Publish the app** — Streamlit Community Cloud is the shortest path, but it
-   only deploys from a *public* repository. Alternatives that accept a private
-   repo: Render, Railway, Hugging Face Spaces, Cloud Run.
+2. **Publish the app** — `Dockerfile` + `render.yaml` are ready, so Render (or
+   Railway / Cloud Run / Hugging Face Spaces) deploys from this private repo
+   with no code changes. Streamlit Community Cloud is the shortest click path
+   but only deploys from a *public* repository.
 3. **Decide repo visibility** — private protects the approach until the deadline;
    public unlocks Streamlit Cloud, and lets judges and voters read the report,
    the slides and every citation.

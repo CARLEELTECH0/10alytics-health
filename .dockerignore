@@ -1,0 +1,12 @@
+.git
+.venv
+venv
+out
+video/rec
+video/rec.webm
+video/build
+video/audio
+__pycache__
+*.duckdb
+*.duckdb.wal
+.DS_Store

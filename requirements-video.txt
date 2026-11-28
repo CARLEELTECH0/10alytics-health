@@ -1,0 +1,6 @@
+# Video tooling only — not needed to run the app or the analysis pipeline.
+#   ./.venv/bin/pip install -r requirements-video.txt
+# Playwright also needs a browser; on this machine system Chrome is used
+# (channel="chrome"), so no `playwright install` download is required.
+playwright==1.65.2
+edge-tts==7.3.1

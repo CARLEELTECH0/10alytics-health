@@ -57,12 +57,22 @@ docs/          PROJECT_BRIEF.md, REPORT.md, DATA_DICTIONARY.md
 
 ```bash
 python3 -m venv .venv
-./.venv/bin/pip install pandas duckdb plotly streamlit requests tabulate
+./.venv/bin/pip install -r requirements.txt
 
 ./.venv/bin/python src/pipeline.py      # analysis -> out/ (writes analysis.pkl)
 ./.venv/bin/python src/report.py        # -> docs/REPORT.md + out/headline.json
 ./.venv/bin/streamlit run src/app.py    # -> live app
 ```
+
+The app needs no manual build step: if `out/analysis.pkl` is missing it rebuilds
+it from `data/` on first load, so a fresh clone and a fresh deploy both boot
+from the data alone.
+
+## Deploy
+
+`Dockerfile` and `render.yaml` are included, so the app deploys as a container
+with no code changes. The container exposes 8501 and health-checks
+`/_stcore/health`; the bundle builds on first request.
 
 ## Data provenance
 
