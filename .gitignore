@@ -7,6 +7,12 @@ out/
 *.duckdb
 *.duckdb.wal
 
+# Video working files (medine_demo.mp4 is the kept deliverable)
+video/rec/
+video/rec.webm
+video/build/
+video/streamlit.log
+
 # Python
 __pycache__/
 *.py[cod]

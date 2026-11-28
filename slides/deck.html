@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MEDINE — Healthcare Capacity, Supplies and Waste</title>
+<style>
+  :root{
+    --bg:#0b1020; --panel:#131a30; --ink:#eef2ff; --dim:#9aa6c7;
+    --accent:#37e0c8; --accent2:#6ea8fe; --warn:#ff8a5c; --good:#5ee29a;
+    --line:#26304f;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Inter","Segoe UI",system-ui,-apple-system,sans-serif}
+  .deck{height:100vh;width:100vw;position:relative;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:6vh 7vw;display:none;
+    flex-direction:column;justify-content:center;animation:fade .35s ease}
+  .slide.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  h1{font-size:clamp(28px,4.2vw,58px);line-height:1.05;margin:0 0 .3em;letter-spacing:-.02em}
+  h2{font-size:clamp(22px,2.9vw,40px);margin:0 0 .5em;letter-spacing:-.01em}
+  h3{font-size:clamp(16px,1.6vw,22px);color:var(--accent);margin:0 0 .3em;
+    text-transform:uppercase;letter-spacing:.12em}
+  p,li{font-size:clamp(15px,1.5vw,21px);line-height:1.5;color:var(--ink)}
+  .dim{color:var(--dim)}
+  .accent{color:var(--accent)} .accent2{color:var(--accent2)} .warn{color:var(--warn)} .good{color:var(--good)}
+  ul{margin:.4em 0;padding-left:1.2em} li{margin:.35em 0}
+  .grid{display:grid;gap:18px}
+  .g4{grid-template-columns:repeat(4,1fr)} .g3{grid-template-columns:repeat(3,1fr)}
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
+  .kpi{font-size:clamp(24px,3.2vw,46px);font-weight:800;letter-spacing:-.02em}
+  .kpi.sm{font-size:clamp(20px,2.2vw,30px)}
+  .lbl{font-size:clamp(11px,1vw,14px);color:var(--dim);text-transform:uppercase;letter-spacing:.1em}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .pill{display:inline-block;background:#0e2b2a;color:var(--accent);border:1px solid #1c4a44;
+    padding:6px 12px;border-radius:999px;font-size:clamp(11px,1vw,14px)}
+  .foot{position:absolute;left:7vw;bottom:3.2vh;right:7vw;display:flex;justify-content:space-between;
+    color:var(--dim);font-size:clamp(10px,.85vw,12px)}
+  .big-q{font-size:clamp(22px,3vw,42px);font-weight:700;line-height:1.25}
+  table{border-collapse:collapse;width:100%;font-size:clamp(12px,1.2vw,17px)}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.08em;font-size:.8em}
+  .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+  .center{align-items:flex-start}
+  .quote{border-left:4px solid var(--accent);padding-left:18px;font-size:clamp(17px,2vw,28px);
+    font-weight:600;line-height:1.35}
+  .tag{font-size:clamp(11px,.95vw,13px);color:var(--warn);border:1px solid #5a3527;background:#241209;
+    padding:4px 10px;border-radius:8px;display:inline-block}
+  .nav{position:absolute;right:7vw;bottom:3.2vh;color:var(--dim);font-size:12px}
+  .progress{position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:0;transition:width .25s}
+  .split{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center}
+  @media(max-width:820px){.g4,.g3,.g2,.split{grid-template-columns:1fr}}
+  code{background:#0e1730;border:1px solid var(--line);border-radius:6px;padding:1px 6px;
+    font-size:.92em;color:var(--accent2)}
+
+  /* Print / PDF export: one slide per page, fixed 16:9. */
+  @page{size:1280px 720px;margin:0}
+  @media print{
+    html,body{height:auto;background:var(--bg);
+      -webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .deck{height:auto;width:auto;overflow:visible}
+    .slide{display:flex !important;position:relative;inset:auto;
+      width:1280px;height:720px;padding:43px 90px;
+      page-break-after:always;break-after:page;animation:none}
+    .slide:last-child{page-break-after:auto;break-after:auto}
+    .nav,.progress{display:none}
+  }
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1 TITLE -->
+  <section class="slide active center">
+    <div class="pill">10Alytics Global Hackathon 2026 · Track 1: Health · SDG 3 &amp; 12</div>
+    <h1 style="margin-top:.4em">MEDINE</h1>
+    <p class="dim" style="font-size:clamp(16px,1.7vw,24px);margin-top:-.2em">
+      Predictive Healthcare <b>Liquidity &amp; Dispatch</b> Network</p>
+    <div class="quote" style="margin-top:6vh;max-width:26ch">
+      Every dashboard shows you what is already wasted. MEDINE shows what is
+      <span class="accent">about</span> to be wasted, and <span class="accent">where to send it</span>.
+    </div>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>github.com/CARLEELTECH0/10alytics-health</span></div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="slide center">
+    <h3>The scenario</h3>
+    <h2>A regional health authority leaves the pandemic with a board asking one question</h2>
+    <div class="big-q" style="margin-top:2vh">“Why are we still behind — and what do we do about it?”</div>
+    <div class="grid g3" style="margin-top:5vh">
+      <div class="card"><div class="kpi">32</div><div class="lbl">countries</div></div>
+      <div class="card"><div class="kpi">212</div><div class="lbl">fictional regions</div></div>
+      <div class="card"><div class="kpi">28</div><div class="lbl">quarters · 2018–2024</div></div>
+    </div>
+    <p class="dim" style="margin-top:3vh">The data proves the damage. It does not answer the question. Neither does a chart.</p>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>2 / 12</span></div>
+  </section>
+
+  <!-- 3 INSIGHT -->
+  <section class="slide center">
+    <h3>The insight</h3>
+    <h2>It was one shock, not 32.</h2>
+    <p>Emergency 4-hour compliance fell a <b>common</b> amount in <b>every</b> country — that part is
+       the pandemic, and nobody controlled it. What separates the recovered from the stuck is the
+       <b>country-specific residual</b> on top.</p>
+    <div class="grid g3" style="margin-top:4vh">
+      <div class="card"><div class="kpi accent">−10.72 pts</div><div class="lbl">common ED shock (all countries)</div></div>
+      <div class="card"><div class="kpi accent2">11.1 pts</div><div class="lbl">spread between best &amp; worst country</div></div>
+      <div class="card"><div class="kpi">2.68</div><div class="lbl">residual SD — the actionable part</div></div>
+    </div>
+    <p class="dim" style="margin-top:3vh">Almost every team averages these together and ranks a league table. We separate them first.</p>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>3 / 12</span></div>
+  </section>
+
+  <!-- 4 METHOD -->
+  <section class="slide center">
+    <h3>The method</h3>
+    <h2>Separate the unavoidable from the fixable</h2>
+    <div class="split">
+      <div>
+        <table>
+          <tr><th>Country</th><th>Decline</th><th>vs common −10.72</th></tr>
+          <tr><td>RWA</td><td>−17.77</td><td class="warn">+7.05 worse</td></tr>
+          <tr><td>AUT</td><td>−16.86</td><td class="warn">+6.14 worse</td></tr>
+          <tr><td>GBR</td><td>−9.74</td><td class="good">−0.98 better</td></tr>
+          <tr><td>FIN</td><td>−7.21</td><td class="good">−3.51 better</td></tr>
+          <tr><td>KEN</td><td>−6.62</td><td class="good">−4.09 best</td></tr>
+        </table>
+      </div>
+      <div>
+        <div class="card">
+          <div class="lbl">Step 1</div><p>Common shock = cross-country <b>median</b> change.</p>
+          <div class="lbl" style="margin-top:14px">Step 2</div><p>Residual = each country's change <b>minus</b> the common shock.</p>
+          <div class="lbl" style="margin-top:14px">Step 3</div><p>Only the residual is a management number.</p>
+        </div>
+        <p class="dim" style="margin-top:14px">A raw −13-point fall is not actionable. A +7-point residual is.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>4 / 12</span></div>
+  </section>
+
+  <!-- 5 PEERS -->
+  <section class="slide center">
+    <h3>Is it behind — or just different?</h3>
+    <h2>Benchmark against structurally matched peers</h2>
+    <p>Ranking Norway against Malawi is meaningless. We pull real external covariates
+       (GDP, 65+ share, urbanisation, health spend, physicians) and match each country to its
+       <b>6 nearest structural peers</b>.</p>
+    <div class="grid g3" style="margin-top:4vh">
+      <div class="card"><div class="kpi">11<span class="dim" style="font-size:.5em">/32</span></div><div class="lbl">genuinely behind peers on ED care</div></div>
+      <div class="card"><div class="kpi">13<span class="dim" style="font-size:.5em">/32</span></div><div class="lbl">behind peers on elective wait</div></div>
+      <div class="card"><div class="kpi warn">22</div><div class="lbl">countries where the two verdicts disagree</div></div>
+    </div>
+    <p class="dim" style="margin-top:3vh">A raw league table cannot show any of these three facts.</p>
+    <div class="foot"><span>External data: World Bank / WHO, cited in external/SOURCES.md</span><span>5 / 12</span></div>
+  </section>
+
+  <!-- 6 SUPPLY -->
+  <section class="slide center">
+    <h3>Supply availability <span class="tag">modelled</span></h3>
+    <h2>No stock data exists — so we model the gap, honestly</h2>
+    <div class="split">
+      <div>
+        <div class="card">
+          <div class="lbl">Demand index</div><p>respiratory + cardiovascular + diabetes + cancer load</p>
+          <div class="lbl" style="margin-top:12px">Capacity index</div><p>ICU headroom + ED throughput + beds + clinicians</p>
+          <div class="lbl" style="margin-top:12px">Coverage gap</div><p><b>demand − capacity</b>, rescaled 0–100</p>
+        </div>
+      </div>
+      <div>
+        <div class="grid g2">
+          <div class="card"><div class="kpi warn">52</div><div class="lbl">regions under critical stress</div></div>
+          <div class="card"><div class="kpi good">57</div><div class="lbl">regions sitting idle</div></div>
+        </div>
+        <p style="margin-top:16px">Capacity exists. It is in the wrong place.</p>
+        <p class="dim">Relative across the 212 regions — an index, not an absolute stock level.</p>
+      </div>
+    </div>
+    <div class="foot"><span>Synthetic data — supply is modelled, not measured</span><span>6 / 12</span></div>
+  </section>
+
+  <!-- 7 PROCUREMENT -->
+  <section class="slide center">
+    <h3>Procurement</h3>
+    <h2>The cost to close the gap — ranked</h2>
+    <p>No purchase records exist, so procurement is priced as the cost to close the modelled
+       coverage gap at one stated unit cost: <code>(pop/1,000) × gap × unit_cost</code>.</p>
+    <div class="grid g3" style="margin-top:4vh">
+      <div class="card"><div class="kpi accent2">$681.3m</div><div class="lbl">to close every modelled gap</div></div>
+      <div class="card"><div class="kpi sm">1 → 212</div><div class="lbl">regions ranked by return per dollar</div></div>
+      <div class="card"><div class="kpi sm">0 invoices</div><div class="lbl">invented — every constant is a stated default</div></div>
+    </div>
+    <p class="dim" style="margin-top:3vh">This is the procurement order a board should follow.</p>
+    <div class="foot"><span>Synthetic data — unit cost is a stated default</span><span>7 / 12</span></div>
+  </section>
+
+  <!-- 8 WASTE -->
+  <section class="slide center">
+    <h3>Wastage &amp; environmental impact <span class="tag">modelled</span></h3>
+    <h2>A waiting-list bed-day ≠ an ICU bed-day</h2>
+    <div class="grid g4" style="margin-top:3vh">
+      <div class="card"><div class="kpi">790.6M</div><div class="lbl">avoidable bed-days / yr</div></div>
+      <div class="card"><div class="kpi">$632.5bn</div><div class="lbl">modelled cost / yr</div></div>
+      <div class="card"><div class="kpi">30 Mt</div><div class="lbl">CO2e / yr</div></div>
+      <div class="card"><div class="kpi sm">37.9 / 89.5</div><div class="lbl">kgCO2e per ward / ICU bed-day</div></div>
+    </div>
+    <p style="margin-top:4vh">Two <b>real, cited</b> emission factors instead of one flat guess —
+       NHS Sustainable Development Unit / ERM-CSPM, <i>Inpatient Bed Day Module</i>, 2015.</p>
+    <p class="dim">GHG Protocol: procurement is Scope 3 — the largest omitted category. We say so.</p>
+    <div class="foot"><span>Emission factors are real and cited; volumes are modelled</span><span>8 / 12</span></div>
+  </section>
+
+  <!-- 9 DISPATCH -->
+  <section class="slide center">
+    <h3>Dispatch — MEDINE's core recommendation</h3>
+    <h2>Where to send it</h2>
+    <p>Within each country, pair the most stressed region with the most idle region.
+       The transfer is <b>min(need, spare)</b> — computed, never assumed.</p>
+    <div class="card" style="margin-top:2.5vh">
+      <p class="dim" style="margin:0">And the finding that changes the recommendation:</p>
+      <p style="margin:.4em 0 0"><b class="accent">87%</b> of supply stress sits <b>between</b> countries, not within them.
+         Coordination, if it happens, happens across borders.</p>
+    </div>
+    <div class="grid g3" style="margin-top:3vh">
+      <div class="card"><div class="kpi">5</div><div class="lbl">within-country matches</div></div>
+      <div class="card"><div class="kpi accent2">19</div><div class="lbl">cross-country pairs (same income group)</div></div>
+      <div class="card"><div class="kpi sm">4</div><div class="lbl">destination countries</div></div>
+    </div>
+    <p class="dim" style="margin-top:2vh">Every pair is a modelled recommendation. A human decides. Nothing moves on its own.</p>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>9 / 12</span></div>
+  </section>
+
+  <!-- 10 NUMBERS -->
+  <section class="slide center">
+    <h3>The numbers at a glance</h3>
+    <div class="grid g4" style="margin-top:1vh">
+      <div class="card"><div class="kpi accent">−10.72</div><div class="lbl">common ED shock, pts</div></div>
+      <div class="card"><div class="kpi">23/32</div><div class="lbl">persistent elective backlogs</div></div>
+      <div class="card"><div class="kpi warn">52/212</div><div class="lbl">critical supply regions</div></div>
+      <div class="card"><div class="kpi accent2">$681.3m</div><div class="lbl">to close every gap</div></div>
+      <div class="card"><div class="kpi">790.6M</div><div class="lbl">avoidable bed-days / yr</div></div>
+      <div class="card"><div class="kpi">$632.5bn</div><div class="lbl">modelled waste cost / yr</div></div>
+      <div class="card"><div class="kpi">30 Mt</div><div class="lbl">avoidable CO2e / yr</div></div>
+      <div class="card"><div class="kpi good">+7.05</div><div class="lbl">worst residual (Rwanda), pts</div></div>
+    </div>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>10 / 12</span></div>
+  </section>
+
+  <!-- 11 LIMITS -->
+  <section class="slide center">
+    <h3>Honesty</h3>
+    <h2>What this cannot show — stated before you ask</h2>
+    <div class="grid g2">
+      <div class="card"><p><b>The dataset is synthetic.</b> Simulated for this challenge — not real evidence.</p></div>
+      <div class="card"><p><b>Supply is modelled, not measured.</b> No stock records exist in the pack.</p></div>
+      <div class="card"><p><b>No procurement data.</b> Procurement is the cost to close a modelled gap.</p></div>
+      <div class="card"><p><b>No environmental columns.</b> Carbon is a model on published factors, as a range.</p></div>
+      <div class="card"><p><b>ICU beds inferred</b> at 5% of total; exposed as a slider, not a constant.</p></div>
+      <div class="card"><p><b>Allocation is observational</b>, not a trial effect — a prioritisation heuristic.</p></div>
+    </div>
+    <div class="foot"><span>Every limitation is owned in the app and the report</span><span>11 / 12</span></div>
+  </section>
+
+  <!-- 12 CLOSE -->
+  <section class="slide center">
+    <h3>MEDINE</h3>
+    <h1 style="font-size:clamp(24px,3.4vw,46px)">Capacity, supplies and waste —<br>
+      <span class="accent">turned into a decision.</span></h1>
+    <div class="row" style="margin-top:3vh">
+      <div class="card" style="flex:1;min-width:220px">
+        <div class="lbl">Live demo</div><p>Streamlit app — 6 pages</p>
+        <div class="lbl" style="margin-top:12px">Report</div><p><code>docs/REPORT.md</code></p>
+      </div>
+      <div class="card" style="flex:1;min-width:220px">
+        <div class="lbl">Repo</div><p><code>github.com/CARLEELTECH0/10alytics-health</code></p>
+        <div class="lbl" style="margin-top:12px">Made with</div><p>DuckDB · pandas · Plotly · Streamlit</p>
+      </div>
+    </div>
+    <p class="dim" style="margin-top:3vh">Built for the 10Alytics Global Hackathon 2026 · Track 1: Health · SDG 3 &amp; 12</p>
+    <div class="foot"><span>Synthetic data — modelled, not real evidence</span><span>12 / 12</span></div>
+  </section>
+
+  <div class="progress" id="bar"></div>
+</div>
+<script>
+  const slides=[...document.querySelectorAll('.slide')];
+  let i=0;
+  function show(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';
+  }
+  document.addEventListener('keydown',e=>{
+    if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(e.key)){e.preventDefault();show(i+1);}
+    if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(e.key)){e.preventDefault();show(i-1);}
+    if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1);
+  });
+  document.addEventListener('click',e=>{ if(e.clientX>innerWidth*0.5)show(i+1); else show(i-1); });
+  show(0);
+</script>
+</body>
+</html>

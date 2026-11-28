@@ -1,0 +1,78 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "+10%",
+  "lead_in_ms": 900,
+  "scenes": [
+    {
+      "id": "title",
+      "surface": "slide",
+      "slide": 0,
+      "text": "MEDINE. The Predictive Healthcare Liquidity and Dispatch Network. Built for the 10Alytics Global Hackathon, health track: healthcare capacity, supplies and waste."
+    },
+    {
+      "id": "problem",
+      "surface": "slide",
+      "slide": 1,
+      "text": "A regional health authority comes out of the pandemic with a worse emergency department, an elective waiting list that never cleared, and one question from the board. Why are we still behind, and what do we do about it? The dataset proves the damage. It does not answer the question."
+    },
+    {
+      "id": "insight",
+      "surface": "slide",
+      "slide": 2,
+      "text": "Here is the insight everything else rests on. It was one shock, not thirty-two. Emergency four-hour compliance fell by a common ten point seven points in every single country. That part is the pandemic, and nobody controlled it. What separates the recovered from the stuck is the country-specific residual on top. A spread of eleven points, with a residual standard deviation of two point seven. Almost every team averages those two together and builds a league table. We separate them first."
+    },
+    {
+      "id": "method",
+      "surface": "slide",
+      "slide": 3,
+      "text": "The method is three steps. The common shock is the cross-country median change. A country's residual is its own decline, minus that shock. Only the residual is a management number. A raw thirteen point fall is not actionable. A plus seven point residual is."
+    },
+    {
+      "id": "peers",
+      "surface": "slide",
+      "slide": 4,
+      "text": "Then we ask a harder question. Is a country actually behind, or just different? Ranking Norway against Malawi is meaningless. So we pull real external data from the World Bank and the W.H.O, and match every country to its six nearest structural peers. Eleven of thirty-two are genuinely behind on emergency care. Thirteen on elective waiting. And the two verdicts disagree for twenty-two countries."
+    },
+    {
+      "id": "app_exec",
+      "surface": "app",
+      "page": "Executive summary",
+      "scroll": 0.0,
+      "text": "Now the app. This is every number in one place, pulled live from the same analysis pipeline the report uses. The common shock, the country spread, the avoidable bed-days, the modelled waste cost, the carbon, and the regions under critical supply stress."
+    },
+    {
+      "id": "app_capacity",
+      "surface": "app",
+      "page": "Capacity & shock",
+      "scroll": 0.0,
+      "text": "Here is the decomposition again, interactively. Every country sits against the shared shock. The ones above the line fell further than the pack. Those are the countries a board should actually ask about."
+    },
+    {
+      "id": "app_supply",
+      "surface": "app",
+      "page": "Supply & procurement",
+      "scroll": 0.0,
+      "text": "Supply availability. The dataset has no stock or inventory columns at all, so we model it honestly. A demand index against a capacity index, for every one of the two hundred and twelve regions. Fifty-two regions are under critical stress. Fifty-seven sit idle. Capacity exists. It is in the wrong place. So we rank procurement by return per dollar, and produce a dispatch board."
+    },
+    {
+      "id": "app_waste",
+      "surface": "app",
+      "page": "Waste & environment",
+      "scroll": 0.0,
+      "text": "Waste. No environmental columns exist either, so carbon is a model built on two real, cited N.H.S. emission factors. One for a ward bed-day, one for an I.C.U. bed-day. A waiting-list bed-day is never priced the same as an I.C.U. bed-day."
+    },
+    {
+      "id": "app_budget",
+      "surface": "app",
+      "page": "Budget simulator",
+      "scroll": 0.0,
+      "text": "And this is the prescription. Move the budget, and the plan re-optimises. Nurses, beds, discharge pathways, ranked by marginal return. A descriptive dashboard stops at the chart. This gives the board a costed, line-by-line plan."
+    },
+    {
+      "id": "close",
+      "surface": "slide",
+      "slide": 11,
+      "text": "MEDINE turns capacity, supplies and waste into a decision. Everything you have seen is modelled from the synthetic challenge dataset, and is not real-world evidence. Every external value is cited. The code, the report and the live app are all in the repository."
+    }
+  ]
+}

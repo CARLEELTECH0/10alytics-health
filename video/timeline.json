@@ -1,0 +1,79 @@
+[
+  {
+    "id": "title",
+    "start_ms": 1477,
+    "end_ms": 13556,
+    "audio": "video/audio/scene_title.mp3",
+    "duration_ms": 11280
+  },
+  {
+    "id": "problem",
+    "start_ms": 14245,
+    "end_ms": 31247,
+    "audio": "video/audio/scene_problem.mp3",
+    "duration_ms": 16536
+  },
+  {
+    "id": "insight",
+    "start_ms": 31932,
+    "end_ms": 62375,
+    "audio": "video/audio/scene_insight.mp3",
+    "duration_ms": 29928
+  },
+  {
+    "id": "method",
+    "start_ms": 63063,
+    "end_ms": 81103,
+    "audio": "video/audio/scene_method.mp3",
+    "duration_ms": 17592
+  },
+  {
+    "id": "peers",
+    "start_ms": 81791,
+    "end_ms": 108226,
+    "audio": "video/audio/scene_peers.mp3",
+    "duration_ms": 25944
+  },
+  {
+    "id": "app_exec",
+    "start_ms": 112872,
+    "end_ms": 128274,
+    "audio": "video/audio/scene_app_exec.mp3",
+    "duration_ms": 15384
+  },
+  {
+    "id": "app_capacity",
+    "start_ms": 130127,
+    "end_ms": 142593,
+    "audio": "video/audio/scene_app_capacity.mp3",
+    "duration_ms": 12456
+  },
+  {
+    "id": "app_supply",
+    "start_ms": 144357,
+    "end_ms": 171592,
+    "audio": "video/audio/scene_app_supply.mp3",
+    "duration_ms": 25896
+  },
+  {
+    "id": "app_waste",
+    "start_ms": 174118,
+    "end_ms": 190517,
+    "audio": "video/audio/scene_app_waste.mp3",
+    "duration_ms": 16392
+  },
+  {
+    "id": "app_budget",
+    "start_ms": 192208,
+    "end_ms": 210874,
+    "audio": "video/audio/scene_app_budget.mp3",
+    "duration_ms": 16392
+  },
+  {
+    "id": "close",
+    "start_ms": 211649,
+    "end_ms": 228593,
+    "audio": "video/audio/scene_close.mp3",
+    "duration_ms": 16176
+  }
+]

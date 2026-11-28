@@ -1,0 +1,107 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "+10%",
+  "lead_in_ms": 900,
+  "scenes": [
+    {
+      "id": "title",
+      "surface": "slide",
+      "slide": 0,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_title.mp3",
+      "duration_ms": 11280
+    },
+    {
+      "id": "problem",
+      "surface": "slide",
+      "slide": 1,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_problem.mp3",
+      "duration_ms": 16536
+    },
+    {
+      "id": "insight",
+      "surface": "slide",
+      "slide": 2,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_insight.mp3",
+      "duration_ms": 29928
+    },
+    {
+      "id": "method",
+      "surface": "slide",
+      "slide": 3,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_method.mp3",
+      "duration_ms": 17592
+    },
+    {
+      "id": "peers",
+      "surface": "slide",
+      "slide": 4,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_peers.mp3",
+      "duration_ms": 25944
+    },
+    {
+      "id": "app_exec",
+      "surface": "app",
+      "slide": null,
+      "page": "Executive summary",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_exec.mp3",
+      "duration_ms": 15384
+    },
+    {
+      "id": "app_capacity",
+      "surface": "app",
+      "slide": null,
+      "page": "Capacity & shock",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_capacity.mp3",
+      "duration_ms": 12456
+    },
+    {
+      "id": "app_supply",
+      "surface": "app",
+      "slide": null,
+      "page": "Supply & procurement",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_supply.mp3",
+      "duration_ms": 25896
+    },
+    {
+      "id": "app_waste",
+      "surface": "app",
+      "slide": null,
+      "page": "Waste & environment",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_waste.mp3",
+      "duration_ms": 16392
+    },
+    {
+      "id": "app_budget",
+      "surface": "app",
+      "slide": null,
+      "page": "Budget simulator",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_budget.mp3",
+      "duration_ms": 16392
+    },
+    {
+      "id": "close",
+      "surface": "slide",
+      "slide": 11,
+      "page": null,
+      "scroll": 0.0,
+      "audio": "video/audio/scene_close.mp3",
+      "duration_ms": 16176
+    }
+  ],
+  "total_ms": 203976
+}
