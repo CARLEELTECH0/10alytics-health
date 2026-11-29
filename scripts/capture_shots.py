@@ -80,8 +80,10 @@ def capture_streamlit(page) -> None:
         url = f"http://127.0.0.1:{port}"
         _wait_http(url)
         page.set_viewport_size({"width": 1440, "height": 900})
-        page.goto(url, wait_until="networkidle", timeout=60_000)
-        page.wait_for_timeout(1800)
+        page.goto(url, wait_until="domcontentloaded", timeout=60_000)
+        page.wait_for_selector('[data-baseweb="tab"]', timeout=45_000)
+        page.wait_for_selector('[data-testid="stMetric"]', timeout=30_000)
+        page.wait_for_timeout(1500)
 
         # Hide Streamlit chrome & sidebar padding slightly for crisp framing
         page.evaluate("""() => {
@@ -126,9 +128,14 @@ def capture_streamlit(page) -> None:
 
         # 7_foreign.png: Integration tab scrolled to foreign export demo
         page.evaluate("window.scrollTo(0, 520)")
-        page.wait_for_timeout(400)
+        page.wait_for_timeout(600)
         page.screenshot(path=str(SHOTS / "7_foreign.png"))
         print("captured 7_foreign.png")
+
+        # Verify all Streamlit shots are non-blank (> 25 KB)
+        for fn in ["1_rescue.png", "2_beds.png", "3_doctors.png", "4_search.png", "6_integration_b.png", "7_foreign.png"]:
+            sz = (SHOTS / fn).stat().st_size
+            assert sz > 25_000, f"Screenshot {fn} looks blank ({sz} bytes)"
 
         # ml_streamlit.png: ML forecast sidebar page
         radios = page.locator('[data-testid="stSidebar"] label')
@@ -155,8 +162,11 @@ def main() -> None:
         browser = p.chromium.launch(channel="chrome", args=["--no-sandbox", "--disable-gpu"])
         page = browser.new_page()
         capture_portal(page)
-        capture_streamlit(page)
         browser.close()
+    for fn in ["facility_top.png", "live.png", "pharmacy.png", "pharmacy_community.png",
+               "radar.png", "supply.png", "waste.png", "ml.png", "method.png"]:
+        sz = (SHOTS / fn).stat().st_size
+        assert sz > 25_000, f"Screenshot {fn} looks blank ({sz} bytes)"
     print(f"all screenshots written to {SHOTS}")
 
 

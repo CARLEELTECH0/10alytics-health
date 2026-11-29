@@ -43,7 +43,7 @@ a{color:var(--accent);text-underline-offset:2px}
 .sub{display:block;font-size:12px;color:var(--muted);margin-top:var(--s1);letter-spacing:0}
 .unit{font-size:12px;color:var(--muted)}
 .num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--text)}
+h1,h2,h3,h4{margin:0;line-height:1.2;font-weight:700;letter-spacing:-.01em;color:var(--text);text-wrap:balance}
 h1{font-size:clamp(24px,3.2vw,34px)}
 h2{font-size:clamp(19px,2.2vw,24px)}
 h3{font-size:17px}
@@ -425,17 +425,15 @@ html,body{overflow-x:clip}
 <!-- ================= LIVE ================= -->
 <section class="panel" id="p-live" aria-labelledby="live-h1">
   <div class="head"><div>
-    <p class="eyebrow">MEDINE · page one</p>
-    <h1 id="live-h1">Nothing here is bought. Nothing here is built.</h1>
-    <p class="lede">Every other board shows you what is already wasted. MEDINE shows what is
-    <span class="accent">about to be</span> wasted — and where to send it, tonight.</p>
+    <p class="eyebrow">Network dispatch · live</p>
+    <h1 id="live-h1">Active dispatch board</h1>
+    <p class="lede">Expiring pharmacy batches, idle bed capacity, and clinician shift matches across 212 regions.</p>
   </div></div>
 
   <div class="hero">
     <div>
-      <h2>What is about to be wasted</h2>
-      <p>Finds the medicine, beds and clinicians about to go to waste, and moves each one
-      to where it is needed. One engine, three outputs an operator can use tonight.</p>
+      <h2>Dispatch queue &amp; routing</h2>
+      <p>FEFO 45-day stock scanner, regional bed pairings, and clinician shift coverage.</p>
       <p class="mt3">
         <button class="btn-primary" type="button" data-go="facility">Go to my facility</button></p>
     </div>
@@ -626,7 +624,7 @@ html,body{overflow-x:clip}
 <section class="panel" id="p-radar" aria-labelledby="radar-h1">
   <div class="head"><div>
     <p class="eyebrow">Capacity · 212 regions</p>
-    <h1 id="radar-h1">Nothing needs to be built.</h1>
+    <h1 id="radar-h1">Regional bed capacity radar</h1>
     <p class="lede">Plot every region by capacity against demand. The critical are not
     everywhere the idle are — <span class="accent">0 countries hold both</span> — so the fix
     is a movement plan, not a building programme.</p>
@@ -655,8 +653,8 @@ html,body{overflow-x:clip}
 <!-- ================= SUPPLY ================= -->
 <section class="panel" id="p-supply" aria-labelledby="supply-h1">
   <div class="head"><div>
-    <p class="eyebrow">Supply &amp; procurement · the prescription</p>
-    <h1 id="supply-h1">A descriptive dashboard stops at the chart.</h1>
+    <p class="eyebrow">Supply &amp; procurement · allocation</p>
+    <h1 id="supply-h1">Supply &amp; budget allocation</h1>
     <p class="lede">MEDINE re-optimises the spend: rank every region by marginal return,
     buy the cheapest capacity first, and cost the whole gap line by line.</p>
   </div></div>
@@ -686,8 +684,8 @@ html,body{overflow-x:clip}
 <!-- ================= WASTE ================= -->
 <section class="panel" id="p-waste" aria-labelledby="waste-h1">
   <div class="head"><div>
-    <p class="eyebrow">Environment · a model on two cited factors</p>
-    <h1 id="waste-h1">A bed-day is not priced like an I.C.U. bed-day.</h1>
+    <p class="eyebrow">Environment · cited emission factors</p>
+    <h1 id="waste-h1">Avoidable bed-days &amp; emissions</h1>
     <p class="lede">Avoidable bed-days become cost and carbon through two published
     factors. The range is the honest part: it is a stated model, not a measurement.</p>
   </div></div>
@@ -754,9 +752,8 @@ html,body{overflow-x:clip}
 <section class="panel" id="p-method" aria-labelledby="method-h1">
   <div class="head"><div>
     <p class="eyebrow">Method · three steps, then a dispatch</p>
-    <h1 id="method-h1">Separate the shock, then score the destination.</h1>
-    <p class="lede">Almost every team averages the two together and builds a league
-    table. We separate them first — and that is what turns a chart into an order.</p>
+    <h1 id="method-h1">Scoring &amp; dispatch methodology</h1>
+    <p class="lede">Common pandemic shock separated from country-specific residuals before scoring destinations.</p>
   </div></div>
 
   <h2 class="section-title">How MEDINE scores</h2>
@@ -778,7 +775,7 @@ html,body{overflow-x:clip}
   <section class="section" aria-labelledby="method-acts">
     <h2 id="method-acts" class="section-title">Then the engine acts</h2>
     <div class="card">
-      <p class="hint">Same inputs, three outputs an operator can use tonight.</p>
+      <p class="hint">Same inputs, three operational outputs.</p>
       <div class="grid3">
         <div><p class="klabel accent">Dispatch</p><p class="muted">148 orders across hospital
           and community pharmacy, 11 cross-border, drone for the urgent last mile.</p></div>
@@ -1038,7 +1035,22 @@ function initFacility(){
   if(fout) fout.innerHTML=skeleton();
   if(FAC_ERROR){ fout.innerHTML=errorState('Facility data failed to load.'); wireRetry(); return; }
   [...new Set((FAC.regions||[]).map(r=>r.c))].sort().forEach(c=>fcSel.add(new Option(c,c)));
+  // Default to the country/facility with the most active transfers so first view is populated
+  const counts={};
+  (FAC.orders||[]).forEach(o=>{
+    counts[o.fr]=(counts[o.fr]||0)+1;
+    counts[o.to]=(counts[o.to]||0)+1;
+  });
+  let bestReg=null, bestScore=-1;
+  (FAC.regions||[]).forEach(r=>{
+    const hasOut=(FAC.orders||[]).some(o=>o.fr===r.n);
+    const hasIn=(FAC.orders||[]).some(o=>o.to===r.n);
+    const sc=(counts[r.n]||0)+(hasOut&&hasIn?50:0);
+    if(sc>bestScore){bestScore=sc;bestReg=r;}
+  });
+  if(bestReg){ fcSel.value=bestReg.c; }
   fillRegions();
+  if(bestReg){ frSel.value=bestReg.n; }
   fcSel.addEventListener('change',()=>{fillRegions();if(frSel.value)renderFacility(frSel.value);});
   frSel.addEventListener('change',()=>renderFacility(frSel.value));
   if(fopenBtn) fopenBtn.addEventListener('click',()=>renderFacility(frSel.value));

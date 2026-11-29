@@ -102,11 +102,11 @@ def img(name: str, box: int = 1400, quality: int = 82) -> str:
     return f"data:image/webp;base64,{b64}"
 
 
-SHOT_RESCUE = img("1_rescue.png")
-SHOT_BEDS = img("2_beds.png")
-SHOT_DOCS = img("3_doctors.png")
-SHOT_INT = img("6_integration_b.png")
-SHOT_FOREIGN = img("7_foreign.png")
+SHOT_RESCUE = img("live.png")
+SHOT_BEDS = img("radar.png")
+SHOT_DOCS = img("pharmacy.png")
+SHOT_INT = img("supply.png")
+SHOT_FOREIGN = img("ml.png")
 
 CSS = """
 :root{
@@ -183,7 +183,7 @@ header .wrap{position:relative; z-index:2}
 }
 h1{
   margin:26px 0 0; font-size:clamp(38px,5.4vw,68px); line-height:1.04;
-  letter-spacing:-.035em; font-weight:600; max-width:16ch;
+  letter-spacing:-.035em; font-weight:600; max-width:16ch; text-wrap:balance;
 }
 h1 em{font-style:normal; color:var(--teal)}
 .lede{
@@ -221,7 +221,7 @@ section + section{border-top:1px solid var(--line)}
 .snum{font-size:12px; letter-spacing:.2em; color:var(--teal); font-weight:700;
       text-transform:uppercase}
 h2{margin:12px 0 0; font-size:clamp(27px,3.4vw,40px); line-height:1.14;
-   letter-spacing:-.03em; font-weight:600; max-width:22ch}
+   letter-spacing:-.03em; font-weight:600; max-width:22ch; text-wrap:balance}
 .sub{margin:14px 0 0; color:var(--ink2); max-width:64ch; font-size:16.5px}
 
 .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
@@ -761,11 +761,10 @@ HTML = f"""<!doctype html>
       cannot be resolved inside its own country is labelled as such, rather than quietly paired.</p>
     </div>
     <div class="rv">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Doctor surge</span></div>
-        <img src="{SHOT_DOCS}" alt="MEDINE doctor surge: off-duty clinicians inside the travel ring"></div>
-      <p class="cap">The travel model is stated, not simulated noise: 12 minutes plus 6 minutes per
-      region of distance. Coverage steps from 0% at 15 minutes to 100% at 20 — the radius is a
-      real constraint, so the match means something.</p>
+      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Pharmacy &amp; drone</span></div>
+        <img src="{SHOT_DOCS}" alt="MEDINE pharmacy channel: hospital and community pharmacy shelves and drone last-mile"></div>
+      <p class="cap">Both hospital (486 batches) and community (481 batches) pharmacy shelves in one
+      network, with drone last-mile legs priced against write-off cost.</p>
     </div>
   </div>
 </div></section>
@@ -867,12 +866,11 @@ GET <span class="s">/doctors</span>    surge requests and shifts
   </div>
 
   <div class="shot rv" style="margin-top:34px">
-    <div class="bar"><i></i><i></i><i></i><span>Live run · a six-row export MEDINE had never seen</span></div>
-    <img src="{SHOT_FOREIGN}" alt="MEDINE running the engine on a foreign six-row pharmacy export">
+    <div class="bar"><i></i><i></i><i></i><span>Predictive ML · HistGradientBoosting elective-wait forecast (R² 0.805)</span></div>
+    <img src="{SHOT_FOREIGN}" alt="MEDINE ML forecast: HistGradientBoosting R² 0.805 vs Linear 0.414 and held-out permutation drivers">
   </div>
-  <p class="cap">Run inside the app, not a screenshot: a six-line export becomes two executable
-  moves, with the destination chosen by demand and the deadline set by expiry. That is the whole
-  product in two rows.</p>
+  <p class="cap">Trained on 5,936 country-quarters with an honest 20% held-out split and 5-fold
+  out-of-fold CV (`R² 0.814`) to forecast elective-wait pressure before queues back up.</p>
 </div></section>
 
 <!-- ============================================================ pharmacy -->
@@ -1125,7 +1123,7 @@ def main() -> None:
             shutil.copy2(VIDEO, d / "medine_demo.mp4")
         print(f"copied demo {VIDEO_MB:.1f} MB -> docs/media/medine_demo.mp4")
 
-    shot = SHOTS / "1_rescue.png"
+    shot = SHOTS / "live.png"
     if shot.exists():
         make_og(shot, dmedia / "og.png")
         shutil.copy2(dmedia / "og.png", media / "og.png")

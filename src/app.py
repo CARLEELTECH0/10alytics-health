@@ -201,7 +201,7 @@ def page_live(b: dict) -> None:
             f"**{live['booked']:,} transfers booked.** "
             f"${live['value']:,.0f} of medicine moved to a region that will use it, "
             f"{live['shifts']} clinician shifts covered, {live['beds']} idle beds "
-            f"opened to transfer. Nothing here was bought or built."
+            f"opened to transfer. All transfers routed from existing regional capacity and stock."
         )
 
     tab_med, tab_bed, tab_doc, tab_search, tab_road, tab_int = st.tabs(
@@ -1265,8 +1265,7 @@ def main() -> None:
             "Method & sources",
         ], label_visibility="collapsed", key="nav")
         st.divider()
-        st.caption("Every other dashboard shows you what is already wasted. "
-                   "MEDINE shows what is *about* to be wasted, and where to send it.")
+        st.caption("Clinical liquidity & dispatch console across 32 countries and 212 regions.")
         st.divider()
         st.caption(FOOTER)
 
