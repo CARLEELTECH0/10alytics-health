@@ -1,6 +1,6 @@
 # MEDINE — 10Alytics Global Hackathon 2026 submission pack
 
-**Team MEDINE** · **Famakinwa Adedeji · Jimoh Khalilulah · Oniyide Josutofunmi**  
+**Team Hackermon** · **Famakinwa Adedeji · Jimoh Khalilulah Olamilekan · Oniyide Jesutofunmi Emmanuel**  
 **10Alytics Global Hackathon 2026** · **Health track** · **Healthcare Capacity, Supplies and Waste** · **SDG 3 + SDG 12**  
 **MEDINE = Predictive Healthcare Liquidity & Dispatch Network.** Public repo + README + all deliverables below are public. Synthetic data; modelled figures are **not real-world evidence**.
 
@@ -10,18 +10,21 @@
 
 ```text
 Project name: MEDINE — Predictive Healthcare Liquidity & Dispatch Network
-Team: Team MEDINE
-Team members: Famakinwa Adedeji; Jimoh Khalilulah; Oniyide Josutofunmi
+Team: Team Hackermon
+Team Bio: Team Hackermon is a team of 400-level students at Lagos State University of Science and Technology (LASUSTECH), combining skills across AI, machine learning, software engineering, and hardware to build practical healthcare logistics tools.
+Team members: Famakinwa Adedeji (Team Lead); Oniyide Jesutofunmi Emmanuel; Jimoh Khalilulah Olamilekan
 Hackathon: 10Alytics Global Hackathon 2026
 Track: Health
 Challenge: Healthcare Capacity, Supplies and Waste
 SDGs: SDG 3 (Good Health and Well-Being) + SDG 12 (Responsible Consumption and Production)
 
-Live site: https://carleeltech0.github.io/10alytics-health/
-App: https://carleeltech0.github.io/10alytics-health/app.html
+Live site (Vercel, no watermark): https://quick-summit-00qauym.tmp.now
+App (Vercel, no watermark): https://quick-summit-00qauym.tmp.now/app.html
+GitHub Pages mirror: https://carleeltech0.github.io/10alytics-health/
 Public repo + README: https://github.com/CARLEELTECH0/10alytics-health
-Deck PDF (single, <=12 pages): https://carleeltech0.github.io/10alytics-health/MEDINE_deck.pdf
-Video package MP4 + upload copy: https://github.com/CARLEELTECH0/10alytics-health/blob/main/video/medine_demo.mp4 ; https://github.com/CARLEELTECH0/10alytics-health/blob/main/video/VIDEO_PACKAGE.md ; public embed: https://carleeltech0.github.io/10alytics-health/media/medine_demo.mp4
+Deck PDF (single, <=12 pages): https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf · repo source slides/MEDINE_deck.pdf
+Pitch Video (face-to-camera + B-roll, 9.22 MB): video/medine_pitch.mp4
+Demo Video (90s motion + narration, 9.09 MB): video/medine_demo.mp4 · https://carleeltech0.github.io/10alytics-health/media/medine_demo.mp4
 Report: https://carleeltech0.github.io/10alytics-health/REPORT.md
 Submission pack: https://github.com/CARLEELTECH0/10alytics-health/blob/main/SUBMISSION.md
 
@@ -78,7 +81,7 @@ Maps every official rule in the brief to where it is satisfied. "Public" means n
 | Official rule | Where satisfied | Status / evidence |
 |---|---|---|
 | **Deck ≤12 single PDF** | `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, live `https://carleeltech0.github.io/10alytics-health/MEDINE_deck.pdf`, source `slides/deck.html`, `slides/build_deck.py`, `slides/mkpdf.py` | **Done.** Single PDF; 12-page 16:9 deck; `@page{size:1280px 720px;margin:0}`; PDF size **1.26 MB**; warm-neutral light + clinical teal (`#0f766e`) palette; not multiple PDFs; not >12 pages. |
-| **Video ≤10MB MP4/MOV/MKV** | `video/medine_demo.mp4`, `docs/media/medine_demo.mp4`, `video/VIDEO_PACKAGE.md`; live `https://medine-10alytics-health.netlify.app/media/medine_demo.mp4` | **Done.** H.264 + AAC mono, 1280x720, 25fps, **89.40s (~1m 30s)**, **9,092,637 bytes (9.09 MB) <10,000,000**; ElevenLabs narration (`eGKRMk9MJ06jWeNOUX6I`), 5-scene plain-English story covering rescue, shock decomposition, ML (`R² 0.805`), bed/clinician routing, waste/carbon, and proofs. Both `video/` and `docs/media/` are identical. |
+| **Video ≤10MB MP4/MOV/MKV** | `video/medine_pitch.mp4` (face-to-camera pitch, 9.22 MB) & `video/medine_demo.mp4` (narrated demo, 9.09 MB), `docs/media/medine_demo.mp4`, `video/VIDEO_PACKAGE.md` | **Done.** `medine_pitch.mp4` (69.36s, 9,223,410 bytes) + `medine_demo.mp4` (89.40s, 9,092,637 bytes), both H.264 + AAC mono, 1280x720, 25fps, <10 MB. |
 | **Public repo + README** | `https://github.com/CARLEELTECH0/10alytics-health`, `README.md` | **Done.** Public repo, comprehensive README, badges, live links, run/tests, data honesty, team, license/citation. |
 | **All deliverables public** | Site `https://carleeltech0.github.io/10alytics-health/`, app `/app.html`, `docs/REPORT.md`, `docs/MEDINE_deck.pdf`, `docs/media/medine_demo.mp4`, repo `slides/`, `video/`, `docs/`, `SUBMISSION.md`, `README.md` | **Done.** No private-only deliverable; no account needed; no `<REPO_URL>` placeholder; no hidden source requirement; `out/` regenerable and gitignored. |
 | **Team + members on deck title** | `slides/deck.html` title slide, `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, `slides/build_deck.py` `TEAM_NAME` / `MEMBERS_HTML_FALLBACK`, `README.md` | **Done.** Title slide says **Team MEDINE** + members **Famakinwa Adedeji**, **Jimoh Khalilulah**, **Oniyide Josutofunmi**; `<title>` is `MEDINE — Healthcare Capacity, Supplies and Waste`. No invented members. |

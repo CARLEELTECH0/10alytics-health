@@ -298,7 +298,7 @@ select{min-height:44px;padding:0 var(--s3);border-radius:var(--r-md);background:
   border:1px solid var(--muted);color:var(--text);font:600 14px/1.2 var(--sans);width:100%;
   max-width:100%}
 .fhead{display:flex;align-items:flex-start;gap:var(--s3);flex-wrap:wrap;margin-bottom:var(--s4)}
-.fhead-main{min-width:0;flex:1}
+.fhead-main{min-width:0;flex:1 1 260px}
 .fhead h2{margin-top:var(--s1)}
 .fbadge{font-size:12px;font-weight:600;padding:var(--s1) var(--s3);border-radius:999px;
   border:1px solid var(--border);color:var(--muted);background:var(--surface-2);white-space:nowrap}
@@ -372,12 +372,19 @@ select{min-height:44px;padding:0 var(--s3);border-radius:var(--r-md);background:
   .topbar{padding:var(--s3) var(--s4)}
   .picker{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
+  .act-toast{bottom:76px;left:12px;right:12px;max-width:none}
 }
 @media (max-width:480px){
   .kpis{grid-template-columns:1fr}
   .kpi{border-right:0;border-bottom:1px solid var(--border)}
   .kpi:last-child{border-bottom:0}
-  .topbar .pill{display:none}
+  .card{padding:var(--s4)}
+  .topbar{gap:var(--s2);padding:var(--s2) var(--s3)}
+  .topbar .pill:not(#api-pill){display:none}
+  .topbar .pill{padding:5px 10px;font-size:11.5px;min-height:32px}
+  .topbar .btn-secondary{padding:0 var(--s3);min-height:36px;font-size:13px}
+  th,td{padding:8px 10px;font-size:13px}
+  .plot{height:240px}
 }
 @media (max-width:360px){
   .nav button span{display:none}

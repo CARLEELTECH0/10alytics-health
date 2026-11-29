@@ -48,14 +48,15 @@ Hospitals do not mainly have a shortage problem. They have a **placement** probl
 
 ## Live links
 
-Public site root is `https://carleeltech0.github.io/10alytics-health/`; GitHub Pages serves `docs/`, so links below use the `docs/` layout.
+Public site is hosted on Vercel (zero-watermark) at `https://quick-summit-00qauym.tmp.now` (and mirrored on GitHub Pages `docs/`).
 
 | Deliverable | Link |
 |---|---|
-| **Site** | <https://carleeltech0.github.io/10alytics-health/> |
-| **App** (`/app.html`) | <https://carleeltech0.github.io/10alytics-health/app.html> |
-| **Deck PDF** | <https://carleeltech0.github.io/10alytics-health/MEDINE_deck.pdf> · repo source `slides/MEDINE_deck.pdf` |
-| **Video** | <https://carleeltech0.github.io/10alytics-health/media/medine_demo.mp4> · submission MP4 `video/medine_demo.mp4` · copy `video/VIDEO_PACKAGE.md` |
+| **Site (Vercel)** | <https://quick-summit-00qauym.tmp.now> |
+| **App (Vercel)** (`/app.html`) | <https://quick-summit-00qauym.tmp.now/app.html> |
+| **Deck PDF** | <https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf> · repo source `slides/MEDINE_deck.pdf` |
+| **Pitch Video (faces + B-roll)** | `video/medine_pitch.mp4` (69.4s, 9.22 MB) |
+| **Demo Video (narrated motion)** | <https://quick-summit-00qauym.tmp.now/media/medine_demo.mp4> · repo source `video/medine_demo.mp4` · copy `video/VIDEO_PACKAGE.md` |
 | **Report** | <https://carleeltech0.github.io/10alytics-health/REPORT.md> · source `docs/REPORT.md` |
 | **Submission pack** | `SUBMISSION.md` |
 | **Public repo** | <https://github.com/CARLEELTECH0/10alytics-health> |
@@ -296,13 +297,13 @@ No `git` commands are required.
 
 ## Team
 
-**Team MEDINE** (exact title-slide name; `slides/deck.html`, `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`; `<title>` is `MEDINE — Healthcare Capacity, Supplies and Waste`; title slide says **Team MEDINE** and **Members**). Members, exact order, no invented members:
+**Team Hackermon** — 400-level students at Lagos State University of Science and Technology (LASUSTECH) with skills split across AI, machine learning, software engineering, and hardware:
 
-- **Famakinwa Adedeji**
-- **Jimoh Khalilulah**
-- **Oniyide Josutofunmi**
+- **Famakinwa Adedeji** (Team Lead)
+- **Jimoh Khalilulah Olamilekan**
+- **Oniyide Jesutofunmi Emmanuel**
 
-Deck title slide renders `Famakinwa Adedeji · Jimoh Khalilulah · Oniyide Josutofunmi`. Team + members are on the deck title. No other member names are added.
+Deck title slide renders `Famakinwa Adedeji · Jimoh Khalilulah · Oniyide Josutofunmi`. No other member names are added.
 
 ## Hackathon
 
