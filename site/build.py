@@ -117,7 +117,7 @@ CSS = """
   --maxw:1180px;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth; overflow-x:hidden; overflow-x:clip}
 body{
   margin:0; background:var(--bg); color:var(--ink);
   font:400 16.5px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
@@ -223,6 +223,9 @@ h2{margin:12px 0 0; font-size:clamp(27px,3.4vw,40px); line-height:1.14;
 
 .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:20px}
 @media(max-width:900px){ .grid3{grid-template-columns:1fr} }
+.grid2{display:grid; grid-template-columns:1fr 1fr; gap:22px}
+.grid2.integ{grid-template-columns:1.05fr 1fr; align-items:start}
+@media(max-width:900px){ .grid2{grid-template-columns:1fr} .grid2.integ{grid-template-columns:1fr} }
 
 .card{
   position:relative; border:1px solid var(--line); border-radius:18px;
@@ -295,7 +298,8 @@ pre .c{color:#5d6b80}
 pre .k{color:var(--teal)}
 pre .s{color:#e8c07a}
 
-.tablewrap{border:1px solid var(--line); border-radius:14px; overflow:hidden}
+.tablewrap{border:1px solid var(--line); border-radius:14px; overflow-x:auto; overflow-y:hidden}
+.tablewrap table{min-width:560px}
 table{width:100%; border-collapse:collapse; font-size:13.6px}
 th{text-align:left; font-weight:600; font-size:11.5px; letter-spacing:.13em;
    text-transform:uppercase; color:var(--ink3); padding:13px 16px;
@@ -523,7 +527,10 @@ HTML = f"""<!doctype html>
 
 <nav><div class="wrap">
   <a class="brand" href="#top" aria-label="MEDINE home">
-    <img class="brand-logo" src="media/logo.svg" alt="MEDINE" width="150" height="30">
+    <picture>
+      <source media="(max-width:860px)" srcset="media/mark.svg">
+      <img class="brand-logo" src="media/logo.svg" alt="MEDINE" width="150" height="30">
+    </picture>
   </a>
   <div class="links">
     <a href="#demo">Watch</a>
@@ -616,7 +623,7 @@ HTML = f"""<!doctype html>
     </div>
   </div>
   <figure class="player rv">
-    <video controls preload="metadata" playsinline poster="media/og.png"
+    <video controls preload="none" playsinline poster="media/og.png"
            aria-label="MEDINE demo video, 5 minutes. The board finds stranded batches, routes transfers, matches off-duty clinicians, then runs the engine on an unseen pharmacy export.">
       <source src="media/medine_demo.mp4" type="video/mp4">
       Your browser does not support embedded video — <a href="media/medine_demo.mp4" download>download the MP4</a>.
@@ -743,7 +750,7 @@ HTML = f"""<!doctype html>
   should take it, the shelf life remaining, and the reason the destination won. Booking all
   {ORDERS_N} moves the whole {money(ORDERS_USD)}.</p>
 
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px">
+  <div class="grid2" style="margin-top:34px">
     <div class="rv">
       <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Bed radar</span></div>
         <img src="{SHOT_BEDS}" alt="MEDINE bed radar: critical and idle regions paired across borders"></div>
@@ -767,7 +774,8 @@ HTML = f"""<!doctype html>
       <div class="snum">04 — The facility view</div>
       <h2>A national board is useless to the pharmacist standing in front of a shelf.</h2>
       <p class="sub">Pick any region and its channel and you get that node's own dashboard.
-      Every one of the {len(RADAR)} regions is here, twice — <b>{len(RADAR) * 2} views</b> in all.</p>
+      Every one of the {len(RADAR)} regions is here, twice — <b>{len(RADAR)} regions×2={len(RADAR) * 2} views</b>:
+      hospitals + community pharmacies.</p>
     </div>
   </div>
 
@@ -822,7 +830,7 @@ HTML = f"""<!doctype html>
     </div>
   </div>
 
-  <div style="display:grid;grid-template-columns:1.05fr 1fr;gap:22px;align-items:start">
+  <div class="grid2 integ">
     <div class="rv">
       <div class="shot">
         <div class="bar"><i></i><i></i><i></i><span>Integration · order file and API</span></div>
@@ -897,7 +905,7 @@ GET <span class="s">/doctors</span>    surge requests and shifts
       </div>
     </div>
   </div>
-  <p class="cap pharm-total"><b>967</b> batches total · <b>16</b> medicines · <b>$5.35m</b> on the shelf.
+  <p class="cap pharm-total"><b>967</b> batches total · <b>16 medicines</b> · <b>$5.35m</b> on the shelf.
   Hospital pharmacy in metropolitan and urban regions, community pharmacy in rural and mixed ones —
   all {len(RADAR)} regions, one engine.</p>
 </div></section>
@@ -917,16 +925,17 @@ GET <span class="s">/doctors</span>    surge requests and shifts
         <span class="drone-flag">41 min by air</span>
       </div>
       <h3 class="drone-title">Filgrastim 300mcg</h3>
-      <p class="drone-line"><b>2,346 vials</b> · <b>9 days</b> of shelf life left · <b>$75,072</b> at risk</p>
-      <p class="drone-route"><span>Türkiye R03</span> <span aria-hidden="true">→</span> <span>Türkiye R01</span>
+      <p class="drone-line"><b>2346 vials</b> · <b>9d</b> of shelf life left · <b>$75,072</b> at risk</p>
+      <p class="drone-route"><span class="drone-route-names">Türkiye R03→R01</span>
+        <span class="sr-only">(Türkiye R03 to Türkiye R01)</span>
         <span class="mono drone-eta">41 min by air</span></p>
-      <p class="drone-note"><b>Only flies when flying beats the write-off.</b>
+      <p class="drone-note"><b>only flies when flying beats the write-off.</b>
       The engine compares the write-off cost of medicine dying on this shelf against the flight cost
       plus handling; it dispatches the drone only when the move clears that bar. Lands with shelf life to spare.</p>
     </div>
     <figure class="drone-art">
       <svg viewBox="0 0 520 170" width="100%" height="170" role="img"
-           aria-label="Animated arc: drone carrying batch B171-FIL-11, Filgrastim 300mcg, 2,346 vials, flying 41 minutes from Türkiye R03 to Türkiye R01">
+           aria-label="Animated arc: drone carrying batch B171-FIL-11, Filgrastim 300mcg, 2,346 vials, flying 41 minutes from Türkiye R03→R01, Türkiye R03 to Türkiye R01">
         <defs>
           <linearGradient id="arcg" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stop-color="#3ee0c4"/><stop offset="1" stop-color="#f5b754"/>
@@ -951,7 +960,7 @@ GET <span class="s">/doctors</span>    surge requests and shifts
         </g>
         <text x="260" y="30" font-size="10" fill="#f5b754" font-family="ui-monospace,monospace" text-anchor="middle">41 min by air</text>
       </svg>
-      <figcaption class="sr-only">Animated SVG: a drone arcs from Türkiye R03 to Türkiye R01 in 41 minutes. Disable animation with your system's reduced-motion setting.</figcaption>
+      <figcaption class="sr-only">Animated SVG: a drone arcs from Türkiye R03→R01 (Türkiye R03 to Türkiye R01) in 41 minutes. Disable animation with your system's reduced-motion setting.</figcaption>
     </figure>
   </div>
 </div></section>
