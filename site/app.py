@@ -25,7 +25,6 @@ sys.path.insert(0, str(ROOT / "src"))
 
 BUNDLE = pickle.loads((ROOT / "out" / "analysis.pkl").read_bytes())
 HEAD = json.loads((ROOT / "out" / "headline.json").read_text())
-ML = json.loads((ROOT / "out" / "ml_metrics.json").read_text())
 
 AS_OF = date(2026, 11, 28)
 SITE = ROOT / "site"
@@ -298,50 +297,6 @@ for i, d in enumerate(DRONE):
         <span class="sub dfoot-val">worth {usd(d["value"])}</span>
       </div>
     </article>"""
-
-
-def ml_panel_html() -> str:
-    ch = ML["chosen"]
-    ln = ML["linear_baseline"]
-    nv = ML["naive_mean_baseline"]
-    rf = ML["random_forest"]
-    cv5 = ML.get("cv5_oof", ch)
-    kpis = "".join([
-        kpi("Chosen model", "HistGradientBoosting", "scikit-learn · 12 features", "ok"),
-        kpi("Holdout R²", f"{ch['r2']:.3f}", f"vs Linear {ln['r2']:.3f} · Naive {nv['r2']:.3f}", "ok"),
-        kpi("Holdout RMSE", f"{ch['rmse']:.2f} wks", f"MAE {ch['mae']:.2f} wks · n={ML['n_test']:,}"),
-        kpi("5-fold OOF R²", f"{cv5['r2']:.3f}", f"RMSE {cv5['rmse']:.2f} wks · n={ML['n']:,}", "warn"),
-    ])
-    models = [
-        ("Naive mean baseline", nv["r2"], nv["rmse"], "warn"),
-        ("Linear regression", ln["r2"], ln["rmse"], ""),
-        ("Random forest (200 trees)", rf["r2"], rf["rmse"], "ok"),
-        ("HistGradientBoosting (chosen)", ch["r2"], ch["rmse"], "ok"),
-    ]
-    def _meter(pct: float, cls: str = "") -> str:
-        w = max(0.0, min(100.0, float(pct)))
-        return f'<div class="meter"><i class="{cls}" style="width:{w:.1f}%"></i></div>'
-
-    model_rows = "".join(
-        f'<div><div class="mrow"><span>{name}</span>'
-        f'<span class="mv mono">R² {r2:+.3f} · RMSE {rmse:.2f}w</span></div>'
-        f'{_meter(max(0.0, r2 * 100.0), cls)}</div>'
-        for name, r2, rmse, cls in models
-    )
-    imps = ML.get("feature_importances", {})
-    labels = ML.get("feature_labels", {})
-    top_imps = list(imps.items())[:7]
-    max_imp = max((v for _, v in top_imps), default=1.0) or 1.0
-    imp_rows = "".join(
-        f'<div><div class="mrow"><span>{labels.get(f, f)}</span>'
-        f'<span class="mv mono">{v:.3f}</span></div>'
-        f'{_meter(v / max_imp * 100.0, "ok" if i < 3 else "")}</div>'
-        for i, (f, v) in enumerate(top_imps)
-    )
-    return kpis, model_rows, imp_rows
-
-
-ML_KPIS, ML_MODELS_HTML, ML_IMPS_HTML = ml_panel_html()
 
 
 def bars() -> str:
@@ -706,14 +661,16 @@ select{min-height:44px;padding:0 var(--s3);border-radius:var(--r-md);background:
 }
 @media (max-width:820px){
   .shell{grid-template-columns:1fr}
-  .rail{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;
-    gap:var(--s2);padding:var(--s3);border-right:0;border-bottom:1px solid var(--border)}
-  .brand{padding:0}.brand-text small{display:none}
-  .nav{flex-direction:row;flex-wrap:wrap;margin:0;gap:var(--s1);width:100%}
-  .nav button{width:auto;min-height:40px;padding:0 var(--s3);font-size:13px}
-  .nav button span{display:none}
-  .railfoot{display:none}
-  .wrap{padding:var(--s4) var(--s4) var(--s10)}
+  .rail{position:fixed;left:0;right:0;bottom:0;top:auto;height:64px;z-index:40;
+    flex-direction:row;align-items:center;justify-content:space-around;
+    padding:0 var(--s2);border-right:0;border-top:1px solid var(--border);background:var(--surface)}
+  .brand,.railfoot{display:none}
+  .nav{flex-direction:row;margin:0;gap:0;width:100%;justify-content:space-around}
+  .nav button{flex-direction:column;gap:4px;width:auto;min-height:48px;padding:4px 8px;
+    font-size:11px;justify-content:center}
+  .nav button svg{width:20px;height:20px}
+  .nav button span{display:block;font-size:10.5px;line-height:1}
+  .wrap{padding:var(--s4) var(--s4) 92px}
   .topbar{padding:var(--s3) var(--s4)}
   .picker{grid-template-columns:1fr}
   .kpis{grid-template-columns:1fr 1fr}
@@ -753,15 +710,17 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 /* ---- nav ---- */
-const titles={facility:'Facility Workspace',live:'Stock & Rescue',pharmacy:'Pharmacy & Drone',
-  radar:'Beds & Clinicians',supply:'Supply & Budget',waste:'Waste & Carbon',ml:'ML Forecast',method:'Methodology'};
+const titles={facility:'My Facility',live:'Stock Transfers',pharmacy:'Pharmacies & Drone',
+  radar:'Beds & Staff',supply:'Budget & Waste'};
+const alias={waste:'supply',ml:'supply',method:'facility'};
 function go(id,push){
-  const panel=$('#p-'+id); if(!panel) return;
-  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
-  $$('.nav button').forEach(b=>{const on=b.dataset.go===id;
+  const target=alias[id]||id;
+  const panel=$('#p-'+target); if(!panel) return;
+  $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+target));
+  $$('.nav button').forEach(b=>{const on=b.dataset.go===target;
     b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false');});
-  const c=$('#crumb'); if(c)c.textContent=titles[id]||'MEDINE';
-  if(push)history.replaceState(null,'','#'+id);
+  const c=$('#crumb'); if(c)c.textContent=titles[target]||'MEDINE';
+  if(push)history.replaceState(null,'','#'+target);
   requestAnimationFrame(()=>{panel.classList.add('in');countUp(panel);});
   window.scrollTo({top:0,behavior:reduce?'auto':'smooth'});
 }
@@ -1122,6 +1081,23 @@ function clock(){const d=new Date();const el=$('#clock');
   if(el)el.textContent=d.toLocaleDateString('en-GB',{day:'2-digit',month:'short'})+' · '+
     d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});}
 
+/* ---- PWA service worker & install prompt ---- */
+let deferredInstall=null;
+const installBtn=$('#install-app');
+window.addEventListener('beforeinstallprompt',e=>{
+  e.preventDefault(); deferredInstall=e;
+  if(installBtn) installBtn.style.display='inline-flex';
+});
+if(installBtn) installBtn.addEventListener('click',async()=>{
+  if(!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall=null; installBtn.style.display='none';
+});
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
 /* ---- boot ---- */
 function boot(){
   if(reduce){document.querySelectorAll('animateMotion').forEach(e=>e.remove());}
@@ -1142,22 +1118,16 @@ catch(e){
 
 # ---------------------------------------------------------------------- html ---
 NAV = [
-    ("facility", "Facility workspace",
+    ("facility", "My Facility",
      '<path d="M4 21V8l8-4 8 4v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v6M9 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
-    ("live", "Stock & rescue",
+    ("live", "Transfers",
      '<path d="M3 12h4l2 6 4-14 2 8h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
-    ("pharmacy", "Pharmacy & drone",
+    ("pharmacy", "Pharmacies",
      '<path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
-    ("radar", "Beds & clinicians",
+    ("radar", "Beds & Staff",
      '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>'),
-    ("supply", "Supply & budget",
+    ("supply", "Budget",
      '<path d="M4 20V9m5 11V4m5 16v-7m5 7V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
-    ("waste", "Waste & carbon",
-     '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
-    ("ml", "ML forecast",
-     '<path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/>'),
-    ("method", "Methodology",
-     '<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
 ]
 nav_html = "".join(
     f'<button type="button" data-go="{k}" class="{"on" if k == "facility" else ""}" '
@@ -1200,10 +1170,12 @@ HTML = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MEDINE — facility board &amp; network</title>
-<meta name="description" content="MEDINE is a healthcare liquidity and dispatch board: it finds the medicine, beds and clinicians about to go to waste, and moves each one to where it is needed — hospital pharmacy, community pharmacy and drone last-mile included.">
-<meta name="theme-color" content="#f4f1ea">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'><rect width='44' height='44' rx='10' fill='%23fbf9f4'/><path d='M22 11v22M11 22h22' stroke='%230f766e' stroke-width='4.2' stroke-linecap='round'/></svg>">
+<title>MEDINE — Clinical Dispatch</title>
+<meta name="description" content="Clinical dispatch PWA for hospital and community pharmacies: track expiring medicine, bed capacity, and staff shifts.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="192x192" href="media/icon-192.png">
+<link rel="icon" type="image/png" sizes="192x192" href="media/icon-192.png">
 <style>{CSS}</style>
 </head>
 <body>
@@ -1211,20 +1183,20 @@ HTML = f"""<!doctype html>
 <div class="shell">
 <aside class="rail" aria-label="Primary">
   <a class="brand" href="index.html" aria-label="MEDINE home">{LOGO}
-    <span class="brand-text"><b>MEDINE</b><small>Liquidity &amp; dispatch</small></span></a>
+    <span class="brand-text"><b>MEDINE</b><small>Clinical dispatch</small></span></a>
   <nav class="nav" aria-label="Sections">{nav_html}</nav>
-  <p class="railfoot">212 regions · 32 countries<br>as of 28 Nov 2026</p>
+  <p class="railfoot">212 regions · 32 countries<br>Offline-ready PWA</p>
 </aside>
 
 <div class="main">
 <header class="topbar">
-  <span class="crumb" id="crumb">Facility Workspace</span>
+  <span class="crumb" id="crumb">My Facility</span>
   <span class="sp"></span>
   <span class="pill" id="act-count">actions <b>0</b></span>
-  <span class="pill">scan window <b>45 d</b></span>
+  <span class="pill">window <b>45 d</b></span>
   <span class="pill" id="clock"></span>
-  <a class="btn-secondary btn" href="index.html">← Site</a>
-  <a class="btn-secondary btn" href="MEDINE_deck.pdf">Deck</a>
+  <button class="btn-primary btn" type="button" id="install-app" style="display:none;min-height:36px;padding:0 12px;font-size:13px">Install app</button>
+  <a class="btn-secondary btn" href="index.html" style="min-height:36px;padding:0 12px;font-size:13px">Home</a>
 </header>
 
 <main class="wrap" id="main">
@@ -1271,77 +1243,38 @@ HTML = f"""<!doctype html>
 <!-- ================= LIVE ================= -->
 <section class="panel" id="p-live" aria-labelledby="live-h1">
   <div class="head"><div>
-    <p class="eyebrow">Network dispatch · live</p>
-    <h1 id="live-h1">Active dispatch board</h1>
-    <p class="lede">Expiring pharmacy batches, idle bed capacity, and clinician shift matches across 212 regions.</p>
+    <h1 id="live-h1">Stock Transfers</h1>
+    <p class="lede">Expiring batches matched to facilities that need them, ordered by soonest expiry.</p>
   </div></div>
 
-  <div class="hero">
-    <div>
-      <h2>Dispatch queue &amp; routing</h2>
-      <p>FEFO 45-day stock scanner, regional bed pairings, and clinician shift coverage.</p>
-      <p class="mt3">
-        <button class="btn-primary" type="button" data-go="facility">Go to my facility</button></p>
-    </div>
-    <canvas id="orb" aria-hidden="true"></canvas>
-  </div>
-
-  <h2 class="section-title">By the numbers</h2>
   <div class="kpis" role="group" aria-label="Key figures">{LIVE_KPIS}</div>
 
-  <section class="section" aria-labelledby="live-rescue">
-    <h2 id="live-rescue" class="section-title">Rescue board</h2>
-    <div class="card">
-      <h3>Expiring stock routed to the region that needs it</h3>
-      <p class="hint">Ordered by which batch dies first, never by which pile is biggest.
-      Destinations are scored <span class="mono accent">level_z + surge_z</span> inside the
-      batch's own clinical family.</p>
-      <div class="search-bar" style="margin-top:var(--s3)">
-        <input class="search-input" type="search" id="live-q" placeholder="Filter rescue orders by medicine, region, or country…" aria-label="Filter rescue orders">
-      </div>
-      <div class="table-wrap"><table>
-        <caption>Rescue board — expiring stock routed to the region that needs it</caption>
-        <thead><tr><th scope="col">medicine</th><th scope="col">held at</th>
-        <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
-        <th scope="col" class="num">units</th><th scope="col">shelf life</th>
-        <th scope="col" class="num">value</th></tr></thead>
-        <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
-      </table></div>
-      <p class="note">Model output over the synthetic 10Alytics challenge dataset
-      (2018–2024, 32 countries, 212 fictional regions). Not real-world evidence.</p>
+  <div class="card">
+    <h3>Active transfer queue (148 orders)</h3>
+    <p class="hint">Soonest-expiring batches shown first.</p>
+    <div class="search-bar" style="margin-top:var(--s3)">
+      <input class="search-input" type="search" id="live-q" placeholder="Search medicine, region, or country…" aria-label="Search transfer queue">
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="live-doing">
-    <h2 id="live-doing" class="section-title">What the board is doing</h2>
-    <div class="card">
-      <p class="hint">Three failure modes, one engine.</p>
-      <ul class="list">
-        <li><span class="accent">Medicine</span> expires on a shelf 20 km from the ward
-          that needs it.</li>
-        <li><span class="warn">Beds</span> sit empty while the next region turns patients
-          away.</li>
-        <li><span class="danger">Clinicians</span> are off duty, 18 minutes from a full
-          department.</li>
-      </ul>
-      <p class="note">148 orders emitted · 125,100 units moved · 11 cross-border.
-      Every one is a visibility failure, not a shortage.</p>
-    </div>
-  </section>
-  <p class="panel-status" role="status">Live board loaded · 148 orders · 212 regions.</p>
+    <div class="table-wrap"><table>
+      <caption>Expiring medicine transfer queue</caption>
+      <thead><tr><th scope="col">medicine</th><th scope="col">from</th>
+      <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
+      <th scope="col" class="num">units</th><th scope="col">expires in</th>
+      <th scope="col" class="num">value</th></tr></thead>
+      <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
+    </table></div>
+  </div>
+  <p class="panel-status" role="status">148 transfer orders · 212 regions.</p>
 </section>
 
 <!-- ================= PHARMACY ================= -->
 <section class="panel" id="p-pharmacy" aria-labelledby="pharmacy-h1">
   <div class="head"><div>
-    <p class="eyebrow">Pharmacy channel · where medicine actually sits</p>
-    <h1 id="pharmacy-h1">Hospital and community pharmacy, in one network.</h1>
-    <p class="lede">A hospital-only view sees the ward fridge. It misses the community
-    shelf, where most dispensable stock waits — and expires. MEDINE treats every pharmacy
-    as a node: stock in, demand out, drone for the last mile.</p>
+    <h1 id="pharmacy-h1">Pharmacies &amp; Drone</h1>
+    <p class="lede">Hospital and community pharmacy stock, plus urgent air delivery.</p>
   </div></div>
 
-  <div class="seg" role="tablist" aria-label="Pharmacy channel">
+  <div class="seg" role="tablist" aria-label="Pharmacy type">
     <button class="on" type="button" role="tab" data-seg="hospital"
       aria-selected="true">Hospital pharmacy</button>
     <button type="button" role="tab" data-seg="community"
@@ -1350,224 +1283,84 @@ HTML = f"""<!doctype html>
   <p class="panel-status" id="pharmacy-status" role="status" aria-live="polite"></p>
 
   <div class="ph on" id="ph-hospital" role="tabpanel">
-    <h2 class="section-title">Hospital pharmacy</h2>
     <div class="kpis" role="group" aria-label="Hospital pharmacy figures">
-      {kpi("Stockholding sites", n(CH["hospital"]["sites"]), f'{CH["hospital"]["regions"]} regions · metropolitan + urban')}
-      {kpi("Batches on the shelf", n(CH["hospital"]["batches"]), f'{n(CH["hospital"]["units"])} units tracked')}
-      {kpi("Expiring ≤ 45 days", n(CH["hospital"]["soon"]), usd(CH["hospital"]["soon_value"]) + " exposed", "warn")}
-      {kpi("Shelf value at risk", usd(CH["hospital"]["value"]), "list-price basis", "ok")}
+      {kpi("Sites", n(CH["hospital"]["sites"]), f'{CH["hospital"]["regions"]} urban regions')}
+      {kpi("Batches", n(CH["hospital"]["batches"]), f'{n(CH["hospital"]["units"])} units')}
+      {kpi("Expiring ≤ 45 d", n(CH["hospital"]["soon"]), usd(CH["hospital"]["soon_value"]) + " at risk", "warn")}
+      {kpi("Shelf value", usd(CH["hospital"]["value"]), "total held", "ok")}
     </div>
-    <div class="card"><h3>Nearest-expiry stock, hospital pharmacy</h3>
-      <p class="hint">Ranked by value at risk. Each row is a dispatch candidate, not a write-off.</p>
+    <div class="card"><h3>Nearest-expiry hospital stock</h3>
       <div class="table-wrap"><table>
-        <caption>Nearest-expiry stock, hospital pharmacy</caption>
-        <thead><tr><th scope="col">medicine</th><th scope="col">node</th>
-        <th scope="col" class="num">on hand</th><th scope="col">shelf life</th>
+        <caption>Nearest-expiry hospital stock</caption>
+        <thead><tr><th scope="col">medicine</th><th scope="col">facility</th>
+        <th scope="col" class="num">on hand</th><th scope="col">expires in</th>
         <th scope="col" class="num">value</th></tr></thead>
         <tbody>{pharm_table("hospital")}</tbody></table></div></div>
   </div>
 
   <div class="ph" id="ph-community" role="tabpanel">
-    <h2 class="section-title">Community pharmacy</h2>
     <div class="kpis" role="group" aria-label="Community pharmacy figures">
-      {kpi("Stockholding sites", n(CH["community"]["sites"]), f'{CH["community"]["regions"]} regions · rural + mixed')}
-      {kpi("Batches on the shelf", n(CH["community"]["batches"]), f'{n(CH["community"]["units"])} units tracked')}
-      {kpi("Expiring ≤ 45 days", n(CH["community"]["soon"]), usd(CH["community"]["soon_value"]) + " exposed", "warn")}
-      {kpi("Shelf value at risk", usd(CH["community"]["value"]), "list-price basis", "ok")}
+      {kpi("Sites", n(CH["community"]["sites"]), f'{CH["community"]["regions"]} rural &amp; mixed regions')}
+      {kpi("Batches", n(CH["community"]["batches"]), f'{n(CH["community"]["units"])} units')}
+      {kpi("Expiring ≤ 45 d", n(CH["community"]["soon"]), usd(CH["community"]["soon_value"]) + " at risk", "warn")}
+      {kpi("Shelf value", usd(CH["community"]["value"]), "total held", "ok")}
     </div>
-    <div class="card"><h3>Nearest-expiry stock, community pharmacy</h3>
-      <p class="hint">The shelf a hospital dashboard never sees. Same engine, same routing rules.</p>
+    <div class="card"><h3>Nearest-expiry community stock</h3>
       <div class="table-wrap"><table>
-        <caption>Nearest-expiry stock, community pharmacy</caption>
-        <thead><tr><th scope="col">medicine</th><th scope="col">node</th>
-        <th scope="col" class="num">on hand</th><th scope="col">shelf life</th>
+        <caption>Nearest-expiry community stock</caption>
+        <thead><tr><th scope="col">medicine</th><th scope="col">facility</th>
+        <th scope="col" class="num">on hand</th><th scope="col">expires in</th>
         <th scope="col" class="num">value</th></tr></thead>
         <tbody>{pharm_table("community")}</tbody></table></div></div>
   </div>
 
   <section class="section" aria-labelledby="drone-h">
-    <h2 id="drone-h" class="section-title">Drone last-mile</h2>
-    <div class="card">
-      <h3>When a van is too slow</h3>
-      <p class="hint">A batch that dies in days and a clinic two hours away by road is not a
-      procurement problem. For small, time-critical payloads the last mile goes by drone;
-      the engine prices the alternative and only flies when it beats the write-off.</p>
-      <div class="grid3 stretch">{DRONE_CARDS}</div>
-      <p class="note">Drone legs are a modelled option in this build: payload, range and ETA
-      are illustrative, not a live flight plan.</p>
-    </div>
+    <h2 id="drone-h" class="section-title">Urgent drone deliveries</h2>
+    <div class="grid3 stretch">{DRONE_CARDS}</div>
   </section>
-  <p class="panel-status" role="status">Pharmacy channel loaded.</p>
 </section>
 
 <!-- ================= RADAR ================= -->
 <section class="panel" id="p-radar" aria-labelledby="radar-h1">
   <div class="head"><div>
-    <p class="eyebrow">Capacity · 212 regions</p>
-    <h1 id="radar-h1">Regional bed capacity radar</h1>
-    <p class="lede">Plot every region by capacity against demand. The critical are not
-    everywhere the idle are — <span class="accent">0 countries hold both</span> — so the fix
-    is a movement plan, not a building programme.</p>
+    <h1 id="radar-h1">Beds &amp; Staff</h1>
+    <p class="lede">Regions under high patient load paired with regions holding spare beds and staff.</p>
   </div></div>
 
-  <h2 class="section-title">At a glance</h2>
   <div class="kpis" role="group" aria-label="Capacity figures">{RADAR_KPIS}</div>
 
   <div class="grid2 section">
-    <div class="card"><h3>Demand vs capacity, every region</h3>
-      <p class="hint">Above the diagonal: demand outruns capacity. Below: beds sit idle.</p>
-      <div class="plot" role="img" aria-label="Scatter of 212 regions: capacity vs demand.
-        52 critical, 57 idle, 103 balanced."><div class="diag"></div>{SUP_PTS}</div>
+    <div class="card"><h3>Bed capacity vs patient demand</h3>
+      <p class="hint">Above line: high demand. Below line: spare beds available.</p>
+      <div class="plot" role="img" aria-label="212 regions: 52 critical, 57 idle, 103 balanced."><div class="diag"></div>{SUP_PTS}</div>
       <div class="legend">
         <span><i class="danger-dot"></i>Critical 52</span>
-        <span><i class="ok-dot"></i>Idle 57</span>
+        <span><i class="ok-dot"></i>Spare beds 57</span>
         <span><i class="muted-dot"></i>Balanced 103</span></div>
     </div>
-    <div class="card"><h3>Cross-border pairings</h3>
-      <p class="hint">Each one sends spare beds where the need is highest.</p>
+    <div class="card"><h3>Recommended bed pairings (24)</h3>
+      <p class="hint">Send patients or overflow capacity to matched regions.</p>
       <ul class="list">{PAIR_ROWS}</ul></div>
   </div>
-  <p class="panel-status" role="status">Beds &amp; radar loaded · 24 pairings.</p>
 </section>
 
-<!-- ================= SUPPLY ================= -->
+<!-- ================= SUPPLY & WASTE ================= -->
 <section class="panel" id="p-supply" aria-labelledby="supply-h1">
   <div class="head"><div>
-    <p class="eyebrow">Supply &amp; procurement · allocation</p>
-    <h1 id="supply-h1">Supply &amp; budget allocation</h1>
-    <p class="lede">MEDINE re-optimises the spend: rank every region by marginal return,
-    buy the cheapest capacity first, and cost the whole gap line by line.</p>
+    <h1 id="supply-h1">Budget &amp; Waste</h1>
+    <p class="lede">Priority funding list and estimated annual bed-day waste across 32 countries.</p>
   </div></div>
 
-  <h2 class="section-title">The re-optimised allocation</h2>
   <div class="kpis" role="group" aria-label="Supply figures">{SUPPLY_KPIS}</div>
 
   <div class="grid2 section">
-    <div class="card"><h3>Lowest cost per patient first</h3>
-      <p class="hint">The cheapest capacity is bought before the dearest — the opposite of
-      an equal-split budget.</p>
+    <div class="card"><h3>Top priority regions to fund</h3>
+      <p class="hint">Ranked by lowest cost per patient reached.</p>
       <ul class="list">{BUD_ROWS}</ul></div>
-    <div class="card"><h3>The three lanes</h3>
-      <p class="hint">Every dollar is spent in the order that removes the most waste.</p>
-      <ul class="list">
-        <li><span class="accent">Don't waste</span> first — move stock that already exists.
-          Costs a phone call, not a purchase order.</li>
-        <li><span class="warn">Don't build</span> second — re-route patients to idle
-          capacity before pouring concrete.</li>
-        <li><span class="danger">Don't buy</span> last — only then procure, and only the
-          residual the first two lanes could not absorb.</li>
-      </ul></div>
-  </div>
-  <p class="panel-status" role="status">Supply &amp; budget loaded.</p>
-</section>
-
-<!-- ================= WASTE ================= -->
-<section class="panel" id="p-waste" aria-labelledby="waste-h1">
-  <div class="head"><div>
-    <p class="eyebrow">Environment · cited emission factors</p>
-    <h1 id="waste-h1">Avoidable bed-days &amp; emissions</h1>
-    <p class="lede">Avoidable bed-days become cost and carbon through two published
-    factors. The range is the honest part: it is a stated model, not a measurement.</p>
-  </div></div>
-
-  <h2 class="section-title">Emissions &amp; totals</h2>
-  <div class="grid2">
-    <div class="card"><h3>Emissions per bed-day</h3>
-      <p class="hint">Low-intensity ward vs intensive care.</p>
+    <div class="card"><h3>Avoidable emissions per bed-day</h3>
+      <p class="hint">General ward vs ICU bed-day carbon impact.</p>
       {bars()}</div>
-    <div class="card"><h3>What it adds up to, per year</h3>
-      <p class="big-num accent mono">30.0–70.8 Mt</p>
-      <p class="klabel">CO₂e avoided each year</p>
-      <ul class="list">
-        <li><span>avoidable bed-days</span><span class="mono">791M</span></li>
-        <li><span>avoidable cost</span><span class="mono">$632.5bn</span></li>
-        <li><span>per 1,000 population</span><span class="mono">160.4 d</span></li>
-        <li><span>cited factors</span><span class="mono">2 of them</span></li>
-      </ul>
-      <p class="note">No environmental columns exist in the dataset. Every figure here is a
-      stated model with its source in SOURCES.md.</p></div>
   </div>
-
-  <section class="section" aria-labelledby="waste-shock">
-    <h2 id="waste-shock" class="section-title">Every country against the shared shock</h2>
-    <div class="card">
-      <p class="hint">Emergency 4-hour compliance, pre-pandemic to post. The common shock is
-      the same for all 32; only the residual is a management number.</p>
-      <div class="strip" role="img" aria-label="32 countries vs common shock
-        {float(HEAD['common_ed_shock']):+.2f}"><div class="shock"
-        style="left:{(float(HEAD['common_ed_shock']) - dmin) / (dmax - dmin) * 100:.1f}%">
-        <span>common shock {float(HEAD['common_ed_shock']):+.2f}</span></div>{DEC_DOTS}</div>
-      <div class="legend"><span><i class="danger-dot"></i>fell further than the pack</span>
-      <span><i class="ok-dot"></i>held up better</span></div></div>
-  </section>
-  <p class="panel-status" role="status">Waste &amp; environment loaded.</p>
-</section>
-
-<!-- ================= ML FORECAST ================= -->
-<section class="panel" id="p-ml" aria-labelledby="ml-h1">
-  <div class="head"><div>
-    <p class="eyebrow">Predictive ML · scikit-learn</p>
-    <h1 id="ml-h1">Forecast elective-wait pressure before the queue backs up.</h1>
-    <p class="lede">Trained on 5,936 country-quarters with an honest 20% held-out split and
-    5-fold out-of-fold cross-validation. HistGradientBoosting reaches <span class="accent">R² 0.805</span>
-    vs 0.414 for linear regression.</p>
-  </div></div>
-
-  <h2 class="section-title">Holdout &amp; cross-validation benchmarks</h2>
-  <div class="kpis" role="group" aria-label="ML engine metrics">{ML_KPIS}</div>
-
-  <div class="grid2 section">
-    <div class="card"><h3>Model comparison (held-out 20% · n=1,188)</h3>
-      <p class="hint">Honest evaluation against naive mean and linear baselines.</p>
-      <div class="mlist">{ML_MODELS_HTML}</div></div>
-    <div class="card"><h3>Top held-out permutation drivers (Δ R²)</h3>
-      <p class="hint">Measured by permuting each feature on the held-out test slice.</p>
-      <div class="mlist">{ML_IMPS_HTML}</div></div>
-  </div>
-  <p class="note">{ML.get("note", "")}</p>
-  <p class="panel-status" role="status">ML forecast loaded.</p>
-</section>
-
-<!-- ================= METHOD ================= -->
-<section class="panel" id="p-method" aria-labelledby="method-h1">
-  <div class="head"><div>
-    <p class="eyebrow">Method · three steps, then a dispatch</p>
-    <h1 id="method-h1">Scoring &amp; dispatch methodology</h1>
-    <p class="lede">Common pandemic shock separated from country-specific residuals before scoring destinations.</p>
-  </div></div>
-
-  <h2 class="section-title">How MEDINE scores</h2>
-  <div class="steps">
-    <div class="step"><p class="sn">01</p><h3>The common shock</h3>
-      <code>shock = median(Δ) across all 32 countries</code>
-      <p>−10.72 points, every country, no exceptions. This is the pandemic, not a
-      management failure.</p></div>
-    <div class="step"><p class="sn">02</p><h3>The residual</h3>
-      <code>residual = own Δ − the shock</code>
-      <p>A raw −13.0 fall is not actionable. A +7.0 residual is — it is the part a board
-      can actually move.</p></div>
-    <div class="step"><p class="sn">03</p><h3>The destination score</h3>
-      <code>score = need + Δneed, per clinical family</code>
-      <p>Scored inside the medicine's own family. Insulin never competes with morphine for
-      a destination.</p></div>
-  </div>
-
-  <section class="section" aria-labelledby="method-acts">
-    <h2 id="method-acts" class="section-title">Then the engine acts</h2>
-    <div class="card">
-      <p class="hint">Same inputs, three operational outputs.</p>
-      <div class="grid3">
-        <div><p class="klabel accent">Dispatch</p><p class="muted">148 orders across hospital
-          and community pharmacy, 11 cross-border, drone for the urgent last mile.</p></div>
-        <div><p class="klabel warn">Capacity</p><p class="muted">24 bed pairings and 31
-          clinician shifts, matched by travel time.</p></div>
-        <div><p class="klabel danger">Budget</p><p class="muted">A costed, line-by-line
-          plan that closes the gap for 0.108% of the avoidable cost.</p></div>
-      </div>
-      <p class="note">Modelled from the synthetic 10Alytics challenge dataset · not
-      real-world evidence · every external value cited.</p></div>
-  </section>
-  <p class="panel-status" role="status">Method loaded.</p>
 </section>
 
 </main>
@@ -1580,8 +1373,57 @@ HTML = f"""<!doctype html>
 """
 
 
+def _write_pwa_assets() -> None:
+    """Write PWA manifest, service worker, and 192/512 PNG icons into site/ and docs/."""
+    from PIL import Image, ImageDraw
+    manifest = {
+        "name": "MEDINE — Clinical Dispatch",
+        "short_name": "MEDINE",
+        "description": "Clinical dispatch PWA for hospital & community pharmacies, beds, and staff.",
+        "start_url": "./app.html",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#f1f5f9",
+        "theme_color": "#0f766e",
+        "icons": [
+            {"src": "media/icon-192.png", "sizes": "192x192", "type": "image/png"},
+            {"src": "media/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"},
+        ],
+    }
+    sw_js = (
+        "const CACHE='medine-pwa-v1';\n"
+        "const ASSETS=['./app.html','./index.html','./manifest.webmanifest','./media/icon-192.png','./media/icon-512.png'];\n"
+        "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});\n"
+        "self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});\n"
+        "self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;"
+        "e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(CACHE).then(c=>c.put(e.request,cp));return r;})"
+        ".catch(()=>caches.match(e.request)));});\n"
+    )
+    for d in (SITE, DOCS):
+        (d / "manifest.webmanifest").write_text(json.dumps(manifest, indent=2))
+        (d / "sw.js").write_text(sw_js)
+        m = d / "media"
+        m.mkdir(exist_ok=True)
+        for sz in (192, 512):
+            im = Image.new("RGB", (sz, sz), (241, 245, 249))
+            dr = ImageDraw.Draw(im)
+            pad = round(sz * 0.08)
+            dr.rounded_rectangle([pad, pad, sz - pad, sz - pad], radius=round(sz * 0.22),
+                                 fill=(255, 255, 255), outline=(15, 118, 110), width=max(3, round(sz * 0.03)))
+            c = sz // 2
+            arm = round(sz * 0.24)
+            w = max(8, round(sz * 0.09))
+            dr.line([(c, c - arm), (c, c + arm)], fill=(15, 118, 110), width=w)
+            dr.line([(c - arm, c), (c + arm, c)], fill=(15, 118, 110), width=w)
+            r = max(4, round(sz * 0.06))
+            dot_x, dot_y = round(sz * 0.72), round(sz * 0.28)
+            dr.ellipse([dot_x - r, dot_y - r, dot_x + r, dot_y + r], fill=(180, 83, 9))
+            im.save(m / f"icon-{sz}.png", "PNG", optimize=True)
+
+
 def main() -> None:
     html = re.sub(r"<th(?=[ >])", '<th scope="col"', HTML)
+    _write_pwa_assets()
     for d in (SITE, DOCS):
         d.mkdir(exist_ok=True)
         out = d / "app.html"

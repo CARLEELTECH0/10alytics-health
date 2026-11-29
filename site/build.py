@@ -106,7 +106,7 @@ SHOT_RESCUE = img("live.png")
 SHOT_BEDS = img("radar.png")
 SHOT_DOCS = img("pharmacy.png")
 SHOT_INT = img("supply.png")
-SHOT_FOREIGN = img("ml.png")
+SHOT_FOREIGN = img("facility_top.png")
 
 CSS = """
 @import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
@@ -765,42 +765,33 @@ HTML = f"""<!doctype html>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Dashboard views">
-    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="rescue">Stock &amp; Rescue</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beds">Beds &amp; Clinicians</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pharm">Pharmacy &amp; Drone</button>
-    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ml">ML Forecast (R² 0.805)</button>
+    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="rescue">Stock Transfers</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beds">Beds &amp; Staff</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pharm">Pharmacies &amp; Drone</button>
   </div>
 
   <div class="tab-pane on" id="tp-rescue" role="tabpanel">
     <div class="shot">
-      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Active dispatch board</span></div>
-      <img src="{SHOT_RESCUE}" alt="MEDINE rescue board: expiring batches routed to the region that needs them">
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Stock Transfers</span></div>
+      <img src="{SHOT_RESCUE}" alt="MEDINE transfer queue: expiring batches routed to the region that needs them">
     </div>
-    <p class="cap">Every row is a batch a facility cannot consume before expiry, matched to the region with rising clinical demand. Booking all {ORDERS_N} moves rescues {money(ORDERS_USD)}.</p>
+    <p class="cap">Expiring batches matched to facilities with active clinical demand. {ORDERS_N} orders rescue {money(ORDERS_USD)}.</p>
   </div>
 
   <div class="tab-pane" id="tp-beds" role="tabpanel">
     <div class="shot">
-      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Beds &amp; clinicians radar</span></div>
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Beds &amp; Staff</span></div>
       <img src="{SHOT_BEDS}" alt="MEDINE bed radar: critical and idle regions paired across borders">
     </div>
-    <p class="cap">{CRITICAL} critical regions against {IDLE} idle ones (0 countries hold both), paired across borders alongside 31 clinician shift matches.</p>
+    <p class="cap">{CRITICAL} critical regions paired with {IDLE} spare-bed regions alongside 31 clinician shift matches.</p>
   </div>
 
   <div class="tab-pane" id="tp-pharm" role="tabpanel">
     <div class="shot">
-      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Hospital &amp; community pharmacy + drone</span></div>
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Pharmacies &amp; Drone</span></div>
       <img src="{SHOT_DOCS}" alt="MEDINE pharmacy channel: hospital and community pharmacy shelves and drone last-mile">
     </div>
-    <p class="cap">Both hospital (486 batches) and community (481 batches) pharmacy shelves in one network, with drone last-mile legs priced against write-off cost.</p>
-  </div>
-
-  <div class="tab-pane" id="tp-ml" role="tabpanel">
-    <div class="shot">
-      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Scikit-learn ML forecast (R² 0.805)</span></div>
-      <img src="{SHOT_FOREIGN}" alt="MEDINE ML forecast: HistGradientBoosting R² 0.805 vs Linear 0.414">
-    </div>
-    <p class="cap">HistGradientBoosting trained on 5,936 country-quarters (held-out R² 0.805, 5-fold OOF R² 0.814) with top permutation drivers.</p>
+    <p class="cap">Hospital (486 batches) and community (481 batches) pharmacy shelves in one network, with urgent drone delivery.</p>
   </div>
 </div></section>
 
@@ -901,11 +892,10 @@ GET <span class="s">/doctors</span>    surge requests and shifts
   </div>
 
   <div class="shot rv" style="margin-top:34px">
-    <div class="bar"><i></i><i></i><i></i><span>Predictive ML · HistGradientBoosting elective-wait forecast (R² 0.805)</span></div>
-    <img src="{SHOT_FOREIGN}" alt="MEDINE ML forecast: HistGradientBoosting R² 0.805 vs Linear 0.414 and held-out permutation drivers">
+    <div class="bar"><i></i><i></i><i></i><span>Budget &amp; Waste · Priority funding allocation</span></div>
+    <img src="{SHOT_INT}" alt="MEDINE budget and waste view: priority funding list and emissions per bed-day">
   </div>
-  <p class="cap">Trained on 5,936 country-quarters with an honest 20% held-out split and 5-fold
-  out-of-fold CV (`R² 0.814`) to forecast elective-wait pressure before queues back up.</p>
+  <p class="cap">Priority funding ordered by lowest cost per patient reached, alongside avoidable bed-day emissions.</p>
 </div></section>
 
 <!-- ============================================================ pharmacy -->

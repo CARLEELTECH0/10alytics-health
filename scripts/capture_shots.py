@@ -32,9 +32,6 @@ def capture_portal(page) -> None:
         ("pharmacy", "pharmacy_community.png", 'button[data-seg="community"]'),
         ("radar", "radar.png", None),
         ("supply", "supply.png", None),
-        ("waste", "waste.png", None),
-        ("ml", "ml.png", None),
-        ("method", "method.png", None),
     ]
     page.set_viewport_size({"width": 1440, "height": 900})
     page.goto(url, wait_until="load", timeout=60_000)
@@ -164,7 +161,7 @@ def main() -> None:
         capture_portal(page)
         browser.close()
     for fn in ["facility_top.png", "live.png", "pharmacy.png", "pharmacy_community.png",
-               "radar.png", "supply.png", "waste.png", "ml.png", "method.png"]:
+               "radar.png", "supply.png"]:
         sz = (SHOTS / fn).stat().st_size
         assert sz > 25_000, f"Screenshot {fn} looks blank ({sz} bytes)"
     print(f"all screenshots written to {SHOTS}")

@@ -1,0 +1,23 @@
+{
+  "name": "MEDINE \u2014 Clinical Dispatch",
+  "short_name": "MEDINE",
+  "description": "Clinical dispatch PWA for hospital & community pharmacies, beds, and staff.",
+  "start_url": "./app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f5f9",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "media/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "media/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
