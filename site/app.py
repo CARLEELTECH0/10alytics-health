@@ -1098,11 +1098,101 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 
+/* ---- live Python service bridge (optional; falls back cleanly to offline snapshot) ---- */
+const API_KEY='medine_api_url';
+function getApiBase(){return (localStorage.getItem(API_KEY)||'http://localhost:8000').replace(/\/+$/,'');}
+function setApiPill(ok,msg){
+  const p=$('#api-pill'); if(!p) return;
+  p.textContent=msg;
+  p.style.borderColor=ok?'var(--ok)':'var(--line)';
+  p.style.color=ok?'var(--ok)':'var(--dim)';
+}
+function renderLiveOrders(rows, totalOrders){
+  const tb=$('#live-tbody'); if(!tb || !Array.isArray(rows) || !rows.length) return;
+  tb.innerHTML=rows.slice(0,20).map(r=>{
+    const d=Number(r.days_to_expiry??r.days??0);
+    const cls=d<=7?'pill-d':'pill-w';
+    const val=Math.round(Number(r.value_usd??r.value??0)).toLocaleString('en-US');
+    const qty=Math.round(Number(r.qty??0)).toLocaleString('en-US');
+    return `<tr>
+      <td><b>${esc(r.item||'')}</b><br><span class="sub mono">${esc(r.batch_id||r.batch||'')}</span></td>
+      <td>${esc(r.from_region||'')}<br><span class="sub">${esc(r.from_country||'')}</span></td>
+      <td class="sub">→</td>
+      <td>${esc(r.to_region||'')}<br><span class="sub">${esc(r.to_country||'')}</span></td>
+      <td class="num">${qty} <span class="sub">${esc(r.unit||'')}</span></td>
+      <td><span class="${cls}">${d} d</span></td>
+      <td class="num"><b>$${val}</b></td>
+    </tr>`;
+  }).join('');
+  const h3=$('#live-queue-title');
+  if(h3 && totalOrders!=null) h3.textContent=`Active transfer queue (${totalOrders} orders · live)`;
+  const st=$('#live-panel-status');
+  if(st && totalOrders!=null) st.textContent=`${totalOrders} transfer orders synced from live Python server.`;
+}
+async function connectApi(baseOverride){
+  const base=(baseOverride||getApiBase()).replace(/\/+$/,'');
+  const inp=$('#api-url'); if(inp && !inp.value) inp.value=base;
+  const ctrl=new AbortController(); const tid=setTimeout(()=>ctrl.abort(),1200);
+  try{
+    const hr=await fetch(base+'/health',{signal:ctrl.signal});
+    clearTimeout(tid);
+    if(!hr.ok) throw new Error('HTTP '+hr.status);
+    const h=await hr.json();
+    localStorage.setItem(API_KEY,base);
+    setApiPill(true,`Live server · ${h.orders} orders`);
+    const st=$('#api-conn-status');
+    if(st) st.textContent=`Connected (${h.ledger || 'live ledger'}, ${h.orders} orders).`;
+    const or=await fetch(base+'/orders?limit=25');
+    if(or.ok){ const rows=await or.json(); renderLiveOrders(rows, h.orders); }
+    return true;
+  }catch(_){
+    clearTimeout(tid);
+    setApiPill(false,'Offline data');
+    const st=$('#api-conn-status');
+    if(st && baseOverride) st.textContent='Could not reach server at '+base+' — using offline snapshot.';
+    return false;
+  }
+}
+function initApiBridge(){
+  const pill=$('#api-pill'), panel=$('#api-drawer'), btn=$('#api-connect'), file=$('#api-csv');
+  if(pill && panel){
+    pill.addEventListener('click',()=>{
+      go('live');
+      panel.open=!panel.open;
+    });
+  }
+  if(btn){
+    btn.addEventListener('click',()=>{
+      const inp=$('#api-url');
+      connectApi(inp?inp.value.trim():'');
+    });
+  }
+  if(file){
+    file.addEventListener('change',async()=>{
+      const f=file.files&&file.files[0]; if(!f) return;
+      const base=getApiBase(); const st=$('#api-conn-status');
+      if(st) st.textContent='Uploading stock sheet to server…';
+      try{
+        const text=await f.text();
+        const res=await fetch(base+'/ingest',{method:'POST',headers:{'Content-Type':'text/csv'},body:text});
+        const j=await res.json();
+        if(!res.ok) throw new Error(j.error||'Upload failed');
+        if(st) st.textContent=`Updated: ${j.orders} orders ($${Math.round(j.rescuable_usd).toLocaleString('en-US')} rescuable).`;
+        await connectApi(base);
+      }catch(e){
+        if(st) st.textContent='Upload failed: '+(e&&e.message||'server unreachable');
+      }
+    });
+  }
+  connectApi();
+}
+
 /* ---- boot ---- */
 function boot(){
   if(reduce){document.querySelectorAll('animateMotion').forEach(e=>e.remove());}
   initFacility();
   initOrb();
+  initApiBridge();
   clock();setInterval(clock,20000);
   go((location.hash||'#facility').slice(1)||'facility',0);
 }
@@ -1194,6 +1284,7 @@ HTML = f"""<!doctype html>
   <span class="sp"></span>
   <span class="pill" id="act-count">actions <b>0</b></span>
   <span class="pill">window <b>45 d</b></span>
+  <button type="button" class="pill" id="api-pill" style="cursor:pointer;background:var(--surface)" title="Live server connection">Offline data</button>
   <span class="pill" id="clock"></span>
   <button class="btn-primary btn" type="button" id="install-app" style="display:none;min-height:36px;padding:0 12px;font-size:13px">Install app</button>
   <a class="btn-secondary btn" href="index.html" style="min-height:36px;padding:0 12px;font-size:13px">Home</a>
@@ -1249,8 +1340,21 @@ HTML = f"""<!doctype html>
 
   <div class="kpis" role="group" aria-label="Key figures">{LIVE_KPIS}</div>
 
+  <details class="card" id="api-drawer" style="margin-bottom:var(--s4);padding:14px 18px">
+    <summary style="cursor:pointer;font-weight:700;font-size:14px">Live server &amp; stock sheet upload (optional)</summary>
+    <p class="hint" id="api-conn-status" style="margin-top:8px">Using built-in offline snapshot. Connect to a running MEDINE Python server (<code>src/service.py --serve 8000</code>) for live orders.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+      <input class="search-input" type="url" id="api-url" placeholder="http://localhost:8000" aria-label="MEDINE server URL" style="max-width:260px">
+      <button class="btn btn-secondary" type="button" id="api-connect" style="min-height:38px;padding:0 14px;font-size:13px">Connect</button>
+      <label class="btn btn-primary" style="min-height:38px;padding:0 14px;font-size:13px;cursor:pointer">
+        Upload stock sheet (.csv)
+        <input type="file" id="api-csv" accept=".csv,text/csv" style="display:none">
+      </label>
+    </div>
+  </details>
+
   <div class="card">
-    <h3>Active transfer queue (148 orders)</h3>
+    <h3 id="live-queue-title">Active transfer queue (148 orders)</h3>
     <p class="hint">Soonest-expiring batches shown first.</p>
     <div class="search-bar" style="margin-top:var(--s3)">
       <input class="search-input" type="search" id="live-q" placeholder="Search medicine, region, or country…" aria-label="Search transfer queue">
@@ -1264,7 +1368,7 @@ HTML = f"""<!doctype html>
       <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
     </table></div>
   </div>
-  <p class="panel-status" role="status">148 transfer orders · 212 regions.</p>
+  <p class="panel-status" id="live-panel-status" role="status">148 transfer orders · 212 regions.</p>
 </section>
 
 <!-- ================= PHARMACY ================= -->

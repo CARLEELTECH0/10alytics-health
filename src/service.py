@@ -235,8 +235,53 @@ def serve(port: int = 8000, ledger_path: str | Path | None = None) -> None:
             self.send_header("Content-Type", "application/json")
             self.send_header("Content-Length", str(len(body)))
             self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
             self.end_headers()
             self.wfile.write(body)
+
+        def do_OPTIONS(self):             # noqa: N802
+            self.send_response(204)
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers", "Content-Type")
+            self.end_headers()
+
+        def do_POST(self):                # noqa: N802
+            u = urlparse(self.path)
+            route = u.path.rstrip("/") or "/"
+            if route != "/ingest":
+                return self._send({"error": "not found", "path": route}, 404)
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length).decode("utf-8", errors="replace")
+            if self.headers.get("Content-Type", "").startswith("application/json"):
+                try:
+                    raw = json.loads(raw).get("csv", "")
+                except Exception as exc:
+                    return self._send({"error": f"invalid JSON: {exc}"}, 400)
+            if not raw.strip():
+                return self._send({"error": "empty CSV payload"}, 400)
+            import tempfile
+            try:
+                with tempfile.NamedTemporaryFile("w", suffix=".csv", delete=False) as tf:
+                    tf.write(raw)
+                    tmp = Path(tf.name)
+                try:
+                    new_state = build(ledger_path=tmp)
+                finally:
+                    tmp.unlink(missing_ok=True)
+                state.update(new_state)
+                risk = inventory.waste_risk(state["ledger"], HORIZON_DAYS)
+                hot = risk[risk["at_risk"]]
+                return self._send({
+                    "status": "ok",
+                    "orders": int(len(state["orders"])),
+                    "rescuable_usd": round(float(state["orders"]["value_usd"].sum()), 2) if len(state["orders"]) else 0.0,
+                    "stranded_batches": int(len(hot)),
+                    "stranded_usd": round(float(hot["stranded_usd"].sum()), 2),
+                })
+            except Exception as exc:
+                return self._send({"error": str(exc)}, 400)
 
         def do_GET(self):                 # noqa: N802
             u = urlparse(self.path)
