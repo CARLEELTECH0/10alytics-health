@@ -1,4 +1,4 @@
-"""Render the 1-minute MEDINE medical-grade story video (motion-designer + pynk choreography).
+"""Render the 90-second MEDINE medical-grade story video (motion-designer + pynk choreography).
 
 Applies continuous camera motion, 3D perspective browser showcases, Bezier-arc
 drone flight, live ECG sweep, staggered spring entrances, and beat-synced
@@ -8,7 +8,7 @@ and out/ml_metrics.json, and uses reproducible screenshots from site/shots/.
 
     ./.venv/bin/python video/motion.py
 
-Writes video/medine_demo.mp4 (target ~57s, well under 10 MB).
+Writes video/medine_demo.mp4 (target ~90s, well under 10 MB).
 """
 from __future__ import annotations
 
@@ -220,14 +220,14 @@ function render(t){{
   const pulse = 1 + 0.06 * Math.sin(t * 6.5);
   $('#clk').style.transform += ' scale(' + pulse.toFixed(3) + ')';
   rise($('#title'),t,0.15,0.55,22);
-  dash($('#ecg'),t,0.2,2.6);
-  const p = $('#ecg'), L = p.getTotalLength(), u = eio(c((t-0.2)/2.6));
+  dash($('#ecg'),t,0.4,3.4);
+  const p = $('#ecg'), L = p.getTotalLength(), u = eio(c((t-0.4)/3.4));
   const pt = p.getPointAtLength(Math.min(L, L*u));
   $('#ecgd').setAttribute('cx', pt.x); $('#ecgd').setAttribute('cy', pt.y);
-  spring($('#hc0'),t,1.3,0.6,24);
-  spring($('#hc1'),t,3.4,0.6,24);
-  spring($('#hc2'),t,5.2,0.6,24);
-  spring($('#punch'),t,7.2,0.65,20);
+  spring($('#hc0'),t,2.8,0.8,24);
+  spring($('#hc1'),t,6.2,0.8,24);
+  spring($('#hc2'),t,9.6,0.8,24);
+  spring($('#punch'),t,12.6,0.85,20);
 }}
 """
     return page(body, js)
@@ -269,8 +269,8 @@ def sc_story_rescue(dur: float) -> str:
         '<div class="body" style="font-size:13.5px">Saves <b>$75,072</b> before 9-day expiry — flies only when flying beats write-off.</div>'
         '</div></div>'
         f'<div class="shot3d" id="sh" style="height:100%;opacity:0">'
-        f'<div class="bar"><i></i><i></i><i></i><span>MEDINE · Live rescue board</span></div>'
-        f'<div class="vp"><img id="im" src="file://{ASSETS}/1_rescue.png"><div class="scan" id="sc"></div></div></div>'
+        f'<div class="bar"><i></i><i></i><i></i><span>MEDINE · Stock Transfers · Live PWA</span></div>'
+        f'<div class="vp"><img id="im" src="file://{ASSETS}/live.png"><div class="scan" id="sc"></div></div></div>'
         '</div></div>'
         '<div class="footbar"><span>FEFO 45-day scanner + 7-day buffer</span><span>212 regions · 16 clinical items</span></div>',
         glow(-120, 420, 560, 420, "rgba(154,91,0,.11)")
@@ -281,20 +281,20 @@ function render(t){{
   $('#cam').style.transform = 'scale(' + (1.0 + 0.04*(t/DUR)).toFixed(4) + ')';
   fade($('#eb'),t,0.0,0.35);
   rise($('#hd'),t,0.1,0.5,20);
-  spring($('#k1'),t,0.4,0.55,18); spring($('#k2'),t,0.75,0.55,18);
-  cnt($('#v1'),t,0.5,2.4,0,{_rescue},money);
-  cnt($('#v2'),t,0.8,1.8,0,{_batches},v=>Math.round(v));
-  spring($('#dr'),t,2.0,0.65,20);
-  dash($('#darc'),t,3.4,4.8);
-  const u = eio(c((t-3.4)/4.8));
+  spring($('#k1'),t,0.8,0.7,18); spring($('#k2'),t,1.5,0.7,18);
+  cnt($('#v1'),t,1.0,3.6,0,{_rescue},money);
+  cnt($('#v2'),t,1.7,2.8,0,{_batches},v=>Math.round(v));
+  spring($('#dr'),t,4.5,0.85,20);
+  dash($('#darc'),t,6.8,9.5);
+  const u = eio(c((t-6.8)/9.5));
   const pt = bezier2([26,90],[220,10],[414,90],u);
   $('#uav').setAttribute('transform','translate('+pt[0].toFixed(1)+','+pt[1].toFixed(1)+')');
-  fade($('#sh'),t,0.5,0.6);
-  const ry = -5.5 + 4.5 * eio(c(t/DUR));
-  $('#sh').style.transform = 'rotateY('+ry.toFixed(2)+'deg) rotateX(1.2deg)';
-  const sc = 1.15 - 0.06*(t/DUR), panY = -12 - 55*eio(c((t-1.0)/6.5));
+  fade($('#sh'),t,0.8,0.9);
+  const ry = -4.5 + 3.8 * eio(c(t/DUR));
+  $('#sh').style.transform = 'rotateY('+ry.toFixed(2)+'deg) rotateX(1.0deg)';
+  const sc = 1.08 - 0.04*(t/DUR), panY = -8 - 44*eio(c((t-2.0)/13.0));
   $('#im').style.transform = 'scale('+sc.toFixed(3)+') translateY('+panY.toFixed(1)+'px)';
-  $('#sc').style.top = (60 + 260 * ((t*0.42)%1)).toFixed(0) + 'px';
+  $('#sc').style.top = (60 + 260 * ((t*0.26)%1)).toFixed(0) + 'px';
 }}
 """
     return page(body, js)
@@ -353,18 +353,18 @@ function render(t){{
   $('#cam').style.transform = 'scale(' + (1.0 + 0.045*(t/DUR)).toFixed(4) + ')';
   fade($('#eb'),t,0.0,0.35);
   rise($('#hd'),t,0.1,0.5,20);
-  spring($('#c1'),t,0.35,0.6,22);
-  dash($('#shk'),t,0.7,1.4);
+  spring($('#c1'),t,0.6,0.8,22);
+  dash($('#shk'),t,1.2,2.0);
   document.querySelectorAll('.sd').forEach((d,i)=>{{
-    const p = P(t, 0.9+i*0.07, 0.4, bk);
-    d.style.opacity = c((t-(0.9+i*0.07))/0.2);
+    const p = P(t, 1.5+i*0.11, 0.5, bk);
+    d.style.opacity = c((t-(1.5+i*0.11))/0.25);
     d.setAttribute('r', (6.5 * p).toFixed(2));
   }});
-  spring($('#c2'),t,2.2,0.65,24);
-  cnt($('#r2num'),t,3.4,2.0,0,{_r2_hgb},v=>'R² '+v.toFixed(3));
-  $('#b1').style.width=(P(t,3.0,1.4)*{_r2_lin*100:.1f})+'%';
-  $('#b2').style.width=(P(t,3.4,1.8)*{_r2_hgb*100:.1f})+'%';
-  spring($('#drv'),t,5.6,0.6,14);
+  spring($('#c2'),t,5.8,0.85,24);
+  cnt($('#r2num'),t,7.6,2.8,0,{_r2_hgb},v=>'R² '+v.toFixed(3));
+  $('#b1').style.width=(P(t,7.2,2.0)*{_r2_lin*100:.1f})+'%';
+  $('#b2').style.width=(P(t,7.8,2.6)*{_r2_hgb*100:.1f})+'%';
+  spring($('#drv'),t,10.8,0.8,14);
 }}
 """
     return page(body, js)
@@ -415,21 +415,21 @@ function render(t){{
   $('#cam').style.transform = 'scale(' + (1.0 + 0.045*(t/DUR)).toFixed(4) + ')';
   fade($('#eb'),t,0.0,0.35);
   rise($('#hd'),t,0.1,0.5,20);
-  spring($('#c1'),t,0.3,0.6,22);
-  cnt($('#n_cr'),t,0.5,1.6,0,{_crit});
-  cnt($('#n_id'),t,0.7,1.6,0,{_idle});
-  cnt($('#n_pr'),t,2.5,1.4,0,24);
-  cnt($('#n_sh'),t,3.4,1.4,0,{DOCT['shifts_assigned']});
+  spring($('#c1'),t,0.6,0.8,22);
+  cnt($('#n_cr'),t,1.0,2.4,0,{_crit});
+  cnt($('#n_id'),t,1.5,2.4,0,{_idle});
+  cnt($('#n_pr'),t,6.4,2.0,0,24);
+  cnt($('#n_sh'),t,8.4,2.0,0,{DOCT['shifts_assigned']});
   document.querySelectorAll('.rd').forEach((d,i)=>{{
-    const q = P(t, 0.5+i*0.016, 0.28, bk);
-    d.style.opacity = c((t-(0.5+i*0.016))/0.15);
+    const q = P(t, 0.8+i*0.022, 0.35, bk);
+    d.style.opacity = c((t-(0.8+i*0.022))/0.2);
     d.style.transform = 'scale(' + (0.4 + 0.6*q).toFixed(2) + ')';
   }});
-  spring($('#k1'),t,4.8,0.6,20);
-  cnt($('#p1'),t,5.0,2.2,0,{_proc/1e6:.1f},v=>'$'+v.toFixed(1)+'m');
-  $('#sliv').style.width = (P(t,5.4,2.0)*100).toFixed(1) + '%';
-  spring($('#k2'),t,7.2,0.6,20);
-  $('#co2b').style.width = (P(t,7.8,2.2)*78).toFixed(1) + '%';
+  spring($('#k1'),t,10.5,0.8,20);
+  cnt($('#p1'),t,11.0,2.8,0,{_proc/1e6:.1f},v=>'$'+v.toFixed(1)+'m');
+  $('#sliv').style.width = (P(t,11.4,2.6)*100).toFixed(1) + '%';
+  spring($('#k2'),t,13.6,0.8,20);
+  $('#co2b').style.width = (P(t,14.2,2.8)*78).toFixed(1) + '%';
 }}
 """
     return page(body, js)
@@ -463,24 +463,24 @@ def sc_story_close(dur: float) -> str:
         f'<div class="bar"><i></i><i></i><i></i><span>app.html · Facility Portal · 212 × 2 views</span></div>'
         f'<div class="vp"><img id="im2" src="file://{ASSETS}/facility_top.png"><div class="scan" id="sc2"></div></div></div>'
         '</div></div>'
-        '<div class="footbar"><span>github.com/CARLEELTECH0/10alytics-health</span><span>carleeltech0.github.io/10alytics-health</span></div>',
+        '<div class="footbar"><span>github.com/CARLEELTECH0/10alytics-health</span><span>medine-10alytics-health.netlify.app</span></div>',
         glow(740, -100, 560, 440, "rgba(15,118,110,.14)")
     )
     js = f"""
 const DUR={dur:.3f};
 function render(t){{
   $('#cam').style.transform = 'scale(' + (1.0 + 0.04*(t/DUR)).toFixed(4) + ')';
-  fade($('#eb'),t,0.0,0.35);
-  rise($('#hd'),t,0.15,0.65,22);
-  dash($('#ecg2'),t,1.2,2.4);
-  spring($('#chips'),t,2.0,0.6,16);
-  spring($('#cit'),t,4.5,0.65,16);
-  fade($('#sh'),t,0.5,0.7);
-  const ry = 5.0 - 4.5*eio(c(t/DUR));
+  fade($('#eb'),t,0.0,0.5);
+  rise($('#hd'),t,0.2,0.85,22);
+  dash($('#ecg2'),t,1.8,3.0);
+  spring($('#chips'),t,3.0,0.8,16);
+  spring($('#cit'),t,6.2,0.85,16);
+  fade($('#sh'),t,0.7,0.9);
+  const ry = 4.5 - 4.0*eio(c(t/DUR));
   $('#sh').style.transform = 'rotateY('+ry.toFixed(2)+'deg) rotateX(1.0deg)';
-  const sc = 1.12 - 0.05*(t/DUR), panY = -5 - 48*eio(c((t-1.5)/9.0));
+  const sc = 1.06 - 0.04*(t/DUR), panY = -5 - 40*eio(c((t-2.0)/11.0));
   $('#im2').style.transform = 'scale('+sc.toFixed(3)+') translateY('+panY.toFixed(1)+'px)';
-  $('#sc2').style.top = (40 + 340 * ((t*0.35)%1)).toFixed(0) + 'px';
+  $('#sc2').style.top = (40 + 340 * ((t*0.24)%1)).toFixed(0) + 'px';
 }}
 """
     return page(body, js)
@@ -495,13 +495,16 @@ BUILDERS = {
 }
 
 
+def scene_dur_s(s: dict) -> float:
+    return s["duration_ms"] / 1000.0 + (2.4 if s["id"] == "story_close" else 1.3)
+
+
 def write_scenes() -> list[str]:
     SCENES.mkdir(parents=True, exist_ok=True)
     order: list[str] = []
     for s in MANIFEST["scenes"]:
         sid = s["id"]
-        dur = s["duration_ms"] / 1000.0 + (0.6 if sid == "story_close" else 0.0)
-        (SCENES / f"{sid}.html").write_text(BUILDERS[sid](dur))
+        (SCENES / f"{sid}.html").write_text(BUILDERS[sid](scene_dur_s(s)))
         order.append(sid)
     return order
 
@@ -522,7 +525,7 @@ def render_clips(order: list[str]) -> list[Path]:
         pg = br.new_page(viewport={"width": W, "height": H})
         for sid in order:
             s = BY_ID[sid]
-            dur = s["duration_ms"] / 1000.0 + (0.6 if sid == "story_close" else 0.0)
+            dur = scene_dur_s(s)
             n = max(1, int(round(dur * FPS)))
             clip = CLIPS / f"{sid}.mp4"
             pg.goto((SCENES / f"{sid}.html").as_uri(), wait_until="load")
@@ -552,7 +555,7 @@ def build_audio(total_s: float) -> Path:
     for i, s in enumerate(MANIFEST["scenes"]):
         parts += ["-i", str(ROOT / s["audio"])]
         delays.append(f"[{i}:a]adelay={t_ms}|{t_ms}[a{i}]")
-        t_ms += s["duration_ms"]
+        t_ms += int(round(scene_dur_s(s) * 1000))
     mix = "".join(f"[a{i}]" for i in range(len(MANIFEST["scenes"])))
     fc = "; ".join(delays) + f"; {mix}amix=inputs={len(MANIFEST['scenes'])}:normalize=0,apad[a]"
     voice = WORK / "voice.m4a"

@@ -1,39 +1,40 @@
 {
-  "voice": "en-GB-RyanNeural",
-  "rate": "+20%",
-  "lead_in_ms": 400,
+  "provider": "elevenlabs",
+  "voice_id": "eGKRMk9MJ06jWeNOUX6I",
+  "model_id": "eleven_multilingual_v2",
+  "lead_in_ms": 500,
   "scenes": [
     {
       "id": "story_hook",
       "surface": "slide",
       "slide": 0,
-      "text": "Three AM. Insulin expires on a rural shelf while a ward runs dry. Beds sit idle; clinicians off duty. Not a shortage. A placement failure."
+      "text": "Imagine it is three in the morning at a rural clinic. Insulin is about to expire on the shelf, while twenty kilometres away, a hospital ward is running out. Meanwhile, beds sit empty nearby, and off-duty doctors live minutes away. Healthcare has a placement problem."
     },
     {
       "id": "story_rescue",
       "surface": "app",
       "page": "Live board",
       "scroll": 0.0,
-      "text": "MEDINE turns that failure into an order before sunrise—rescuing three hundred seventy-eight thousand dollars across nine hundred sixty-seven pharmacy batches, even flying urgent vials by drone."
+      "text": "That is why we built MEDINE. Every night, it scans nine hundred and sixty-seven pharmacy batches, spots medicine that will not be used in time, and creates a transfer order to the clinic that needs it most — rescuing over three hundred and seventy-eight thousand dollars, even by drone."
     },
     {
       "id": "story_spine",
       "surface": "slide",
       "slide": 2,
-      "text": "We stripped the minus ten point seven point pandemic shock across thirty-two countries, matched structural peers, and trained scikit-learn gradient boosting at R-squared zero point eight-oh-five."
+      "text": "How do we know which region truly needs help? We separated pandemic shock from national performance across thirty-two countries, matched peer systems using World Bank and W.H.O. data, and trained a model to forecast waiting times."
     },
     {
       "id": "story_impact",
       "surface": "app",
       "page": "Supply & procurement",
       "scroll": 0.0,
-      "text": "Fifty-two regions are critical, fifty-seven idle, zero hold both. MEDINE pairs twenty-four bed routes, thirty-one clinician shifts, and closes a six hundred eighty-one million gap against six hundred thirty-two billion in waste."
+      "text": "Across two hundred and twelve regions, fifty-two face critical strain while fifty-seven sit idle, and no single country holds both. MEDINE pairs twenty-four bed routes, matches thirty-one clinician shifts, and shows how closing a six hundred and eighty-one million dollar gap cuts annual waste."
     },
     {
       "id": "story_close",
       "surface": "slide",
       "slide": 11,
-      "text": "Seven re-derivable proofs, four hundred twenty-four facility views, JSON API, and executable transfer orders. Modelled on synthetic data; sources cited. MEDINE. Catch the waste before it happens."
+      "text": "Everything is ready today: an installable clinical app for nurses and pharmacists, a live hospital API, and seven verifiable proofs on the challenge dataset. MEDINE. Catch the waste before it happens."
     }
   ]
 }

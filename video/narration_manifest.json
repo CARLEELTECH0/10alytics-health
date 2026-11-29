@@ -1,7 +1,8 @@
 {
-  "voice": "en-GB-RyanNeural",
-  "rate": "+20%",
-  "lead_in_ms": 400,
+  "provider": "elevenlabs",
+  "voice_id": "eGKRMk9MJ06jWeNOUX6I",
+  "model_id": "eleven_multilingual_v2",
+  "lead_in_ms": 500,
   "scenes": [
     {
       "id": "story_hook",
@@ -10,7 +11,7 @@
       "page": null,
       "scroll": 0.0,
       "audio": "video/audio/scene_story_hook.mp3",
-      "duration_ms": 10848
+      "duration_ms": 16536
     },
     {
       "id": "story_rescue",
@@ -19,7 +20,7 @@
       "page": "Live board",
       "scroll": 0.0,
       "audio": "video/audio/scene_story_rescue.mp3",
-      "duration_ms": 9672
+      "duration_ms": 18756
     },
     {
       "id": "story_spine",
@@ -28,7 +29,7 @@
       "page": null,
       "scroll": 0.0,
       "audio": "video/audio/scene_story_spine.mp3",
-      "duration_ms": 9528
+      "duration_ms": 14524
     },
     {
       "id": "story_impact",
@@ -37,7 +38,7 @@
       "page": "Supply & procurement",
       "scroll": 0.0,
       "audio": "video/audio/scene_story_impact.mp3",
-      "duration_ms": 12600
+      "duration_ms": 18704
     },
     {
       "id": "story_close",
@@ -46,8 +47,8 @@
       "page": null,
       "scroll": 0.0,
       "audio": "video/audio/scene_story_close.mp3",
-      "duration_ms": 13512
+      "duration_ms": 13270
     }
   ],
-  "total_ms": 56160
+  "total_ms": 81790
 }
