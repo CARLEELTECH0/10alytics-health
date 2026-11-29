@@ -203,9 +203,9 @@ def page_live(b: dict) -> None:
             f"opened to transfer. Nothing here was bought or built."
         )
 
-    tab_med, tab_bed, tab_doc, tab_search, tab_road = st.tabs(
+    tab_med, tab_bed, tab_doc, tab_search, tab_road, tab_int = st.tabs(
         ["💊 Rescue board", "🛏️ Bed radar", "🩺 Doctor surge",
-         "🔍 Find a medicine", "🚁 Phase 2"])
+         "🔍 Find a medicine", "🚁 Phase 2", "🔌 Integration"])
 
     # ---------------------------------------------------------------- meds --
     with tab_med:
@@ -397,6 +397,131 @@ def page_live(b: dict) -> None:
             "> The 18-minute number on the doctor lane is the same ring a drone "
             "would have to beat. That is why the roadmap is credible: the constraint "
             "is already measured, not asserted.")
+        foot()
+
+    # ------------------------------------------------------- integration --
+    with tab_int:
+        st.markdown("#### Integration — the engine leaves this app")
+        st.caption(
+            "A dashboard asks a human to look. A service lets a hospital system ask a "
+            "question. The lanes above are the demo; below is the same engine as a "
+            "deployable part: an order file a stores team loads, and a JSON API a "
+            "procurement system calls. Nothing here is a mock-up of an integration — "
+            "these are the real outputs of `src/service.py`.")
+
+        o = b.get("orders")
+        if o is None or len(o) == 0:
+            st.info("No transfer orders were produced on this run.")
+        else:
+            x1, x2, x3, x4 = st.columns(4)
+            kpi(x1, "Transfer orders", f"{len(o)}",
+                "one row = one move, executable today")
+            kpi(x2, "Value routed", f"${o['value_usd'].sum():,.0f}",
+                "medicine that would have expired")
+            kpi(x3, "Units moved", f"{int(o['qty'].sum()):,}",
+                "not bought, not built — already paid for")
+            kpi(x4, "Cross-border", f"{int((o['from_country'] != o['to_country']).sum())}",
+                "same income group, same cold chain")
+
+            st.markdown("##### The order file a stores team loads")
+            st.dataframe(o[["order_id", "item", "from_region", "to_region",
+                            "qty", "days_to_expiry", "must_move_by", "value_usd",
+                            "priority"]].rename(columns={
+                "order_id": "order", "from_region": "move from",
+                "to_region": "move to", "days_to_expiry": "days left",
+                "must_move_by": "must move by", "value_usd": "$"}),
+                hide_index=True, width="stretch")
+            st.caption(
+                "`must_move_by` is expiry **minus a 7-day handling buffer** — an order "
+                "that lands on the last legal day is not an order. Regenerate this file "
+                "with `./.venv/bin/python src/service.py --export`.")
+            st.download_button(
+                "⬇︎ Download transfer_orders.csv",
+                data=o.to_csv(index=False).encode(),
+                file_name="transfer_orders.csv", mime="text/csv")
+
+        st.markdown("##### The API a procurement system calls")
+        st.code(
+            "./.venv/bin/python src/service.py --serve 8000\n"
+            "\n"
+            "GET /health     engine, ledger in use, order count\n"
+            "GET /orders     every transfer order (limit=N)\n"
+            "GET /stranded   batches stranded inside a horizon (horizon=45)\n"
+            "GET /radar      regions by coverage gap, idle and critical counts\n"
+            "GET /doctors    surge requests and shift assignments",
+            language="bash")
+
+        st.markdown("##### The one variable between a demo and a deployment")
+        st.markdown(
+            "The challenge dataset has **no inventory, batch or expiry columns** — so "
+            "the engine runs on a ledger fixture with the schema a hospital stores "
+            "system already exports. Point `MEDINE_LEDGER` at a real export and the "
+            "*same engine* runs on live stock; no code changes.")
+        st.code(
+            "MEDINE_LEDGER=/path/to/pharmacy_export.csv \\\n"
+            "  ./.venv/bin/python src/service.py --export",
+            language="bash")
+        st.caption(
+            "Ingest contract — five columns a stock system already holds. Region name, "
+            "country, income group, unit and unit cost are filled from the challenge "
+            "region dimension when absent, because a pharmacy should not have to know "
+            "WHO income groups to save a batch of insulin.")
+        st.dataframe(pd.DataFrame([
+            {"item": "Insulin glargine 100IU", "system_id": 101, "qty": 768,
+             "daily_use": 17.0, "expiry_date": "2026-12-05"}]),
+            hide_index=True, width="stretch")
+
+        with st.expander("Run the engine on a foreign export — live, right now"):
+            st.caption(
+                "This is not a screenshot. Paste a stock export in the ingest "
+                "contract's shape and MEDINE routes it. The rows below are from a "
+                "six-line export none of the models above have ever seen.")
+            if st.button("Run MEDINE on the sample export"):
+                import tempfile
+                sample = (
+                    "item,system_id,qty,daily_use,expiry_date\n"
+                    "Insulin glargine 100IU,101,768,17.0,2026-12-05\n"
+                    "Amoxicillin 500mg,101,5000,120.0,2027-06-01\n"
+                    "Filgrastim 300mcg,45,900,3.0,2026-12-10\n"
+                    "Morphine 10mg/ml,45,1200,2.0,2027-03-01\n"
+                    "Ondansetron 4mg,7,4000,900.0,2026-12-20\n"
+                    "Insulin glargine 100IU,99999,500,1.0,2026-12-15\n")
+                import service as svc
+                with st.spinner("Running the engine on the foreign export…"):
+                    with tempfile.NamedTemporaryFile(
+                            "w", suffix=".csv", delete=False) as fh:
+                        fh.write(sample)
+                        path = fh.name
+                    try:
+                        fb = svc.build(ledger_path=path)
+                    finally:
+                        Path(path).unlink(missing_ok=True)
+                st.session_state["foreign"] = fb
+            fbb = st.session_state.get("foreign")
+            if fbb is not None:
+                st.markdown("**Batches ingested** — family and price looked up "
+                            "from the item catalogue, region metadata joined from "
+                            "the dataset:")
+                st.dataframe(fbb["ledger"][[
+                    "item", "system_name", "country_name", "qty", "daily_use",
+                    "days_to_expiry", "family", "value_usd"]].rename(columns={
+                        "system_name": "region", "country_name": "country",
+                        "daily_use": "used / day", "days_to_expiry": "days left",
+                        "value_usd": "$"}), hide_index=True, width="stretch")
+                fo = fbb["orders"]
+                st.markdown(f"**{len(fo)} transfer order(s) emitted** from an "
+                            f"export MEDINE had never seen:")
+                if len(fo):
+                    st.dataframe(fo[["item", "from_region", "to_region",
+                                     "to_country", "qty", "must_move_by",
+                                     "value_usd", "priority"]].rename(columns={
+                        "from_region": "move from", "to_region": "move to",
+                        "must_move_by": "must move by", "value_usd": "$"}),
+                        hide_index=True, width="stretch")
+                    st.caption(
+                        "A six-row export became an executable move, with the "
+                        "destination chosen by demand and the deadline set by "
+                        "expiry. That is the whole product in two rows.")
         foot()
 
 

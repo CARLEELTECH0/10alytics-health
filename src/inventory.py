@@ -70,6 +70,51 @@ FAMILY_COL = {
     "cancer": "cancer_incidence_per_100k",
 }
 
+# Item name -> (family, unit, unit cost). A real stock export carries an item
+# name and nothing else clinically useful, so this is the lookup that lets the
+# engine route a live feed without the feed being rewritten first.
+CATALOGUE = {name.strip().lower(): (family, unit, unit_usd)
+             for name, family, unit, unit_usd in ITEMS}
+
+
+def catalogue_lookup(name: str):
+    """Best catalogue match for an item name, or ``None`` if it is unknown."""
+    key = str(name).strip().lower()
+    if key in CATALOGUE:
+        return CATALOGUE[key]
+    hits = [(k, v) for k, v in CATALOGUE.items() if k in key or key in k]
+    return max(hits, key=lambda kv: len(kv[0]))[1] if hits else None
+
+
+def enrich_ledger(ledger: pd.DataFrame) -> pd.DataFrame:
+    """Fill clinical family, unit and unit cost from the item catalogue.
+
+    A hospital stores system knows the item name; it should not have to know our
+    clinical taxonomy or our list prices. Without these three columns the matcher
+    cannot route a batch (no family means no demand to compare against) and every
+    order carries a value of zero - so they are looked up here rather than
+    defaulted. Unknown items stay ``universal`` with a zero cost, which shows up
+    in the output instead of being silently invented.
+    """
+    d = ledger.copy()
+    looked = d["item"].map(catalogue_lookup)
+    for col, pos, default in (("family", 0, "universal"),
+                              ("unit", 1, "unit"),
+                              ("unit_usd", 2, 0.0)):
+        if col not in d.columns:
+            d[col] = [v[pos] if v else default for v in looked]
+            continue
+        if col == "family":
+            blank = d[col].isna() | d[col].eq("universal") | d[col].eq("")
+        elif col == "unit":
+            blank = d[col].isna() | d[col].eq("unit") | d[col].eq("")
+        else:
+            blank = d[col].isna() | d[col].eq(0)
+        if blank.any():
+            d.loc[blank, col] = [v[pos] if v else default
+                                 for v in looked[blank]]
+    return d
+
 
 # ---------------------------------------------------------------- fixture ----
 def build_fixture(con, path: Path = LEDGER, seed: int = 20261128) -> pd.DataFrame:
@@ -129,6 +174,7 @@ def load_ledger(path: Path = LEDGER) -> pd.DataFrame:
         raise FileNotFoundError(f"{path} missing - run `python src/inventory.py`")
     df = pd.read_csv(path, parse_dates=["expiry_date"])
     df["days_to_expiry"] = (df["expiry_date"] - pd.Timestamp(AS_OF)).dt.days
+    df = enrich_ledger(df)
     df["value_usd"] = df["qty"] * df["unit_usd"]
     return df
 
@@ -236,7 +282,14 @@ def rescue_matches(risk: pd.DataFrame, sig: pd.DataFrame,
 
     rows = []
     for b in src.itertuples():
-        cand = s[(s["family"] == b.family) & (s["pull_z"] > 0)].copy()
+        # A universal item - paracetamol, oral rehydration salts, oxytocin - is
+        # used by every ward, so it is not tied to one clinical family. Routing
+        # it by the family of its own region would strand it; instead it goes to
+        # whichever region has the strongest pull anywhere.
+        if b.family == "universal":
+            cand = s[s["pull_z"] > 0].copy()
+        else:
+            cand = s[(s["family"] == b.family) & (s["pull_z"] > 0)].copy()
         cand = cand[cand["dest_id"] != b.system_id]
         if cand.empty:
             continue

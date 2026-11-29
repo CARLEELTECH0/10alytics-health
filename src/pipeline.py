@@ -38,9 +38,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import algorithms as algo          # noqa: E402
 import data as datalayer           # noqa: E402
 import external as ext             # noqa: E402
+import inventory as inv            # noqa: E402
 import metrics                     # noqa: E402
 import network as netlayer         # noqa: E402
 import proof as prooflayer         # noqa: E402
+import service as servicelayer     # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -298,6 +300,25 @@ def run() -> dict:
     docs["requests"].to_csv(OUT / "doctor_requests.csv", index=False)
     docs["matches"].to_csv(OUT / "doctor_matches.csv", index=False)
     docs["curve"].to_csv(OUT / "doctor_curve.csv", index=False)
+
+    banner("11. THE DISPATCH SERVICE (what leaves the app)")
+    # The same engine, expressed as orders. This is the artefact a logistics
+    # team loads into whatever they already run - the console is the demo, the
+    # order file is the product. src/service.py serves the identical rows over
+    # HTTP, so the app and the API can never drift.
+    region_country = con.execute(
+        "SELECT DISTINCT system_name, country_name FROM v_perf").df() \
+        .set_index("system_name")["country_name"].to_dict()
+    orders = servicelayer.to_orders(stock["matches"], inv.load_ledger(),
+                                    region_country)
+    orders.to_csv(OUT / "transfer_orders.csv", index=False)
+    bundle["orders"] = orders
+    print("  transfer orders   :", f"{len(orders)} rows",
+          f"${orders['value_usd'].sum():,.0f}",
+          f"({int((orders['from_country'] != orders['to_country']).sum())} cross-border)")
+    print("  priority          :",
+          ", ".join(f"{k} {v}" for k, v in
+                    orders["priority"].value_counts().items()))
 
     with (OUT / "analysis.pkl").open("wb") as fh:
         pickle.dump(bundle, fh)
