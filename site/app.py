@@ -364,24 +364,26 @@ def bars() -> str:
 
 # ----------------------------------------------------------------------- css ---
 CSS = r"""
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
 *{box-sizing:border-box}
 :root{
-  /* ---- semantic palette: warm-neutral light base, ONE restrained accent ---- */
-  --bg:#f4f1ea;            /* page background, warm neutral */
-  --surface:#fbf9f4;       /* raised surfaces */
-  --surface-2:#efeadd;     /* sunken / secondary surfaces */
-  --border:#dcd6c8;        /* hairlines */
-  --text:#1a1815;          /* primary text, 15.7:1 on bg */
-  --muted:#5f5a50;         /* secondary text, 6.0:1 on bg */
-  --accent:#0f766e;        /* deep teal, 4.9:1 on bg, single accent */
-  --danger:#b3261e;        /* 5.8:1 on bg */
-  --warn:#9a5b00;          /* 4.8:1 on bg */
-  --ok:#1f7a4d;            /* 4.7:1 on bg */
-  /* spacing scale, 4px increments */
+  /* ---- ui-ux-pro-max clinical healthcare system: crisp white cards on soft clinical slate, deep teal + cyan ---- */
+  --bg:#f1f5f9;            /* soft clinical slate canvas */
+  --surface:#ffffff;       /* crisp elevated card surface */
+  --surface-2:#e2e8f0;     /* subtle sunken surface */
+  --surface-tint:#f0fdfa;  /* clinical teal tint */
+  --border:#cbd5e1;        /* crisp card border */
+  --text:#0f172a;          /* slate-900 primary text (16.8:1) */
+  --muted:#475569;         /* slate-600 secondary text (7.1:1) */
+  --accent:#0f766e;        /* clinical teal-700 (5.4:1) */
+  --accent-2:#0891b2;      /* medical cyan-600 */
+  --danger:#dc2626;        /* critical red-600 */
+  --warn:#b45309;          /* amber-700 */
+  --ok:#059669;            /* health emerald-600 */
   --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;--s10:40px;--s12:48px;
-  /* consistent radius */
-  --r-sm:4px;--r-md:8px;--r-lg:12px;
-  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --r-sm:6px;--r-md:10px;--r-lg:14px;
+  --shadow:0 1px 3px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.08);
+  --sans:'Figtree',ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"DejaVu Sans Mono",SFMono-Regular,Menlo,Consolas,monospace;
   --focus:2px solid var(--accent);
 }
@@ -410,13 +412,14 @@ p{margin:0}
   font:inherit;font-weight:600;font-size:14px;cursor:pointer;
   border-radius:var(--r-md);min-height:44px;padding:0 var(--s4);
   display:inline-flex;align-items:center;justify-content:center;gap:var(--s2);
-  border:1px solid transparent;text-decoration:none;line-height:1}
-.btn-primary,.btn{background:var(--accent);color:var(--surface);border-color:var(--accent)}
-.btn-primary:hover,.btn:hover{background:var(--accent);filter:brightness(1.06)}
-.btn-secondary,.mini{background:var(--surface);color:var(--text);border-color:var(--muted)}
-.btn-secondary:hover,.mini:hover{background:var(--surface-2)}
+  border:1px solid transparent;text-decoration:none;line-height:1;
+  transition:background-color .16s ease, border-color .16s ease, transform .14s ease}
+.btn-primary,.btn{background:var(--accent);color:#ffffff;border-color:var(--accent)}
+.btn-primary:hover,.btn:hover{background:#0d655e;transform:translateY(-1px)}
+.btn-secondary,.mini{background:var(--surface);color:var(--text);border-color:var(--border)}
+.btn-secondary:hover,.mini:hover{background:var(--bg);border-color:var(--accent)}
 .btn-ghost{background:transparent;color:var(--accent);border-color:transparent}
-.btn-ghost:hover{background:var(--surface-2)}
+.btn-ghost:hover{background:var(--surface-tint)}
 .mini{min-height:36px;padding:0 var(--s3);font-size:13px;font-weight:600}
 .btn:disabled,.btn-primary:disabled,.btn-secondary:disabled,.mini:disabled,
 button:disabled{opacity:.5;cursor:not-allowed;filter:none}
@@ -486,13 +489,34 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
   font-variant-numeric:tabular-nums;line-height:1.1}
 .kpi-foot{font-size:12px;color:var(--muted);margin-top:var(--s2);line-height:1.4}
 
-/* sections / cards */
+/* ---- sections / cards ---- */
 .section{margin-top:var(--s8)}
 .section:first-child{margin-top:0}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);
-  padding:var(--s5);min-width:0}
+  padding:var(--s5);min-width:0;box-shadow:var(--shadow)}
 .card > h3{margin-bottom:var(--s1)}
-.grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:var(--s5);align-items:start}
+.grid2{display:grid;grid-template-columns:1.45fr 1fr;gap:var(--s5);align-items:start}
+
+/* ---- user-friendly search, quick filters, and clinical summary banner ---- */
+.search-bar{display:flex;gap:var(--s3);align-items:center;flex-wrap:wrap;margin-bottom:var(--s4)}
+.search-input{flex:1;min-width:220px;min-height:44px;padding:0 var(--s4);border-radius:var(--r-md);
+  border:1px solid var(--border);background:var(--surface);color:var(--text);font:500 14px/1.2 var(--sans)}
+.search-input:focus{outline:var(--focus);border-color:var(--accent)}
+.filter-pills{display:flex;gap:var(--s2);flex-wrap:wrap}
+.fpill{min-height:36px;padding:0 var(--s3);border-radius:999px;border:1px solid var(--border);
+  background:var(--surface);color:var(--muted);font:600 12.5px/1 var(--sans);cursor:pointer;
+  transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.fpill:hover{border-color:var(--accent);color:var(--text)}
+.fpill.on{background:var(--surface-tint);border-color:var(--accent);color:var(--accent)}
+.summary-banner{display:flex;align-items:center;justify-content:space-between;gap:var(--s4);
+  flex-wrap:wrap;background:var(--surface-tint);border:1px solid rgba(15,118,110,.28);
+  border-left:4px solid var(--accent);border-radius:var(--r-md);padding:var(--s3) var(--s4);
+  margin-bottom:var(--s5);font-size:14px;color:var(--text)}
+.summary-banner b{color:var(--accent)}
+.act-toast{display:none;align-items:center;justify-content:space-between;gap:var(--s3);
+  background:#ecfdf5;border:1px solid rgba(5,150,105,.35);border-radius:var(--r-md);
+  padding:var(--s3) var(--s4);margin-bottom:var(--s4);font-size:13.5px;color:var(--text)}
+.act-toast.show{display:flex}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
 .list-block{list-style:none;margin:0;padding:0}
 
@@ -729,8 +753,8 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 /* ---- nav ---- */
-const titles={facility:'My facility',live:'Live board',pharmacy:'Pharmacy channel',
-  radar:'Beds & radar',supply:'Supply & budget',waste:'Waste & environment',ml:'ML forecast',method:'Method'};
+const titles={facility:'Facility Workspace',live:'Stock & Rescue',pharmacy:'Pharmacy & Drone',
+  radar:'Beds & Clinicians',supply:'Supply & Budget',waste:'Waste & Carbon',ml:'ML Forecast',method:'Methodology'};
 function go(id,push){
   const panel=$('#p-'+id); if(!panel) return;
   $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
@@ -807,10 +831,29 @@ function errorState(msg){
     '<button class="btn-secondary" type="button" id="fretry">Try again</button></div>';
 }
 
+let facFilter='all', facQuery='';
+function filteredRegions(){
+  return (FAC.regions||[]).filter(r=>{
+    if(facFilter==='urgent'){
+      const hasOut=(FAC.orders||[]).some(o=>o.fr===r.n);
+      if(!hasOut) return false;
+    } else if(facFilter==='critical'){
+      if(r.b!=='Critical') return false;
+    }
+    if(facQuery){
+      const q=facQuery.toLowerCase();
+      if(!r.n.toLowerCase().includes(q) && !r.c.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+}
+
 function fillRegions(){
   if(!fcSel||!frSel) return;
   const c=fcSel.value; frSel.innerHTML='';
-  (FAC.regions||[]).filter(r=>r.c===c)
+  const pool=filteredRegions();
+  const list=pool.filter(r=>r.c===c);
+  (list.length?list:(FAC.regions||[]).filter(r=>r.c===c))
     .sort((a,b)=>a.ch===b.ch?a.n.localeCompare(b.n):(a.ch==='community'?-1:1))
     .forEach(r=>frSel.add(new Option(
       (r.ch==='community'?'Community pharmacy · ':'Hospital pharmacy · ')+r.n, r.n)));
@@ -918,17 +961,24 @@ function renderFacility(name){
     '<th scope="col">shelf life</th><th scope="col" class="num">value</th></tr></thead>'+
     '<tbody>'+stRows+'</tbody></table></div></div>';
 
+  const statusSummary = (out.length || inb.length)
+    ? `<b>Action summary:</b> ${out.length} outgoing batch${out.length===1?'':'es'} ready to dispatch, ${inb.length} incoming matched, ICU at ${r.icu}%.`
+    : `<b>Status:</b> No urgent expiring stock to ship out. ${inb.length} incoming transfer${inb.length===1?'':'s'} queued; ICU at ${r.icu}%.`;
+
   fout.innerHTML=
     '<div class="fhead"><div class="fhead-main"><p class="eyebrow">'+esc(r.i)+' · '+esc(r.a)+'</p>'+
     '<h2 class="fac-name">'+esc(r.n)+'</h2></div>'+
     '<span class="fbadge '+esc(r.ch)+'">'+ch+'</span>'+
     '<span class="fbadge">'+esc(r.b)+' · '+esc(r.c)+'</span></div>'+
+    '<div class="summary-banner"><span>'+statusSummary+'</span>'+
+    (out.length?'<span class="chip hot">'+out.length+' urgent dispatch</span>':'<span class="chip ok">Shelf stable</span>')+'</div>'+
     kpis+
-    '<p class="act" id="fact" role="status" aria-live="polite" aria-atomic="true"></p>'+
+    '<div class="act-toast" id="fact" role="status" aria-live="polite" aria-atomic="true"><span id="fact-msg"></span>'+
+    '<button class="mini" type="button" id="fact-undo" style="display:none">Undo</button></div>'+
     '<div class="grid2">'+outTable+capCard+'</div>'+
     '<div class="grid2 section">'+stockTable+inTable+'</div>'+
     '<p class="note">Modelled from the synthetic 10Alytics challenge dataset · figures '+
-    'match the network board exactly · buttons act locally only and send nothing.</p>';
+    'match the network board exactly · actions are simulated locally in this browser.</p>';
 
   wireActions();
   countUp(fout);
@@ -936,25 +986,48 @@ function renderFacility(name){
 
 function wireRetry(){const b=$('#fretry'); if(b)b.addEventListener('click',()=>renderFacility(frSel?frSel.value:''));}
 
+let actionCount=0, lastUndo=null;
+function bumpActions(delta){
+  actionCount=Math.max(0,actionCount+delta);
+  const el=$('#act-count');
+  if(el) el.innerHTML='actions <b>'+actionCount+'</b>';
+}
+
 function wireActions(){
-  const log=$('#fact'); const say=t=>{if(log)log.innerHTML=t;};
+  const box=$('#fact'), log=$('#fact-msg'), undo=$('#fact-undo');
+  const say=(t,fn)=>{
+    if(log)log.innerHTML=t;
+    if(box)box.classList.add('show');
+    lastUndo=fn||null;
+    if(undo){ undo.style.display=fn?'inline-flex':'none'; }
+  };
+  if(undo) undo.addEventListener('click',()=>{
+    if(lastUndo){ lastUndo(); lastUndo=null; undo.style.display='none';
+      if(log) log.innerHTML='<b>Reverted</b> — last action undone.'; }
+  });
   document.querySelectorAll('[data-dispatch]').forEach(b=>b.addEventListener('click',()=>{
     const tr=b.closest('tr'); if(tr)tr.classList.add('done'); b.disabled=true;
+    bumpActions(1);
     say('<b>Dispatched</b> — '+esc(b.dataset.item)+' ('+esc(b.dataset.dispatch)+') queued for '+
-        esc(REG[frSel.value].n)+'. Stock freed from this shelf.');
+        esc(REG[frSel.value].n)+'. Stock freed from this shelf.',
+        ()=>{ if(tr)tr.classList.remove('done'); b.disabled=false; bumpActions(-1); });
   }));
   document.querySelectorAll('[data-accept]').forEach(b=>b.addEventListener('click',()=>{
     const tr=b.closest('tr'); if(tr)tr.classList.add('done'); b.disabled=true;
+    bumpActions(1);
     say('<b>Accepted</b> — '+esc(b.dataset.item)+' ('+esc(b.dataset.accept)+') added to '+
-        esc(REG[frSel.value].n)+'. Batch is now on this shelf, not in transit.');
+        esc(REG[frSel.value].n)+'. Batch is now on this shelf, not in transit.',
+        ()=>{ if(tr)tr.classList.remove('done'); b.disabled=false; bumpActions(-1); });
   }));
   const rq=$('#freq');
   if(rq) rq.addEventListener('click',()=>{
     rq.disabled=true;
+    bumpActions(1);
     const r=REG[frSel.value];
     const worst=Object.entries(r.fam).sort((a,b)=>b[1]-a[1])[0];
     say('<b>Request logged</b> — '+esc(r.n)+' is short on '+esc(worst[0])+
-        ' capacity; routed to the allocation queue.');
+        ' capacity; routed to the allocation queue.',
+        ()=>{ rq.disabled=false; bumpActions(-1); });
   });
 }
 
@@ -979,6 +1052,31 @@ function initFacility(){
   if(bestReg){ fcSel.value=bestReg.c; }
   fillRegions();
   if(bestReg){ frSel.value=bestReg.n; }
+  const fSearch=$('#fsearch');
+  function syncCountries(){
+    const pool=filteredRegions();
+    const cs=[...new Set(pool.map(r=>r.c))].sort();
+    const prev=fcSel.value;
+    fcSel.innerHTML='';
+    (cs.length?cs:[...new Set((FAC.regions||[]).map(r=>r.c))].sort()).forEach(c=>fcSel.add(new Option(c,c)));
+    if(cs.includes(prev)) fcSel.value=prev;
+    fillRegions();
+    if(frSel.value) renderFacility(frSel.value);
+  }
+  if(fSearch) fSearch.addEventListener('input',()=>{ facQuery=fSearch.value.trim(); syncCountries(); });
+  $$('.fpill[data-ff]').forEach(btn=>btn.addEventListener('click',()=>{
+    $$('.fpill[data-ff]').forEach(x=>x.classList.toggle('on',x===btn));
+    facFilter=btn.dataset.ff||'all';
+    syncCountries();
+  }));
+  const liveQ=$('#live-q');
+  if(liveQ) liveQ.addEventListener('input',()=>{
+    const q=liveQ.value.trim().toLowerCase();
+    $$('#live-tbody tr').forEach(tr=>{
+      tr.style.display=!q||tr.textContent.toLowerCase().includes(q)?'':'none';
+    });
+  });
+
   fcSel.addEventListener('change',()=>{fillRegions();if(frSel.value)renderFacility(frSel.value);});
   frSel.addEventListener('change',()=>renderFacility(frSel.value));
   if(fopenBtn) fopenBtn.addEventListener('click',()=>renderFacility(frSel.value));
@@ -1044,21 +1142,21 @@ catch(e){
 
 # ---------------------------------------------------------------------- html ---
 NAV = [
-    ("facility", "My facility",
+    ("facility", "Facility workspace",
      '<path d="M4 21V8l8-4 8 4v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 10v6M9 13h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>'),
-    ("live", "Live board",
+    ("live", "Stock & rescue",
      '<path d="M3 12h4l2 6 4-14 2 8h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>'),
-    ("pharmacy", "Pharmacy",
+    ("pharmacy", "Pharmacy & drone",
      '<path d="M8 3h8v5h5v8h-5v5H8v-5H3V8h5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
-    ("radar", "Beds & radar",
+    ("radar", "Beds & clinicians",
      '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/>'),
     ("supply", "Supply & budget",
      '<path d="M4 20V9m5 11V4m5 16v-7m5 7V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
-    ("waste", "Waste & environment",
+    ("waste", "Waste & carbon",
      '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
     ("ml", "ML forecast",
      '<path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/>'),
-    ("method", "Method",
+    ("method", "Methodology",
      '<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
 ]
 nav_html = "".join(
@@ -1120,8 +1218,9 @@ HTML = f"""<!doctype html>
 
 <div class="main">
 <header class="topbar">
-  <span class="crumb" id="crumb">My facility</span>
+  <span class="crumb" id="crumb">Facility Workspace</span>
   <span class="sp"></span>
+  <span class="pill" id="act-count">actions <b>0</b></span>
   <span class="pill">scan window <b>45 d</b></span>
   <span class="pill" id="clock"></span>
   <a class="btn-secondary btn" href="index.html">← Site</a>
@@ -1133,10 +1232,19 @@ HTML = f"""<!doctype html>
 <!-- ================= FACILITY ================= -->
 <section class="panel on" id="p-facility" aria-labelledby="facility-h1">
   <div class="head"><div>
-    <p class="eyebrow">Facility portal</p>
-    <h1 id="facility-h1">Pick your facility</h1>
-    <p class="intro-steps">1 pick facility · 2 see its stock+transfers · 3 accept / dispatch / request</p>
+    <p class="eyebrow">Facility workspace · 212 regions × 2 channels</p>
+    <h1 id="facility-h1">Select a hospital or community pharmacy</h1>
+    <p class="intro-steps">Search or filter below to view shelf expiry, incoming &amp; outgoing transfers, and regional capacity.</p>
   </div></div>
+
+  <div class="search-bar">
+    <input class="search-input" type="search" id="fsearch" placeholder="Search country or region (e.g. United Kingdom, Finland, Türkiye)…" aria-label="Search country or region">
+    <div class="filter-pills" role="group" aria-label="Quick facility filters">
+      <button type="button" class="fpill on" data-ff="all">All 212</button>
+      <button type="button" class="fpill" data-ff="urgent">Needs urgent dispatch</button>
+      <button type="button" class="fpill" data-ff="critical">Critical bed shortage</button>
+    </div>
+  </div>
 
   <div class="picker">
     <label for="fc">Country
@@ -1188,13 +1296,16 @@ HTML = f"""<!doctype html>
       <p class="hint">Ordered by which batch dies first, never by which pile is biggest.
       Destinations are scored <span class="mono accent">level_z + surge_z</span> inside the
       batch's own clinical family.</p>
+      <div class="search-bar" style="margin-top:var(--s3)">
+        <input class="search-input" type="search" id="live-q" placeholder="Filter rescue orders by medicine, region, or country…" aria-label="Filter rescue orders">
+      </div>
       <div class="table-wrap"><table>
         <caption>Rescue board — expiring stock routed to the region that needs it</caption>
         <thead><tr><th scope="col">medicine</th><th scope="col">held at</th>
         <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
         <th scope="col" class="num">units</th><th scope="col">shelf life</th>
         <th scope="col" class="num">value</th></tr></thead>
-        <tbody>{order_rows(top_orders)}</tbody>
+        <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
       </table></div>
       <p class="note">Model output over the synthetic 10Alytics challenge dataset
       (2018–2024, 32 countries, 212 fictional regions). Not real-world evidence.</p>

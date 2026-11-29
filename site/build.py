@@ -109,21 +109,21 @@ SHOT_INT = img("supply.png")
 SHOT_FOREIGN = img("ml.png")
 
 CSS = """
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap');
 :root{
-  /* unified with the app palette (frontend-ui-engineering): warm-neutral light + one teal accent */
-  --bg:#f4f1ea; --bg2:#efeadd; --panel:#fbf9f4;
-  --line:#dcd6c8; --line2:#c9c2b1;
-  --ink:#1a1815; --ink2:#5f5a50; --ink3:#6f6a5f;
-  --teal:#0f766e; --teal-dim:rgba(15,118,110,.10);
-  --amber:#9a5b00; --amber-dim:rgba(154,91,0,.10);
-  --red:#b3261e;
-  --maxw:1180px;
+  --bg:#f1f5f9; --bg2:#e2e8f0; --panel:#ffffff;
+  --line:#cbd5e1; --line2:#94a3b8;
+  --ink:#0f172a; --ink2:#334155; --ink3:#475569;
+  --teal:#0f766e; --teal-dim:rgba(15,118,110,.09);
+  --amber:#b45309; --amber-dim:rgba(180,83,9,.09);
+  --red:#dc2626;
+  --maxw:1200px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth; overflow-x:hidden; overflow-x:clip}
 body{
   margin:0; background:var(--bg); color:var(--ink);
-  font:400 16.5px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+  font:400 16px/1.6 'Figtree',ui-sans-serif,-apple-system,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
   overflow-x:hidden;
 }
@@ -135,7 +135,7 @@ a{color:inherit;text-decoration:none}
 /* ---------------------------------------------------------------- nav ----- */
 nav{
   position:sticky; top:0; z-index:100; backdrop-filter:blur(18px) saturate(150%);
-  background:rgba(244,241,234,.92); border-bottom:1px solid var(--line);
+  background:rgba(248,250,252,.92); border-bottom:1px solid var(--line);
 }
 nav .wrap{display:flex; align-items:center; gap:34px; height:66px}
 .brand{display:flex; align-items:center; gap:10px; font-weight:700;
@@ -231,12 +231,22 @@ h2{margin:12px 0 0; font-size:clamp(27px,3.4vw,40px); line-height:1.14;
 @media(max-width:900px){ .grid2{grid-template-columns:1fr} .grid2.integ{grid-template-columns:1fr} }
 
 .card{
-  position:relative; border:1px solid var(--line); border-radius:18px;
-  background:var(--panel);
-  padding:30px 26px 26px; overflow:hidden;
-  transition:transform .3s ease, border-color .3s ease;
+  position:relative; border:1px solid var(--line); border-radius:16px;
+  background:var(--panel); box-shadow:0 1px 3px rgba(15,23,42,.06), 0 8px 24px -12px rgba(15,23,42,.08);
+  padding:28px 24px 24px; overflow:hidden;
+  transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
 }
-.card:hover{transform:translateY(-3px); border-color:var(--line2)}
+.card:hover{transform:translateY(-2px); border-color:var(--teal); box-shadow:0 12px 28px -14px rgba(15,118,110,.16)}
+/* Interactive tab switcher for dashboard views */
+.tabs{display:inline-flex; gap:6px; padding:5px; background:var(--bg2); border:1px solid var(--line);
+  border-radius:12px; margin-bottom:20px; flex-wrap:wrap}
+.tab-btn{min-height:40px; padding:0 16px; border:0; border-radius:8px; background:transparent;
+  color:var(--ink2); font:600 13.5px/1 inherit; cursor:pointer;
+  transition:background-color .15s ease, color .15s ease}
+.tab-btn:hover{color:var(--ink)}
+.tab-btn.on{background:var(--panel); color:var(--teal); box-shadow:0 1px 3px rgba(15,23,42,.10)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
 .card::before{
   content:""; position:absolute; left:0; right:0; top:0; height:1px;
   background:linear-gradient(90deg,transparent,var(--teal),transparent); opacity:.55;
@@ -476,6 +486,15 @@ document.querySelectorAll('.rv').forEach((el, i) => {
   el.style.transitionDelay = ((i % 4) * 60) + 'ms';
   io.observe(el);
 });
+document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+  const id = btn.dataset.tab;
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    const on = b === btn;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('on', p.id === 'tp-' + id));
+}));
 """
 
 
@@ -745,27 +764,43 @@ HTML = f"""<!doctype html>
     </div>
   </div>
 
-  <div class="shot rv">
-    <div class="bar"><i></i><i></i><i></i><span>MEDINE · Live board · Rescue board</span></div>
-    <img src="{SHOT_RESCUE}" alt="MEDINE rescue board: expiring batches routed to the region that needs them">
+  <div class="tabs" role="tablist" aria-label="Dashboard views">
+    <button type="button" class="tab-btn on" role="tab" aria-selected="true" data-tab="rescue">Stock &amp; Rescue</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="beds">Beds &amp; Clinicians</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="pharm">Pharmacy &amp; Drone</button>
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="ml">ML Forecast (R² 0.805)</button>
   </div>
-  <p class="cap">Every row is a batch this facility cannot consume before expiry, the region that
-  should take it, the shelf life remaining, and the reason the destination won. Booking all
-  {ORDERS_N} moves the whole {money(ORDERS_USD)}.</p>
 
-  <div class="grid2" style="margin-top:34px">
-    <div class="rv">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Bed radar</span></div>
-        <img src="{SHOT_BEDS}" alt="MEDINE bed radar: critical and idle regions paired across borders"></div>
-      <p class="cap">The {CRITICAL} critical regions against the {IDLE} idle ones. Every row that
-      cannot be resolved inside its own country is labelled as such, rather than quietly paired.</p>
+  <div class="tab-pane on" id="tp-rescue" role="tabpanel">
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Active dispatch board</span></div>
+      <img src="{SHOT_RESCUE}" alt="MEDINE rescue board: expiring batches routed to the region that needs them">
     </div>
-    <div class="rv">
-      <div class="shot"><div class="bar"><i></i><i></i><i></i><span>Pharmacy &amp; drone</span></div>
-        <img src="{SHOT_DOCS}" alt="MEDINE pharmacy channel: hospital and community pharmacy shelves and drone last-mile"></div>
-      <p class="cap">Both hospital (486 batches) and community (481 batches) pharmacy shelves in one
-      network, with drone last-mile legs priced against write-off cost.</p>
+    <p class="cap">Every row is a batch a facility cannot consume before expiry, matched to the region with rising clinical demand. Booking all {ORDERS_N} moves rescues {money(ORDERS_USD)}.</p>
+  </div>
+
+  <div class="tab-pane" id="tp-beds" role="tabpanel">
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Beds &amp; clinicians radar</span></div>
+      <img src="{SHOT_BEDS}" alt="MEDINE bed radar: critical and idle regions paired across borders">
     </div>
+    <p class="cap">{CRITICAL} critical regions against {IDLE} idle ones (0 countries hold both), paired across borders alongside 31 clinician shift matches.</p>
+  </div>
+
+  <div class="tab-pane" id="tp-pharm" role="tabpanel">
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Hospital &amp; community pharmacy + drone</span></div>
+      <img src="{SHOT_DOCS}" alt="MEDINE pharmacy channel: hospital and community pharmacy shelves and drone last-mile">
+    </div>
+    <p class="cap">Both hospital (486 batches) and community (481 batches) pharmacy shelves in one network, with drone last-mile legs priced against write-off cost.</p>
+  </div>
+
+  <div class="tab-pane" id="tp-ml" role="tabpanel">
+    <div class="shot">
+      <div class="bar"><i></i><i></i><i></i><span>MEDINE · Scikit-learn ML forecast (R² 0.805)</span></div>
+      <img src="{SHOT_FOREIGN}" alt="MEDINE ML forecast: HistGradientBoosting R² 0.805 vs Linear 0.414">
+    </div>
+    <p class="cap">HistGradientBoosting trained on 5,936 country-quarters (held-out R² 0.805, 5-fold OOF R² 0.814) with top permutation drivers.</p>
   </div>
 </div></section>
 
