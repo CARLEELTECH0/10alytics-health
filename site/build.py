@@ -22,7 +22,7 @@ from PIL import Image
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-SHOTS = Path("/tmp/opencode/review")
+SHOTS = SITE / "shots"
 sys.path.insert(0, str(ROOT / "src"))
 
 REPO = "https://github.com/CARLEELTECH0/10alytics-health"
@@ -59,7 +59,9 @@ DECK = ROOT / "slides" / "MEDINE_deck.pdf"
 ART = SITE / "art"
 MARK_SVG = ART / "mark.svg"
 LOGO_SVG = ART / "logo.svg"
-FACILITY_SHOT = Path("/tmp/opencode/app/facility_top.png")
+FACILITY_SHOT = SHOTS / "facility_top.png"
+ML_PATH = ROOT / "out" / "ml_metrics.json"
+ML = json.loads(ML_PATH.read_text()) if ML_PATH.exists() else {}
 
 
 def video_meta() -> tuple[float, float]:
@@ -133,7 +135,7 @@ a{color:inherit;text-decoration:none}
 /* ---------------------------------------------------------------- nav ----- */
 nav{
   position:sticky; top:0; z-index:100; backdrop-filter:blur(18px) saturate(150%);
-  background:rgba(6,8,12,.72); border-bottom:1px solid var(--line);
+  background:rgba(244,241,234,.92); border-bottom:1px solid var(--line);
 }
 nav .wrap{display:flex; align-items:center; gap:34px; height:66px}
 .brand{display:flex; align-items:center; gap:10px; font-weight:700;
@@ -143,10 +145,10 @@ nav .links{display:flex; gap:26px; margin-left:auto; font-size:14px; color:var(-
 nav .links a:hover{color:var(--ink)}
 nav .cta{
   font-size:13.5px; font-weight:600; padding:9px 17px; border-radius:999px;
-  background:var(--teal); color:#04211d; white-space:nowrap;
+  background:var(--teal); color:#fbf9f4; white-space:nowrap;
   transition:transform .18s ease, box-shadow .18s ease;
 }
-nav .cta:hover{transform:translateY(-1px); box-shadow:0 8px 26px rgba(62,224,196,.28)}
+nav .cta:hover{transform:translateY(-1px); box-shadow:0 8px 26px rgba(15,118,110,.22)}
 @media(max-width:860px){
   nav .wrap{height:auto; padding:12px 20px; flex-wrap:wrap; row-gap:10px}
   nav .links{order:3; width:100%; margin-left:0; gap:18px; overflow-x:auto;
@@ -160,15 +162,15 @@ header{position:relative; overflow:hidden; padding:96px 0 74px}
 header::before{
   content:""; position:absolute; inset:-40% -10% auto -10%; height:820px;
   background:
-    radial-gradient(620px 320px at 22% 12%, rgba(62,224,196,.15), transparent 70%),
-    radial-gradient(760px 380px at 82% 4%, rgba(245,183,84,.10), transparent 72%);
+    radial-gradient(620px 320px at 22% 12%, rgba(15,118,110,.09), transparent 70%),
+    radial-gradient(760px 380px at 82% 4%, rgba(154,91,0,.07), transparent 72%);
   pointer-events:none;
 }
 header::after{
   content:""; position:absolute; inset:0;
   background-image:linear-gradient(var(--line) 1px,transparent 1px),
                    linear-gradient(90deg,var(--line) 1px,transparent 1px);
-  background-size:88px 88px; opacity:.28;
+  background-size:88px 88px; opacity:.35;
   mask-image:radial-gradient(700px 420px at 50% 0%,#000 20%,transparent 78%);
   pointer-events:none;
 }
@@ -176,7 +178,7 @@ header .wrap{position:relative; z-index:2}
 .eyebrow{
   display:inline-flex; align-items:center; gap:10px; font-size:12.5px;
   letter-spacing:.18em; text-transform:uppercase; color:var(--teal);
-  border:1px solid rgba(62,224,196,.30); background:var(--teal-dim);
+  border:1px solid rgba(15,118,110,.28); background:var(--teal-dim);
   padding:7px 14px; border-radius:999px; font-weight:600;
 }
 h1{
@@ -195,10 +197,10 @@ h1 em{font-style:normal; color:var(--teal)}
   border-radius:12px; font-weight:600; font-size:15px;
   transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
 }
-.btn.primary{background:var(--teal); color:#04211d}
-.btn.primary:hover{transform:translateY(-2px); box-shadow:0 14px 40px rgba(62,224,196,.26)}
-.btn.ghost{border:1px solid var(--line2); color:var(--ink)}
-.btn.ghost:hover{background:rgba(255,255,255,.05); transform:translateY(-2px)}
+.btn.primary{background:var(--teal); color:#fbf9f4}
+.btn.primary:hover{transform:translateY(-2px); box-shadow:0 14px 36px rgba(15,118,110,.22)}
+.btn.ghost{border:1px solid var(--line2); color:var(--ink); background:var(--panel)}
+.btn.ghost:hover{background:var(--bg2); transform:translateY(-2px)}
 
 .kpis{
   display:grid; grid-template-columns:repeat(4,1fr); gap:0;
@@ -230,7 +232,7 @@ h2{margin:12px 0 0; font-size:clamp(27px,3.4vw,40px); line-height:1.14;
 
 .card{
   position:relative; border:1px solid var(--line); border-radius:18px;
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  background:var(--panel);
   padding:30px 26px 26px; overflow:hidden;
   transition:transform .3s ease, border-color .3s ease;
 }
@@ -257,21 +259,21 @@ h2{margin:12px 0 0; font-size:clamp(27px,3.4vw,40px); line-height:1.14;
 .step p{margin:10px 0 0; color:var(--ink2); font-size:14.8px; line-height:1.62}
 code, .code-inline{
   font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  font-size:.9em; background:rgba(62,224,196,.09); color:var(--teal);
-  padding:.15em .42em; border-radius:5px; border:1px solid rgba(62,224,196,.18);
+  font-size:.9em; background:var(--teal-dim); color:var(--teal);
+  padding:.15em .42em; border-radius:5px; border:1px solid rgba(15,118,110,.22);
   white-space:nowrap;
 }
 
 /* ------------------------------------------------------------- shot ------ */
 .shot{
   border:1px solid var(--line2); border-radius:16px; overflow:hidden;
-  background:#0b1018; box-shadow:0 40px 90px -30px rgba(0,0,0,.85);
+  background:var(--panel); box-shadow:0 24px 60px -28px rgba(26,24,21,.16);
 }
 .shot .bar{
   display:flex; align-items:center; gap:8px; padding:11px 15px;
-  border-bottom:1px solid var(--line); background:rgba(255,255,255,.03);
+  border-bottom:1px solid var(--line); background:var(--bg2);
 }
-.shot .bar i{width:9px;height:9px;border-radius:50%;background:#31384a;display:block}
+.shot .bar i{width:9px;height:9px;border-radius:50%;background:var(--line2);display:block}
 .shot .bar span{margin-left:10px; font-size:12px; color:var(--ink3)}
 .shot img{display:block; width:100%; height:auto}
 .cap{margin-top:14px; font-size:13.2px; color:var(--ink3); line-height:1.55}
@@ -291,31 +293,31 @@ code, .code-inline{
 /* ------------------------------------------------------------- code ------ */
 pre{
   margin:0; padding:24px 26px; border:1px solid var(--line); border-radius:14px;
-  background:#080c13; overflow-x:auto; font-size:13.4px; line-height:1.72;
+  background:var(--panel); overflow-x:auto; font-size:13.4px; line-height:1.72;
   font-family:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-  color:#c6d2e0;
+  color:var(--ink);
 }
-pre .c{color:#5d6b80}
-pre .k{color:var(--teal)}
-pre .s{color:#e8c07a}
+pre .c{color:var(--ink3)}
+pre .k{color:var(--teal);font-weight:600}
+pre .s{color:var(--amber);font-weight:600}
 
-.tablewrap{border:1px solid var(--line); border-radius:14px; overflow-x:auto; overflow-y:hidden}
+.tablewrap{border:1px solid var(--line); border-radius:14px; overflow-x:auto; overflow-y:hidden; background:var(--panel)}
 .tablewrap table{min-width:560px}
 table{width:100%; border-collapse:collapse; font-size:13.6px}
 th{text-align:left; font-weight:600; font-size:11.5px; letter-spacing:.13em;
    text-transform:uppercase; color:var(--ink3); padding:13px 16px;
-   background:rgba(255,255,255,.03); border-bottom:1px solid var(--line)}
-td{padding:12px 16px; border-bottom:1px solid rgba(255,255,255,.05); color:var(--ink2)}
+   background:var(--bg2); border-bottom:1px solid var(--line)}
+td{padding:12px 16px; border-bottom:1px solid var(--line); color:var(--ink2)}
 tr:last-child td{border-bottom:none}
 td.hi{color:var(--ink); font-weight:500}
 td.mono{color:var(--ink)}
 .pill{display:inline-block; padding:2px 9px; border-radius:999px; font-size:11.2px;
       font-weight:700; letter-spacing:.06em}
-.pill.crit{background:rgba(255,107,107,.14); color:#ff8f8f;
-           border:1px solid rgba(255,107,107,.3)}
+.pill.crit{background:rgba(179,38,30,.10); color:var(--red);
+           border:1px solid rgba(179,38,30,.28)}
 .pill.high{background:var(--amber-dim); color:var(--amber);
-           border:1px solid rgba(245,183,84,.3)}
-.pill.norm{background:rgba(255,255,255,.06); color:var(--ink3);
+           border:1px solid rgba(154,91,0,.28)}
+.pill.norm{background:var(--bg2); color:var(--ink3);
            border:1px solid var(--line2)}
 
 /* ------------------------------------------------------------ honesty ---- */
@@ -332,7 +334,7 @@ td.mono{color:var(--ink)}
 /* ------------------------------------------------------------- cta ------- */
 .close{
   text-align:center; padding:110px 0 100px;
-  background:radial-gradient(680px 320px at 50% 0%,rgba(62,224,196,.13),transparent 70%);
+  background:radial-gradient(680px 320px at 50% 0%,rgba(15,118,110,.08),transparent 70%);
 }
 .close h2{margin:0 auto; max-width:24ch}
 .close .actions{justify-content:center}
@@ -359,17 +361,17 @@ footer .disc{max-width:56ch; line-height:1.6}
 .door{
   display:flex; align-items:center; gap:20px; text-align:left;
   border:1px solid var(--line); border-radius:18px; padding:28px 26px;
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+  background:var(--panel);
   color:inherit; cursor:pointer; position:relative; overflow:hidden;
   transition:transform .25s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;
 }
 .door::before{content:""; position:absolute; left:0; right:0; top:0; height:1px;
   background:linear-gradient(90deg,transparent,var(--teal),transparent); opacity:.55}
 .door:hover, .door:focus-visible{transform:translateY(-3px); border-color:var(--line2);
-  background:rgba(255,255,255,.045); box-shadow:0 24px 60px -30px rgba(0,0,0,.85)}
+  background:var(--panel); box-shadow:0 20px 50px -28px rgba(26,24,21,.18)}
 .door-ico{flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center;
   width:52px; height:52px; border-radius:14px; color:var(--teal);
-  border:1px solid rgba(62,224,196,.3); background:var(--teal-dim);
+  border:1px solid rgba(15,118,110,.28); background:var(--teal-dim);
   transition:transform .25s ease}
 .door:hover .door-ico, .door:focus-visible .door-ico{transform:scale(1.06)}
 .door-body{display:flex; flex-direction:column; gap:8px; min-width:0}
@@ -389,24 +391,24 @@ footer .disc{max-width:56ch; line-height:1.6}
   border-radius:2px; background:var(--teal)}
 .fac-k{display:block; color:var(--ink); font-weight:600; font-size:15.4px; letter-spacing:-.01em}
 .fac-actions{margin-top:22px; padding:16px 18px; border:1px solid var(--line); border-radius:12px;
-  background:rgba(255,255,255,.02); font-size:14.4px; color:var(--ink2); line-height:2.1}
+  background:var(--panel); font-size:14.4px; color:var(--ink2); line-height:2.1}
 .fac-actions b{color:var(--ink)}
 .fac-act{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px;
   border-radius:7px; background:var(--teal-dim); color:var(--teal); font-weight:700; font-size:13px;
-  margin:0 4px; border:1px solid rgba(62,224,196,.25)}
+  margin:0 4px; border:1px solid rgba(15,118,110,.25)}
 
 /* ----------------------------------------------------------- pharmacy -- */
 .pharm-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px}
 @media(max-width:820px){ .pharm-grid{grid-template-columns:1fr} }
 .pharm-card{border:1px solid var(--line); border-radius:18px; padding:28px 26px;
-  background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012))}
+  background:var(--panel)}
 .pharm-card.teal-card{border-top:2px solid var(--teal)}
 .pharm-card.amber-card{border-top:2px solid var(--amber)}
 .pharm-top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; flex-wrap:wrap}
 .pharm-name{font-size:19px; font-weight:600; letter-spacing:-.02em}
 .pharm-chip{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink3);
   border:1px solid var(--line2); border-radius:999px; padding:3px 10px}
-.pharm-chip.amber{color:var(--amber); border-color:rgba(245,183,84,.4)}
+.pharm-chip.amber{color:var(--amber); border-color:rgba(154,91,0,.35)}
 .pharm-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px}
 @media(max-width:520px){ .pharm-stats{grid-template-columns:repeat(2,1fr)} }
 .pharm-stats .n{display:block; font-size:clamp(20px,2.2vw,27px); letter-spacing:-.03em; line-height:1.1; color:var(--ink)}
@@ -418,13 +420,13 @@ footer .disc{max-width:56ch; line-height:1.6}
 /* -------------------------------------------------------------- drone -- */
 .drone-card{display:grid; grid-template-columns:1fr 1.15fr; gap:26px; align-items:center;
   border:1px solid var(--line2); border-radius:18px; padding:30px 28px;
-  background:linear-gradient(180deg,rgba(245,183,84,.06),rgba(255,255,255,.01)), var(--bg2)}
+  background:linear-gradient(180deg,rgba(154,91,0,.05),rgba(251,249,244,.8)), var(--panel)}
 @media(max-width:900px){ .drone-card{grid-template-columns:1fr} }
 .drone-meta{display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:12px}
-.drone-id{font-size:13px; color:var(--teal); border:1px solid rgba(62,224,196,.3);
+.drone-id{font-size:13px; color:var(--teal); border:1px solid rgba(15,118,110,.28);
   background:var(--teal-dim); border-radius:8px; padding:4px 10px}
 .drone-flag{font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; font-weight:700;
-  color:var(--amber); border:1px solid rgba(245,183,84,.4); border-radius:999px; padding:4px 11px}
+  color:var(--amber); border:1px solid rgba(154,91,0,.35); border-radius:999px; padding:4px 11px}
 .drone-title{margin:0; font-size:24px; letter-spacing:-.02em; font-weight:600}
 .drone-line{margin:12px 0 0; color:var(--ink2); font-size:15px}
 .drone-line b{color:var(--ink)}
@@ -449,7 +451,7 @@ footer .disc{max-width:56ch; line-height:1.6}
 :focus-visible{outline:2px solid var(--teal); outline-offset:3px; border-radius:7px}
 .skip{
   position:absolute; left:-9999px; top:0; z-index:200; background:var(--teal);
-  color:#04211d; padding:12px 18px; font-weight:700; font-size:14px;
+  color:#fbf9f4; padding:12px 18px; font-weight:700; font-size:14px;
   border-radius:0 0 10px 0;
 }
 .skip:focus{left:0}
@@ -458,9 +460,9 @@ section[id], header[id]{scroll-margin-top:84px}
 /* --------------------------------------------------------------- video -- */
 .player{
   border:1px solid var(--line2); border-radius:16px; overflow:hidden;
-  background:#0b1018; box-shadow:0 44px 96px -36px rgba(0,0,0,.92); margin:0;
+  background:var(--panel); box-shadow:0 24px 60px -28px rgba(26,24,21,.18); margin:0;
 }
-.player video{display:block; width:100%; height:auto; background:#000}
+.player video{display:block; width:100%; height:auto; background:var(--bg2)}
 .player figcaption.watchbar{margin-top:0; padding:16px 18px; border-top:1px solid var(--line)}
 .watchbar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:18px;
           font-size:13.4px; color:var(--ink3)}
@@ -509,8 +511,8 @@ HTML = f"""<!doctype html>
 <meta name="description" content="MEDINE is a dispatch network for hospital medicine, beds and clinicians. It finds the stock that will expire unused, matches it to the region that needs it, and emits the transfer order.">
 <meta property="og:title" content="MEDINE — catch the waste before it happens">
 <meta property="og:description" content="{money(STOCK['at_risk_usd'])} of medicine expires within 45 days in the challenge dataset. {money(ORDERS_USD)} of it can be moved tonight.">
-<meta name="theme-color" content="#06080c">
-<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#f4f1ea">
+<meta name="color-scheme" content="light">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{SITE_URL}">
 <meta property="og:image" content="media/og.png">
@@ -557,7 +559,7 @@ HTML = f"""<!doctype html>
   </p>
   <div class="actions">
     <a class="btn primary" href="app.html">Open MEDINE ↗</a>
-    <a class="btn ghost" href="#demo">Watch the 5-min demo</a>
+    <a class="btn ghost" href="#demo">Watch the 1-min story</a>
   </div>
 
   <div class="kpis">
@@ -617,20 +619,20 @@ HTML = f"""<!doctype html>
   <div class="shead">
     <div>
       <div class="snum">Watch</div>
-      <h2>5 minutes, and it does the work on screen.</h2>
-      <p class="sub">The board finds {ORDERS_N} stranded batches, routes them, matches off-duty
-      clinicians to a live surge request, then runs the same engine on a pharmacy export it has
-      never seen.</p>
+      <h2>60 seconds, and it does the work on screen.</h2>
+      <p class="sub">One short story: {ORDERS_N} stranded batches rescued, 52 critical vs 57 idle regions
+      paired, off-duty clinicians matched, scikit-learn ML forecasting elective wait at R² 0.805, and
+      the same engine running on a live pharmacy export.</p>
     </div>
   </div>
   <figure class="player rv">
     <video controls preload="none" playsinline poster="media/og.png"
-           aria-label="MEDINE demo video, 5 minutes. The board finds stranded batches, routes transfers, matches off-duty clinicians, then runs the engine on an unseen pharmacy export.">
+           aria-label="MEDINE 1-minute story video. Stranded batches rescued, beds and clinicians matched, ML forecast, and live pharmacy export.">
       <source src="media/medine_demo.mp4" type="video/mp4">
       Your browser does not support embedded video — <a href="media/medine_demo.mp4" download>download the MP4</a>.
     </video>
     <figcaption class="watchbar">
-      <span><b>5 minutes</b> · MP4 · {VIDEO_MB:.1f} MB · H.264</span>
+      <span><b>1 minute</b> · MP4 · {VIDEO_MB:.1f} MB · H.264</span>
       <span>·</span>
       <a href="media/medine_demo.mp4" download="MEDINE_demo.mp4">Download the video →</a>
       <span>·</span>
@@ -939,27 +941,27 @@ GET <span class="s">/doctors</span>    surge requests and shifts
            aria-label="Animated arc: drone carrying batch B171-FIL-11, Filgrastim 300mcg, 2,346 vials, flying 41 minutes from Türkiye R03→R01, Türkiye R03 to Türkiye R01">
         <defs>
           <linearGradient id="arcg" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#3ee0c4"/><stop offset="1" stop-color="#f5b754"/>
+            <stop offset="0" stop-color="#0f766e"/><stop offset="1" stop-color="#9a5b00"/>
           </linearGradient>
         </defs>
         <!-- ground -->
-        <line x1="20" y1="132" x2="500" y2="132" stroke="rgba(255,255,255,.14)" stroke-width="1"/>
+        <line x1="20" y1="132" x2="500" y2="132" stroke="#c9c2b1" stroke-width="1"/>
         <!-- arc route -->
         <path class="drone-arc" d="M28 132 Q260 6 492 132" fill="none"
-              stroke="url(#arcg)" stroke-width="1.6" stroke-dasharray="5 6" stroke-linecap="round"/>
+              stroke="url(#arcg)" stroke-width="1.8" stroke-dasharray="5 6" stroke-linecap="round"/>
         <!-- origin / destination -->
-        <circle cx="28" cy="132" r="5" fill="#3ee0c4"/>
-        <circle cx="492" cy="132" r="5" fill="#f5b754"/>
-        <text x="28" y="158" font-size="10" fill="#8b97a8" font-family="ui-monospace,monospace">Türkiye R03</text>
-        <text x="492" y="158" font-size="10" fill="#8b97a8" font-family="ui-monospace,monospace" text-anchor="end">Türkiye R01</text>
+        <circle cx="28" cy="132" r="5" fill="#0f766e"/>
+        <circle cx="492" cy="132" r="5" fill="#9a5b00"/>
+        <text x="28" y="158" font-size="10" fill="#5f5a50" font-family="ui-monospace,monospace">Türkiye R03</text>
+        <text x="492" y="158" font-size="10" fill="#5f5a50" font-family="ui-monospace,monospace" text-anchor="end">Türkiye R01</text>
         <!-- travelling drone -->
         <g class="drone-uav" aria-hidden="true">
-          <circle r="7" fill="none" stroke="#f5b754" stroke-width="1.4"/>
-          <circle r="2.6" fill="#f5b754"/>
-          <path d="M-11 -11h5M6 -11h5M-11 11h5M6 11h5" stroke="#f5b754" stroke-width="1.4" stroke-linecap="round"/>
-          <rect x="-3" y="-15" width="6" height="4" rx="1" fill="#3ee0c4"/>
+          <circle r="7" fill="none" stroke="#9a5b00" stroke-width="1.4"/>
+          <circle r="2.6" fill="#9a5b00"/>
+          <path d="M-11 -11h5M6 -11h5M-11 11h5M6 11h5" stroke="#9a5b00" stroke-width="1.4" stroke-linecap="round"/>
+          <rect x="-3" y="-15" width="6" height="4" rx="1" fill="#0f766e"/>
         </g>
-        <text x="260" y="30" font-size="10" fill="#f5b754" font-family="ui-monospace,monospace" text-anchor="middle">41 min by air</text>
+        <text x="260" y="30" font-size="10" fill="#9a5b00" font-family="ui-monospace,monospace" text-anchor="middle">41 min by air</text>
       </svg>
       <figcaption class="sr-only">Animated SVG: a drone arcs from Türkiye R03→R01 (Türkiye R03 to Türkiye R01) in 41 minutes. Disable animation with your system's reduced-motion setting.</figcaption>
     </figure>
@@ -1021,6 +1023,7 @@ GET <span class="s">/doctors</span>    surge requests and shifts
         <li>The controllable residual: a {abs(HEADLINE['ed_decline_range'][1] - HEADLINE['ed_decline_range'][0]):.2f}-point spread, residual SD {RESID_SD:.2f}.</li>
         <li>{CRITICAL} critical and {IDLE} idle regions, from demand against capacity across {len(RADAR)} regions.</li>
         <li>Demand level and surge per region, per clinical family — the routing signal itself.</li>
+        <li>Predictive ML (`HistGradientBoosting`): R² {ML.get('chosen',{}).get('r2',0.805):.3f} vs Linear {ML.get('linear_baseline',{}).get('r2',0.414):.3f} on held-out elective wait.</li>
       </ul>
     </div>
     <div class="card rv">
@@ -1066,7 +1069,7 @@ def make_apple_touch(src_svg: Path, dst: Path, size: int = 180) -> None:
     try:
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-i", str(src_svg),
-             "-vf", f"scale={size}:{size}", "-background", "#0a0f16",
+             "-vf", f"scale={size}:{size}", "-background", "#fbf9f4",
              "-alpha", "remove", "-alpha", "off", str(dst)],
             capture_output=True, check=True)
         return
@@ -1074,19 +1077,19 @@ def make_apple_touch(src_svg: Path, dst: Path, size: int = 180) -> None:
         pass
     # Fallback: draw a simple mark with PIL so the icon always exists.
     from PIL import ImageDraw
-    im = Image.new("RGB", (size, size), (10, 15, 22))
+    im = Image.new("RGB", (size, size), (251, 249, 244))
     dr = ImageDraw.Draw(im)
     pad = round(size * 0.06)
     inset = round(size * 0.15)
     dr.rounded_rectangle([pad, pad, size - pad, size - pad], radius=round(size * 0.27),
-                         outline=(62, 224, 196), width=max(1, round(size * 0.045)))
+                         outline=(15, 118, 110), width=max(1, round(size * 0.045)))
     c = size / 2
     w = max(2, round(size * 0.12))
-    dr.line([(c, inset + pad), (c, size - inset - pad)], fill=(62, 224, 196), width=w)
-    dr.line([(inset + pad, c), (size - inset - pad, c)], fill=(62, 224, 196), width=w)
+    dr.line([(c, inset + pad), (c, size - inset - pad)], fill=(15, 118, 110), width=w)
+    dr.line([(inset + pad, c), (size - inset - pad, c)], fill=(15, 118, 110), width=w)
     r = max(2, round(size * 0.09))
     dr.ellipse([size - inset - pad - r + w, inset + pad - r, size - inset - pad + r + w,
-                inset + pad + r], fill=(245, 183, 84))
+                inset + pad + r], fill=(154, 91, 0))
     im.save(dst, "PNG", optimize=True)
 
 

@@ -1,134 +1,53 @@
 {
   "voice": "en-GB-RyanNeural",
-  "rate": "+10%",
-  "lead_in_ms": 900,
+  "rate": "+20%",
+  "lead_in_ms": 400,
   "scenes": [
     {
-      "id": "title",
+      "id": "story_hook",
       "surface": "slide",
       "slide": 0,
       "page": null,
       "scroll": 0.0,
-      "audio": "video/audio/scene_title.mp3",
-      "duration_ms": 11280
+      "audio": "video/audio/scene_story_hook.mp3",
+      "duration_ms": 10848
     },
     {
-      "id": "problem",
-      "surface": "slide",
-      "slide": 1,
-      "page": null,
-      "scroll": 0.0,
-      "audio": "video/audio/scene_problem.mp3",
-      "duration_ms": 16536
-    },
-    {
-      "id": "app_live",
+      "id": "story_rescue",
       "surface": "app",
       "slide": null,
       "page": "Live board",
       "scroll": 0.0,
-      "audio": "video/audio/scene_app_live.mp3",
-      "duration_ms": 28584
+      "audio": "video/audio/scene_story_rescue.mp3",
+      "duration_ms": 9672
     },
     {
-      "id": "app_drug",
-      "surface": "app",
-      "slide": null,
-      "page": "Live board",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_drug.mp3",
-      "duration_ms": 20880
-    },
-    {
-      "id": "app_int",
-      "surface": "app",
-      "slide": null,
-      "page": "Live board",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_int.mp3",
-      "duration_ms": 35424
-    },
-    {
-      "id": "insight",
+      "id": "story_spine",
       "surface": "slide",
       "slide": 2,
       "page": null,
       "scroll": 0.0,
-      "audio": "video/audio/scene_insight.mp3",
-      "duration_ms": 29928
+      "audio": "video/audio/scene_story_spine.mp3",
+      "duration_ms": 9528
     },
     {
-      "id": "method",
-      "surface": "slide",
-      "slide": 3,
-      "page": null,
-      "scroll": 0.0,
-      "audio": "video/audio/scene_method.mp3",
-      "duration_ms": 17592
-    },
-    {
-      "id": "peers",
-      "surface": "slide",
-      "slide": 4,
-      "page": null,
-      "scroll": 0.0,
-      "audio": "video/audio/scene_peers.mp3",
-      "duration_ms": 25944
-    },
-    {
-      "id": "app_capacity",
-      "surface": "app",
-      "slide": null,
-      "page": "Capacity & shock",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_capacity.mp3",
-      "duration_ms": 12456
-    },
-    {
-      "id": "app_supply",
+      "id": "story_impact",
       "surface": "app",
       "slide": null,
       "page": "Supply & procurement",
       "scroll": 0.0,
-      "audio": "video/audio/scene_app_supply.mp3",
-      "duration_ms": 25896
+      "audio": "video/audio/scene_story_impact.mp3",
+      "duration_ms": 12600
     },
     {
-      "id": "app_waste",
-      "surface": "app",
-      "slide": null,
-      "page": "Waste & environment",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_waste.mp3",
-      "duration_ms": 16392
-    },
-    {
-      "id": "app_budget",
-      "surface": "app",
-      "slide": null,
-      "page": "Budget simulator",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_budget.mp3",
-      "duration_ms": 16392
-    },
-    {
-      "id": "app_pharmacy",
-      "surface": "app",
-      "slide": null,
-      "page": "Pharmacy",
-      "scroll": 0.0,
-      "audio": "video/audio/scene_app_pharmacy.mp3",
-      "duration_ms": 32472
-    },
-    {
-      "id": "close",
+      "id": "story_close",
       "surface": "slide",
       "slide": 11,
       "page": null,
       "scroll": 0.0,
-      "audio": "video/audio/scene_close.mp3",
-      "duration_ms": 16176
+      "audio": "video/audio/scene_story_close.mp3",
+      "duration_ms": 13512
     }
   ],
-  "total_ms": 305952
+  "total_ms": 56160
 }

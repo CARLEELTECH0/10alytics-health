@@ -90,6 +90,7 @@ src/external.py                World Bank / WHO indicators + cached reference fa
         v
 src/metrics.py                 scorecard, supply pressure, waste, procurement, dispatch
 src/algorithms.py              decomposition, peers, change-point, anomaly, breach, allocation
+src/ml.py                      scikit-learn HistGradientBoosting + RandomForest elective-wait model
 src/inventory.py               FEFO waste risk, demand_signal, rescue_matches
 src/network.py                 capacity_radar, radar_matches, doctor_network, stock_bundle
         |
@@ -107,7 +108,7 @@ src/service.py                 read_ledger, to_orders, serve; REQUIRED/EXPIRY_KE
         +--> slides/mkpdf.py   render slides/deck.html -> slides/MEDINE_deck.pdf
 ```
 
-Real modules are named above. `src/service.py` imports `data`, `inventory`, `network`; `src/pipeline.py` imports `algorithms`, `data`, `external`, `inventory`, `metrics`, `network`, `proof`, `service`. The verified module list names `src/data.py`, `src/metrics.py`, `src/algorithms.py`, `src/proof.py`, `src/inventory.py`, `src/network.py`, `src/service.py`, `src/pipeline.py`, `src/app.py`, `site/app.py`, `site/build.py`, `slides/build_deck.py`. `src/report.py`, `src/external.py`, `slides/mkpdf.py` are also real.
+Real modules are named above. `src/service.py` imports `data`, `inventory`, `network`; `src/pipeline.py` imports `algorithms`, `data`, `external`, `inventory`, `metrics`, `ml`, `network`, `proof`, `service`. The verified module list names `src/data.py`, `src/metrics.py`, `src/algorithms.py`, `src/ml.py`, `src/proof.py`, `src/inventory.py`, `src/network.py`, `src/service.py`, `src/pipeline.py`, `src/app.py`, `site/app.py`, `site/build.py`, `slides/build_deck.py`. `src/report.py`, `src/external.py`, `slides/mkpdf.py` are also real.
 
 ## Algorithms
 

@@ -4,7 +4,7 @@
 
 *Report for the board of a regional health authority · 10Alytics Global Hackathon 2026 · Track 1: Health · SDG 3 & 12*
 
-*Generated 2026-11-28 from `out/analysis.pkl` (auto-generated — every figure traces to a stated method).*
+*Generated 2026-11-29 from `out/analysis.pkl` (auto-generated — every figure traces to a stated method).*
 
 ---
 
@@ -30,7 +30,7 @@ This report reviews how the health systems in the dataset absorbed the pandemic 
 | Spend to close every modelled supply gap | **$681.3m** | stated unit cost per coverage point |
 | Regions under critical supply stress | **52 / 212** | demand vs capacity index |
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 2. Method
 
@@ -145,7 +145,71 @@ Change-point detection finds a structural break in **174 of 212 regions**, conce
 | 2020 Q4 | 16 |
 | 2021 Q1 | 5 |
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+### 3.1 Challenge brief deep-dive cuts
+
+- **Acute care & respiratory trajectory:** ED 4-hour compliance bottomed out in **2022 Q3** (64.64%), lagging the acute pandemic peak because post-acute crowding and discharge bottlenecks persisted:
+
+| Phase          |   ICU occ (%) |   ED 4h (%) |   Respiratory (%) |   Elective wait (wks) |
+|:---------------|--------------:|------------:|------------------:|----------------------:|
+| Pre-Pandemic   |         72.31 |       81.09 |              8.88 |                  9.15 |
+| Acute Pandemic |         81.81 |       77.43 |             10.69 |                 15.16 |
+| Recovery       |         76.28 |       65.09 |              9.38 |                 15.03 |
+| Post-Pandemic  |         72.15 |       70.28 |              8.86 |                 12.24 |
+
+- **Nordic & Germany post-2021 elective trajectories (mean wait, weeks):**
+
+|   year |   DEU |   DNK |   FIN |   NOR |   SWE |
+|-------:|------:|------:|------:|------:|------:|
+|   2021 | 22.28 | 15.53 | 13.11 | 13.43 | 14.87 |
+|   2022 | 11.33 | 10.36 |  9.59 |  9.24 | 10.08 |
+|   2023 |  9.25 |  9.03 |  8.69 |  8.01 |  9.32 |
+|   2024 |  8.95 |  9.06 |  8.61 |  7.86 |  8.96 |
+
+- **United Kingdom vs EU members — elective waits & health spending:**
+
+|   Year |   UK wait (wks) |   EU wait (wks) |   UK spend ($/cap) |   EU spend ($/cap) |
+|-------:|----------------:|----------------:|-------------------:|-------------------:|
+|   2018 |            7.75 |            8.91 |              4,295 |              4,975 |
+|   2019 |            7.8  |            8.92 |              4,437 |              5,157 |
+|   2020 |           11.91 |           13.4  |              4,605 |              5,336 |
+|   2021 |           13.85 |           19.2  |              4,773 |              5,519 |
+|   2022 |           15.08 |           14.89 |              4,925 |              5,729 |
+|   2023 |           15.76 |           12.6  |              5,126 |              5,918 |
+|   2024 |           15.49 |           11.49 |              5,307 |              6,126 |
+
+- **Workforce strain & burnout peak:** Burnout peaked in **2022** at **72.26** alongside vacancy rate **11.07%** (overall vacancy-burnout r = **+0.580**, n = 1,484):
+
+|   Year |   Burnout |   Vacancy (%) |   UK vac (%) |   EU vac (%) |   UK burnout |   Other HI burnout |
+|-------:|----------:|--------------:|-------------:|-------------:|-------------:|-------------------:|
+|   2018 |     58.06 |          6.77 |         9.22 |         6.29 |        59.33 |              58.06 |
+|   2019 |     60.07 |          7.09 |         9.92 |         6.54 |        61.87 |              59.87 |
+|   2020 |     65.53 |          8.42 |        12.2  |         7.58 |        67.66 |              65.57 |
+|   2021 |     69.18 |          9.72 |        14.65 |         8.98 |        70.77 |              69.47 |
+|   2022 |     72.26 |         11.07 |        16.68 |         9.68 |        74.1  |              72.22 |
+|   2023 |     67.6  |          9.3  |        14.36 |         8.49 |        72.18 |              67.43 |
+|   2024 |     63.68 |          7.99 |        13.59 |         7.16 |        69.85 |              63.42 |
+
+- **Long-running disease trends by WHO region (2018 vs 2024) & crude cancer incidence:**
+
+| WHO Region                   |   CVD 2018 (%) |   CVD 2024 (%) |   Diabetes 2018 (%) |   Diabetes 2024 (%) |
+|:-----------------------------|---------------:|---------------:|--------------------:|--------------------:|
+| African Region               |           2.59 |           3.43 |                4.44 |                5.18 |
+| Eastern Mediterranean Region |           6.06 |           6.86 |               20.82 |               21.48 |
+| European Region              |          10.32 |          11.21 |                6.16 |                6.85 |
+| Region of the Americas       |           8.2  |           9.1  |               10.51 |               11.18 |
+| South-East Asia Region       |           4.45 |           5.6  |                9.72 |               10.49 |
+| Western Pacific Region       |           8.84 |           9.68 |                6.99 |                7.71 |
+
+| Income group        |   Recorded cancer incidence (/100k) |
+|:--------------------|------------------------------------:|
+| High income         |                               676.5 |
+| Upper middle income |                               246.6 |
+| Lower middle income |                                87.8 |
+| Low income          |                                72.4 |
+
+*Note on 'recorded' crude rates: `cancer_incidence_per_100k` and `cardiovascular_prevalence_pct` are crude all-age recorded rates (not age-standardised), so older populations with stronger diagnostic screening report substantially higher recorded rates (676.5 vs 72.4 per 100k in High vs Low income). By contrast, `diabetes_prevalence_pct` is age-adjusted (20–79).*
+
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 4. Supply availability (modelled)
 
@@ -175,7 +239,7 @@ Across the 212 regions, **52 are in the Critical band** and **57 are Idle** — 
 
 *Top 15 by coverage gap. Trend-based breach-risk models project no region above the 85% ICU-occupancy threshold within the forecast horizon (0 regions exceed 50% modelled risk).*
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 5. Procurement prioritisation
 
@@ -203,7 +267,7 @@ Closing every modelled gap across 212 regions would cost **$681.3m**. The list b
 
 *`patients_reachable` = uncovered population × reach fraction (a stated default). Both the unit cost and the reach fraction are adjustable, not measured.*
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 6. Wastage and environmental impact (modelled)
 
@@ -253,7 +317,7 @@ Applied, that gives **30.0 Mt CO2e / year** (range 30.0 – 70.8 Mt as ward inte
 
 *GHG Protocol note: procurement waste is Scope 3, the largest omitted category. This model therefore measures avoidable **care delivery**, not procurement waste, and says so.*
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 7. Dispatch — MEDINE's core recommendation
 
@@ -295,7 +359,34 @@ The honest consequence: coordination, if it happens at all, happens **between** 
 
 *19 pairs across 4 destination countries. `transfer_index` is the modelled capacity that could move; `patients_redirected` scales with the transfer, not the raw gap.*
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+### 7.2 Predictive ML engine (`elective_wait_weeks`)
+
+To move from descriptive lag charts to forward pressure estimation, MEDINE trains a real `scikit-learn` ensemble on all **5,936 country-quarters** (`4,748` train / `1,188` held-out 20% test split, plus 5-fold out-of-fold cross-validation) to predict `elective_wait_weeks` from 12 capacity, acute-care, and clinical-load features.
+
+| Model | Holdout RMSE (wks) | Holdout MAE (wks) | Holdout R² |
+|---|---:|---:|---:|
+| Naive mean baseline | 4.71 | 3.64 | -0.005 |
+| Linear regression baseline | 3.59 | 2.70 | 0.414 |
+| Random forest (`n=200`) | 2.17 | 1.54 | 0.787 |
+| **HistGradientBoosting (chosen)** | **2.07** | **1.51** | **0.805** |
+| 5-fold out-of-fold CV (`n=5,936`) | 2.02 | 1.44 | 0.814 |
+
+**Top held-out permutation drivers (mean R² drop when permuted):**
+
+| Feature | Importance (Δ R²) |
+|---|---:|
+| Excess mortality (/100k) (`excess_mortality_per_100k`) | 0.332 |
+| Health spend ($/capita) (`health_spend_per_capita_usd`) | 0.245 |
+| ED 4-hr compliance (%) (`ed_4hr_pct`) | 0.198 |
+| Beds per 1,000 (`beds_per_1000`) | 0.127 |
+| Cardiovascular prev (%) (`cardiovascular_prevalence_pct`) | 0.115 |
+| Diabetes prev (%) (`diabetes_prevalence_pct`) | 0.107 |
+| Cancer incidence (/100k) (`cancer_incidence_per_100k`) | 0.090 |
+| Respiratory consults (%) (`respiratory_illness_pct`) | 0.083 |
+
+*Honest 20% holdout + 5-fold out-of-fold CV metrics on synthetic 10Alytics data. Permutation importances measured on held-out test split. No claim of real-world clinical deployment accuracy.*
+
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 8. Recommendations
 
@@ -308,7 +399,7 @@ Ordered by the cost to act and the modelled return.
 5. **Treat the elective backlog as a stock, not a flow.** It is persistently elevated in 23 countries; it needs a run-down plan, not a temporary push.
 6. **Target readmissions and length of stay first.** They are the largest modelled waste drivers and the most directly actionable.
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.
 
 ## 9. Limitations (stated before you ask)
 
@@ -325,19 +416,19 @@ Ordered by the cost to act and the modelled return.
 
 | Variable | Unit | Source | Vintage | Retrieved |
 |---|---|---|---|---|
-| gdp_per_capita_usd | current US$ | World Bank, World Development Indicators | 2023 | 2026-11-28 |
-| pop_65plus_pct | % of total population | World Bank, World Development Indicators | 2023 | 2026-11-28 |
-| health_spend_pct_gdp | % of GDP | World Bank / WHO Global Health Expenditure Database | 2022 | 2026-11-28 |
-| physicians_per_1000 | per 1,000 people | World Bank / WHO, Global Health Workforce Statistics | 2021 | 2026-11-28 |
-| urban_pop_pct | % of total population | World Bank, World Development Indicators | 2023 | 2026-11-28 |
-| co2_per_capita_t | t CO2e per capita | World Bank, World Development Indicators (EDGAR) | 2022 | 2026-11-28 |
-| GHG emissions per low-intensity inpatient bed-day | kgCO2e per bed-day | ERM for the Coalition for Sustainable Pharmaceuticals and Medical Devices (CSPM), 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.15 | 2015 | 2026-11-28 |
-| GHG emissions per high-intensity inpatient bed-day | kgCO2e per bed-day | ERM for CSPM, 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.16 | 2015 | 2026-11-28 |
-| Financial cost of one adult mental health inpatient bed-day | GBP per bed-day | Centre for Sustainable Healthcare, 'Protecting resources, promoting value: a doctor's guide to cutting waste in clinical care', Table 2 | 2014 | 2026-11-28 |
-| Health care share of global net greenhouse gas emissions | % of global net emissions | Health Care Without Harm & Arup, 'Health Care's Climate Footprint: How the health sector contributes to the global climate crisis and opportunities for action', 2019 | 2019 | 2026-11-28 |
-| Modelling default: cost per inpatient bed-day | USD per bed-day | Derived from OECD 'Health at a Glance' hospital care expenditure reporting, converted to USD and rounded | 2023 | 2026-11-28 |
-| Modelling default: ICU beds as a share of total hospital beds | % of total beds | WHO, 'Surge capacity for the response to COVID-19' and national critical-care capacity reporting; typical range 3-8% of total beds | 2020 | 2026-11-28 |
-| Greenhouse gas accounting framework | n/a | GHG Protocol Corporate Accounting and Reporting Standard | 2004 | 2026-11-28 |
+| gdp_per_capita_usd | current US$ | World Bank, World Development Indicators | 2023 | 2026-11-29 |
+| pop_65plus_pct | % of total population | World Bank, World Development Indicators | 2023 | 2026-11-29 |
+| health_spend_pct_gdp | % of GDP | World Bank / WHO Global Health Expenditure Database | 2022 | 2026-11-29 |
+| physicians_per_1000 | per 1,000 people | World Bank / WHO, Global Health Workforce Statistics | 2021 | 2026-11-29 |
+| urban_pop_pct | % of total population | World Bank, World Development Indicators | 2023 | 2026-11-29 |
+| co2_per_capita_t | t CO2e per capita | World Bank, World Development Indicators (EDGAR) | 2022 | 2026-11-29 |
+| GHG emissions per low-intensity inpatient bed-day | kgCO2e per bed-day | ERM for the Coalition for Sustainable Pharmaceuticals and Medical Devices (CSPM), 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.15 | 2015 | 2026-11-29 |
+| GHG emissions per high-intensity inpatient bed-day | kgCO2e per bed-day | ERM for CSPM, 'Care Pathways: Guidance on Appraising Sustainability — Inpatient Bed Day Module', NHS Sustainable Development Unit, October 2015, p.16 | 2015 | 2026-11-29 |
+| Financial cost of one adult mental health inpatient bed-day | GBP per bed-day | Centre for Sustainable Healthcare, 'Protecting resources, promoting value: a doctor's guide to cutting waste in clinical care', Table 2 | 2014 | 2026-11-29 |
+| Health care share of global net greenhouse gas emissions | % of global net emissions | Health Care Without Harm & Arup, 'Health Care's Climate Footprint: How the health sector contributes to the global climate crisis and opportunities for action', 2019 | 2019 | 2026-11-29 |
+| Modelling default: cost per inpatient bed-day | USD per bed-day | Derived from OECD 'Health at a Glance' hospital care expenditure reporting, converted to USD and rounded | 2023 | 2026-11-29 |
+| Modelling default: ICU beds as a share of total hospital beds | % of total beds | WHO, 'Surge capacity for the response to COVID-19' and national critical-care capacity reporting; typical range 3-8% of total beds | 2020 | 2026-11-29 |
+| Greenhouse gas accounting framework | n/a | GHG Protocol Corporate Accounting and Reporting Standard | 2004 | 2026-11-29 |
 
 ### 10.2 Reference factors
 
@@ -385,4 +476,4 @@ Full provenance, including honesty notes on each factor, is in `external/SOURCES
 |     31 | UGA    | Uganda         | Low income          |               34.9 |           15.9 |            62.7 |              34.4 |            29.4 | Moderate |
 |     32 | GBR    | United Kingdom | High income         |               31.2 |           81.8 |             0   |               0   |            33.4 | Fragile  |
 
-> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 7.
+> **Synthetic data notice.** All figures are modelled from the synthetic 10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). They are not real-world evidence. External reference values are real and cited in Section 10.

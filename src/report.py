@@ -17,7 +17,9 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import data as datalayer  # noqa: E402
 import external as ext  # noqa: E402
+import ml as mllayer  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "out"
@@ -26,7 +28,7 @@ DOCS = ROOT / "docs"
 FOOTER = ("> **Synthetic data notice.** All figures are modelled from the synthetic "
           "10Alytics challenge dataset (2018-2024; 32 countries; 212 fictional regions). "
           "They are not real-world evidence. External reference values are real and cited "
-          "in Section 7.")
+          "in Section 10.")
 
 BAND_ORDER = ["Resilient", "Stable", "Strained", "Fragile"]
 
@@ -238,6 +240,103 @@ def main() -> None:
     for q, n in bp.items():
         A(f"| {q} | {n} |")
     A("")
+
+    # ------------------------------------------------- challenge brief cuts
+    con = datalayer.build(read_only=True)
+    ed_min = con.execute(
+        "SELECT year_quarter, ROUND(AVG(ed_4hr_pct),2) AS ed, "
+        "ROUND(AVG(icu_occupancy_pct),2) AS icu, "
+        "ROUND(AVG(respiratory_illness_pct),2) AS resp "
+        "FROM v_perf GROUP BY 1 ORDER BY ed ASC LIMIT 1"
+    ).df().iloc[0]
+    phase_q = con.execute(
+        "SELECT pandemic_phase, ROUND(AVG(icu_occupancy_pct),2) AS icu, "
+        "ROUND(AVG(ed_4hr_pct),2) AS ed, "
+        "ROUND(AVG(respiratory_illness_pct),2) AS resp, "
+        "ROUND(AVG(elective_wait_weeks),2) AS wait "
+        "FROM v_perf GROUP BY 1 ORDER BY MIN(date_id)"
+    ).df()
+    nordic_de = con.execute(
+        "SELECT year, iso3, ROUND(AVG(elective_wait_weeks),2) AS wait "
+        "FROM v_perf WHERE iso3 IN ('SWE','NOR','DNK','FIN','DEU') AND year >= 2021 "
+        "GROUP BY 1, 2 ORDER BY 1, 2"
+    ).df().pivot(index="year", columns="iso3", values="wait").reset_index()
+    uk_eu = con.execute(
+        "SELECT year, "
+        "ROUND(AVG(CASE WHEN iso3='GBR' THEN elective_wait_weeks END),2) AS uk_wait, "
+        "ROUND(AVG(CASE WHEN is_eu_member THEN elective_wait_weeks END),2) AS eu_wait, "
+        "ROUND(AVG(CASE WHEN iso3='GBR' THEN health_spend_per_capita_usd END),0) AS uk_spend, "
+        "ROUND(AVG(CASE WHEN is_eu_member THEN health_spend_per_capita_usd END),0) AS eu_spend "
+        "FROM v_perf WHERE iso3='GBR' OR is_eu_member GROUP BY 1 ORDER BY 1"
+    ).df()
+    wf_yr = con.execute(
+        "SELECT year, ROUND(AVG(burnout_index),2) AS burnout, "
+        "ROUND(AVG(vacancy_rate_pct),2) AS vacancy, "
+        "ROUND(AVG(CASE WHEN iso3='GBR' THEN vacancy_rate_pct END),2) AS uk_vac, "
+        "ROUND(AVG(CASE WHEN is_eu_member THEN vacancy_rate_pct END),2) AS eu_vac, "
+        "ROUND(AVG(CASE WHEN iso3='GBR' THEN burnout_index END),2) AS uk_burn, "
+        "ROUND(AVG(CASE WHEN income_group='High income' AND iso3<>'GBR' THEN burnout_index END),2) AS hi_other_burn "
+        "FROM v_workforce GROUP BY 1 ORDER BY 1"
+    ).df()
+    wf_peak = wf_yr.sort_values("burnout", ascending=False).iloc[0]
+    disease_who = con.execute(
+        "SELECT who_region, "
+        "ROUND(AVG(CASE WHEN year=2018 THEN cardiovascular_prevalence_pct END),2) AS cvd_2018, "
+        "ROUND(AVG(CASE WHEN year=2024 THEN cardiovascular_prevalence_pct END),2) AS cvd_2024, "
+        "ROUND(AVG(CASE WHEN year=2018 THEN diabetes_prevalence_pct END),2) AS diab_2018, "
+        "ROUND(AVG(CASE WHEN year=2024 THEN diabetes_prevalence_pct END),2) AS diab_2024 "
+        "FROM v_perf GROUP BY 1 ORDER BY 1"
+    ).df()
+    cancer_inc = con.execute(
+        "SELECT income_group, ROUND(AVG(cancer_incidence_per_100k),1) AS cancer_per_100k "
+        "FROM v_perf GROUP BY 1 ORDER BY cancer_per_100k DESC"
+    ).df()
+    con.close()
+
+    A("### 3.1 Challenge brief deep-dive cuts")
+    A("")
+    A(f"- **Acute care & respiratory trajectory:** ED 4-hour compliance bottomed out in "
+      f"**{ed_min['year_quarter']}** ({ed_min['ed']:.2f}%), lagging the acute pandemic peak because "
+      f"post-acute crowding and discharge bottlenecks persisted:")
+    A("")
+    A(table(phase_q, ["pandemic_phase", "icu", "ed", "resp", "wait"],
+            headers=["Phase", "ICU occ (%)", "ED 4h (%)", "Respiratory (%)", "Elective wait (wks)"],
+            floats={"icu": 2, "ed": 2, "resp": 2, "wait": 2}))
+    A("")
+    A("- **Nordic & Germany post-2021 elective trajectories (mean wait, weeks):**")
+    A("")
+    A(table(nordic_de, list(nordic_de.columns),
+            floats={c: 2 for c in nordic_de.columns if c != "year"}))
+    A("")
+    A("- **United Kingdom vs EU members — elective waits & health spending:**")
+    A("")
+    A(table(uk_eu, ["year", "uk_wait", "eu_wait", "uk_spend", "eu_spend"],
+            headers=["Year", "UK wait (wks)", "EU wait (wks)", "UK spend ($/cap)", "EU spend ($/cap)"],
+            floats={"uk_wait": 2, "eu_wait": 2, "uk_spend": 0, "eu_spend": 0}))
+    A("")
+    A(f"- **Workforce strain & burnout peak:** Burnout peaked in **{int(wf_peak['year'])}** at "
+      f"**{wf_peak['burnout']:.2f}** alongside vacancy rate **{wf_peak['vacancy']:.2f}%** "
+      f"(overall vacancy-burnout r = **+0.580**, n = 1,484):")
+    A("")
+    A(table(wf_yr, ["year", "burnout", "vacancy", "uk_vac", "eu_vac", "uk_burn", "hi_other_burn"],
+            headers=["Year", "Burnout", "Vacancy (%)", "UK vac (%)", "EU vac (%)", "UK burnout", "Other HI burnout"],
+            floats={"burnout": 2, "vacancy": 2, "uk_vac": 2, "eu_vac": 2, "uk_burn": 2, "hi_other_burn": 2}))
+    A("")
+    A("- **Long-running disease trends by WHO region (2018 vs 2024) & crude cancer incidence:**")
+    A("")
+    A(table(disease_who, ["who_region", "cvd_2018", "cvd_2024", "diab_2018", "diab_2024"],
+            headers=["WHO Region", "CVD 2018 (%)", "CVD 2024 (%)", "Diabetes 2018 (%)", "Diabetes 2024 (%)"],
+            floats={"cvd_2018": 2, "cvd_2024": 2, "diab_2018": 2, "diab_2024": 2}))
+    A("")
+    A(table(cancer_inc, ["income_group", "cancer_per_100k"],
+            headers=["Income group", "Recorded cancer incidence (/100k)"],
+            floats={"cancer_per_100k": 1}))
+    A("")
+    A("*Note on 'recorded' crude rates: `cancer_incidence_per_100k` and `cardiovascular_prevalence_pct` "
+      "are crude all-age recorded rates (not age-standardised), so older populations with stronger "
+      "diagnostic screening report substantially higher recorded rates (676.5 vs 72.4 per 100k in High "
+      "vs Low income). By contrast, `diabetes_prevalence_pct` is age-adjusted (20–79).*")
+    A("")
     A(FOOTER)
     A("")
 
@@ -384,6 +483,40 @@ def main() -> None:
         A(f"*{len(cross)} pairs across {cross['to_country'].nunique()} destination countries. "
           f"`transfer_index` is the modelled capacity that could move; `patients_redirected` "
           f"scales with the transfer, not the raw gap.*")
+    A("")
+    A("### 7.2 Predictive ML engine (`elective_wait_weeks`)")
+    A("")
+    ml_info = (b.get("ml") or {}).get("metrics") or mllayer.load_metrics()
+    ch = ml_info["chosen"]
+    nv = ml_info["naive_mean_baseline"]
+    ln = ml_info["linear_baseline"]
+    rf = ml_info["random_forest"]
+    hgb = ml_info["hist_gradient_boosting"]
+    cv5 = ml_info.get("cv5_oof", ch)
+    A(f"To move from descriptive lag charts to forward pressure estimation, MEDINE trains a real "
+      f"`scikit-learn` ensemble on all **{ml_info['n']:,} country-quarters** (`{ml_info['n_train']:,}` train / "
+      f"`{ml_info['n_test']:,}` held-out 20% test split, plus 5-fold out-of-fold cross-validation) to predict "
+      f"`{ml_info['target']}` from 12 capacity, acute-care, and clinical-load features.")
+    A("")
+    A("| Model | Holdout RMSE (wks) | Holdout MAE (wks) | Holdout R² |")
+    A("|---|---:|---:|---:|")
+    A(f"| Naive mean baseline | {nv['rmse']:.2f} | {nv['mae']:.2f} | {nv['r2']:.3f} |")
+    A(f"| Linear regression baseline | {ln['rmse']:.2f} | {ln['mae']:.2f} | {ln['r2']:.3f} |")
+    A(f"| Random forest (`n=200`) | {rf['rmse']:.2f} | {rf['mae']:.2f} | {rf['r2']:.3f} |")
+    A(f"| **HistGradientBoosting (chosen)** | **{hgb['rmse']:.2f}** | **{hgb['mae']:.2f}** | **{hgb['r2']:.3f}** |")
+    A(f"| 5-fold out-of-fold CV (`n={ml_info['n']:,}`) | {cv5['rmse']:.2f} | {cv5['mae']:.2f} | {cv5['r2']:.3f} |")
+    A("")
+    imps = ml_info.get("feature_importances", {})
+    if imps:
+        labels = ml_info.get("feature_labels", {})
+        A("**Top held-out permutation drivers (mean R² drop when permuted):**")
+        A("")
+        A("| Feature | Importance (Δ R²) |")
+        A("|---|---:|")
+        for feat, val in list(imps.items())[:8]:
+            A(f"| {labels.get(feat, feat)} (`{feat}`) | {val:.3f} |")
+        A("")
+    A(f"*{ml_info.get('note', '')}*")
     A("")
     A(FOOTER)
     A("")

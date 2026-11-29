@@ -22,6 +22,7 @@ import algorithms as algo          # noqa: E402
 import data as datalayer           # noqa: E402
 import inventory                   # noqa: E402
 import metrics                     # noqa: E402
+import ml as mllayer               # noqa: E402
 import network as netlayer         # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -1125,6 +1126,69 @@ def page_budget(b: dict) -> None:
     foot()
 
 
+def page_ml(b: dict) -> None:
+    st.header("Predictive ML engine: elective-wait forecasting")
+    st.markdown(
+        "Trained on **5,936 country-quarters** (`fact_health_performance.csv`) with a "
+        "held-out 20% test split (**1,188 rows**) and **5-fold out-of-fold CV** to predict "
+        "`elective_wait_weeks` from 12 capacity, acute-care, and disease-load features."
+    )
+    ml_info = (b.get("ml") or {}).get("metrics") or mllayer.load_metrics()
+    ch = ml_info["chosen"]
+    ln = ml_info["linear_baseline"]
+    nv = ml_info["naive_mean_baseline"]
+    cv5 = ml_info.get("cv5_oof", ch)
+
+    c1, c2, c3, c4 = st.columns(4)
+    kpi(c1, "Chosen model", "HistGradientBoosting", "scikit-learn")
+    kpi(c2, "Holdout R²", f"{ch['r2']:.3f}", f"vs Linear {ln['r2']:.3f} · Naive {nv['r2']:.3f}")
+    kpi(c3, "Holdout RMSE", f"{ch['rmse']:.2f} wks", f"MAE {ch['mae']:.2f} wks")
+    kpi(c4, "5-fold OOF R²", f"{cv5['r2']:.3f}", f"RMSE {cv5['rmse']:.2f} wks · n={ml_info['n']:,}")
+
+    comp = pd.DataFrame([
+        {"Model": "Naive mean", "R2": nv["r2"], "RMSE (wks)": nv["rmse"], "MAE (wks)": nv["mae"]},
+        {"Model": "Linear regression", "R2": ln["r2"], "RMSE (wks)": ln["rmse"], "MAE (wks)": ln["mae"]},
+        {"Model": "Random forest", "R2": ml_info["random_forest"]["r2"],
+         "RMSE (wks)": ml_info["random_forest"]["rmse"], "MAE (wks)": ml_info["random_forest"]["mae"]},
+        {"Model": "HistGradientBoosting", "R2": ch["r2"], "RMSE (wks)": ch["rmse"], "MAE (wks)": ch["mae"]},
+    ])
+    left, right = st.columns(2)
+    with left:
+        fig_m = px.bar(comp, x="Model", y="R2", color="Model", height=360,
+                       title="Held-out R² vs baselines (higher is better)",
+                       color_discrete_sequence=["#9a5b00", "#5f5a50", "#1f7a4d", "#0f766e"])
+        fig_m.update_layout(showlegend=False)
+        st.plotly_chart(fig_m, use_container_width=True)
+    with right:
+        imps = ml_info.get("feature_importances", {})
+        labels = ml_info.get("feature_labels", {})
+        imp_df = pd.DataFrame([
+            {"Feature": labels.get(k, k), "Importance": v}
+            for k, v in list(imps.items())[:8]
+        ]).sort_values("Importance")
+        if not imp_df.empty:
+            fig_i = px.bar(imp_df, x="Importance", y="Feature", orientation="h", height=360,
+                           title="Top held-out permutation drivers (Δ R²)",
+                           color_discrete_sequence=["#0f766e"])
+            st.plotly_chart(fig_i, use_container_width=True)
+
+    st.subheader("What-if elective-wait predictor")
+    _, X_all, _ = mllayer.load_xy()
+    med = X_all.median().to_dict()
+    sc1, sc2, sc3 = st.columns(3)
+    med["beds_per_1000"] = sc1.slider("Beds per 1,000", 0.5, 14.0, float(round(med["beds_per_1000"], 1)), 0.1)
+    med["icu_occupancy_pct"] = sc1.slider("ICU occupancy (%)", 40.0, 100.0, float(round(med["icu_occupancy_pct"], 1)), 0.5)
+    med["ed_4hr_pct"] = sc2.slider("ED 4-hr compliance (%)", 30.0, 98.0, float(round(med["ed_4hr_pct"], 1)), 0.5)
+    med["health_spend_per_capita_usd"] = sc2.slider("Health spend ($/capita)", 100.0, 12000.0, float(round(med["health_spend_per_capita_usd"], 0)), 50.0)
+    med["avg_length_of_stay_days"] = sc3.slider("Avg length of stay (days)", 2.5, 14.0, float(round(med["avg_length_of_stay_days"], 1)), 0.1)
+    med["readmission_30d_pct"] = sc3.slider("30-day readmission (%)", 4.0, 25.0, float(round(med["readmission_30d_pct"], 1)), 0.2)
+    pred_wait = mllayer.predict(med)
+    st.metric("Predicted elective wait", f"{pred_wait:.2f} weeks",
+              help="Live inference from out/ml_model.joblib (HistGradientBoostingRegressor)")
+    st.caption(ml_info.get("note", ""))
+    foot()
+
+
 def page_method(b: dict) -> None:
     st.header("Method and sources")
     st.markdown("Every headline number traces to a method below. Nothing is implied.")
@@ -1197,6 +1261,7 @@ def main() -> None:
             "Supply & procurement",
             "Waste & environment",
             "Budget simulator",
+            "ML forecast",
             "Method & sources",
         ], label_visibility="collapsed", key="nav")
         st.divider()
@@ -1214,6 +1279,7 @@ def main() -> None:
         "Supply & procurement": page_supply,
         "Waste & environment": page_waste,
         "Budget simulator": page_budget,
+        "ML forecast": page_ml,
         "Method & sources": page_method,
     }[page](b)
 

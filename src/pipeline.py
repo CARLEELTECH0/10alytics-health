@@ -40,6 +40,7 @@ import data as datalayer           # noqa: E402
 import external as ext             # noqa: E402
 import inventory as inv            # noqa: E402
 import metrics                     # noqa: E402
+import ml as mllayer               # noqa: E402
 import network as netlayer         # noqa: E402
 import proof as prooflayer         # noqa: E402
 import service as servicelayer     # noqa: E402
@@ -57,7 +58,7 @@ def banner(text: str) -> None:
 
 
 def run() -> dict:
-    con = datalayer.build()
+    con = datalayer.build(read_only=(OUT / "challenge.duckdb").exists())
     has_regions = datalayer.has_region_dim(con)
 
     banner("1. BASE CUTS")
@@ -319,6 +320,22 @@ def run() -> dict:
     print("  priority          :",
           ", ".join(f"{k} {v}" for k, v in
                     orders["priority"].value_counts().items()))
+
+    banner("12. PREDICTIVE ML ENGINE (elective_wait_weeks)")
+    ml_metrics = mllayer.load_metrics()
+    if not (OUT / "ml_predictions.csv").exists() or "cv5_oof" not in ml_metrics:
+        ml_metrics = mllayer.train()
+    ml_preds = pd.read_csv(OUT / "ml_predictions.csv")
+    bundle["ml"] = {
+        "metrics": ml_metrics,
+        "predictions": ml_preds,
+    }
+    ch = ml_metrics["chosen"]
+    cv = ml_metrics.get("cv5_oof", ch)
+    print(f"  chosen model      : {ml_metrics['chosen_model']} (scikit-learn)")
+    print(f"  holdout (n={ml_metrics['n_test']}) : R2={ch['r2']:.3f}, "
+          f"RMSE={ch['rmse']:.2f}w, MAE={ch['mae']:.2f}w")
+    print(f"  5-fold OOF CV     : R2={cv['r2']:.3f}, RMSE={cv['rmse']:.2f}w, MAE={cv['mae']:.2f}w")
 
     with (OUT / "analysis.pkl").open("wb") as fh:
         pickle.dump(bundle, fh)

@@ -1,100 +1,39 @@
 {
   "voice": "en-GB-RyanNeural",
-  "rate": "+10%",
-  "lead_in_ms": 900,
+  "rate": "+20%",
+  "lead_in_ms": 400,
   "scenes": [
     {
-      "id": "title",
+      "id": "story_hook",
       "surface": "slide",
       "slide": 0,
-      "text": "MEDINE. The Predictive Healthcare Liquidity and Dispatch Network. Built for the 10Alytics Global Hackathon, health track: healthcare capacity, supplies and waste."
+      "text": "Three AM. Insulin expires on a rural shelf while a ward runs dry. Beds sit idle; clinicians off duty. Not a shortage. A placement failure."
     },
     {
-      "id": "problem",
-      "surface": "slide",
-      "slide": 1,
-      "text": "Three things get wasted in a hospital every night, and none of them is a shortage. Medicine expires on a shelf because the ward that needs it is in the next region. A bed sits empty while the region beside it turns patients away. A clinician is off duty, eighteen minutes from a full emergency department. Every one of those is a visibility failure. This dataset proves the waste is real. It does not do anything about it. So we built the thing that does."
-    },
-    {
-      "id": "app_live",
+      "id": "story_rescue",
       "surface": "app",
       "page": "Live board",
       "scroll": 0.0,
-      "text": "This is the product, and it is page one. Three lanes, one board. Four hundred and fifty-six thousand dollars of medicine expires inside forty-five days. Three hundred and seventy-eight thousand of it can still be rescued tonight, because it has at least seven days of shelf life left. Fifty-seven beds are idle in regions that could take a transfer. Thirty-one clinician shifts are already matched across a twenty-minute ring. Nothing here is bought, and nothing is built."
+      "text": "MEDINE turns that failure into an order before sunrise—rescuing three hundred seventy-eight thousand dollars across nine hundred sixty-seven pharmacy batches, even flying urgent vials by drone."
     },
     {
-      "id": "app_drug",
-      "surface": "app",
-      "tab": "Find a medicine",
-      "page": "Live board",
-      "scroll": 0.0,
-      "text": "A nurse asks the only question that matters: who has this near me. The answer is ordered by which batch dies first, not by which pile is biggest. Insulin, in Finland, with forty-five days of cover but only seven days left on the shelf. That one row is the entire problem. The stock is fine. The placement is not."
-    },
-    {
-      "id": "app_int",
-      "surface": "app",
-      "tab": "Integration",
-      "page": "Live board",
-      "scroll": 0.0,
-      "text": "And the engine leaves the app. It emits transfer orders a stores team can load today. This batch, from here, to there, by this date, worth this much. One hundred and forty-eight moves. One hundred and twenty-five thousand units. Three hundred and seventy-eight thousand dollars rescued rather than written off. The same engine is served over a JSON API, so a procurement system asks the question directly. Point one environment variable at a real pharmacy export and the demo becomes a deployment, with no code changes. That is the difference between a dashboard and a solution."
-    },
-    {
-      "id": "insight",
+      "id": "story_spine",
       "surface": "slide",
       "slide": 2,
-      "text": "Now the evidence that makes those destinations trustworthy. It was one shock, not thirty-two. Emergency four-hour compliance fell by a common ten point seven points in every single country. That part is the pandemic, and nobody controlled it. What separates the recovered from the stuck is the country-specific residual on top. A spread of eleven points, with a residual standard deviation of two point seven. Almost every team averages those two together and builds a league table. We separate them first, so we know where to send the stock."
+      "text": "We stripped the minus ten point seven point pandemic shock across thirty-two countries, matched structural peers, and trained scikit-learn gradient boosting at R-squared zero point eight-oh-five."
     },
     {
-      "id": "method",
-      "surface": "slide",
-      "slide": 3,
-      "text": "The method is three steps. The common shock is the cross-country median change. A country's residual is its own decline, minus that shock. Only the residual is a management number. A raw thirteen point fall is not actionable. A plus seven point residual is. And a destination is scored by need, plus the change in need, in that medicine's own clinical family."
-    },
-    {
-      "id": "peers",
-      "surface": "slide",
-      "slide": 4,
-      "text": "Then we ask a harder question. Is a country actually behind, or just different? Ranking Norway against Malawi is meaningless. So we pull real external data from the World Bank and the W.H.O, and match every country to its six nearest structural peers. Eleven of thirty-two are genuinely behind on emergency care. Thirteen on elective waiting. And the two verdicts disagree for twenty-two countries."
-    },
-    {
-      "id": "app_capacity",
-      "surface": "app",
-      "page": "Capacity & shock",
-      "scroll": 0.0,
-      "text": "Here is the decomposition again, interactively. Every country sits against the shared shock. The ones above the line fell further than the pack. Those are the countries a board should actually ask about."
-    },
-    {
-      "id": "app_supply",
+      "id": "story_impact",
       "surface": "app",
       "page": "Supply & procurement",
       "scroll": 0.0,
-      "text": "Supply availability. The dataset has no stock or inventory columns at all, so we model it honestly. A demand index against a capacity index, for every one of the two hundred and twelve regions. Fifty-two regions are under critical stress. Fifty-seven sit idle. And zero countries hold both. So the fix is a movement plan, not a building programme. Twenty-four pairings, five within a country and nineteen across borders."
+      "text": "Fifty-two regions are critical, fifty-seven idle, zero hold both. MEDINE pairs twenty-four bed routes, thirty-one clinician shifts, and closes a six hundred eighty-one million gap against six hundred thirty-two billion in waste."
     },
     {
-      "id": "app_waste",
-      "surface": "app",
-      "page": "Waste & environment",
-      "scroll": 0.0,
-      "text": "Waste. No environmental columns exist either, so carbon is a model built on two real, cited N.H.S. emission factors. One for a ward bed-day, one for an I.C.U. bed-day. A waiting-list bed-day is never priced the same as an I.C.U. bed-day."
-    },
-    {
-      "id": "app_budget",
-      "surface": "app",
-      "page": "Budget simulator",
-      "scroll": 0.0,
-      "text": "And this is the prescription. Move the budget, and the plan re-optimises. Nurses, beds, discharge pathways, ranked by marginal return. A descriptive dashboard stops at the chart. This gives the board a costed, line-by-line plan."
-    },
-    {
-      "id": "app_pharmacy",
-      "surface": "app",
-      "page": "Pharmacy",
-      "text": "Medicine does not only waste in the ward. Most dispensable stock sits on a community pharmacy shelf, in a rural region a hospital dashboard never sees. So MEDINE treats every pharmacy as a node: a hundred and six hospital pharmacies, a hundred and six community ones, sixteen medicines, nine hundred and sixty-seven batches. Same engine, same routing rules. And when a batch has days left and the clinic is two hours away by road, the last mile goes by drone. The engine prices the alternative, and only flies when flying beats the write-off."
-    },
-    {
-      "id": "close",
+      "id": "story_close",
       "surface": "slide",
       "slide": 11,
-      "text": "MEDINE catches the waste before it happens, then moves it to where it is needed. Everything you have seen is modelled from the synthetic challenge dataset, and is not real-world evidence. Every external value is cited. The code, the report, the order files and the live app are all in the repository."
+      "text": "Seven re-derivable proofs, four hundred twenty-four facility views, JSON API, and executable transfer orders. Modelled on synthetic data; sources cited. MEDINE. Catch the waste before it happens."
     }
   ]
 }

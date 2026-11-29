@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "src"))
 
 BUNDLE = pickle.loads((ROOT / "out" / "analysis.pkl").read_bytes())
 HEAD = json.loads((ROOT / "out" / "headline.json").read_text())
+ML = json.loads((ROOT / "out" / "ml_metrics.json").read_text())
 
 AS_OF = date(2026, 11, 28)
 SITE = ROOT / "site"
@@ -297,6 +298,50 @@ for i, d in enumerate(DRONE):
         <span class="sub dfoot-val">worth {usd(d["value"])}</span>
       </div>
     </article>"""
+
+
+def ml_panel_html() -> str:
+    ch = ML["chosen"]
+    ln = ML["linear_baseline"]
+    nv = ML["naive_mean_baseline"]
+    rf = ML["random_forest"]
+    cv5 = ML.get("cv5_oof", ch)
+    kpis = "".join([
+        kpi("Chosen model", "HistGradientBoosting", "scikit-learn · 12 features", "ok"),
+        kpi("Holdout R²", f"{ch['r2']:.3f}", f"vs Linear {ln['r2']:.3f} · Naive {nv['r2']:.3f}", "ok"),
+        kpi("Holdout RMSE", f"{ch['rmse']:.2f} wks", f"MAE {ch['mae']:.2f} wks · n={ML['n_test']:,}"),
+        kpi("5-fold OOF R²", f"{cv5['r2']:.3f}", f"RMSE {cv5['rmse']:.2f} wks · n={ML['n']:,}", "warn"),
+    ])
+    models = [
+        ("Naive mean baseline", nv["r2"], nv["rmse"], "warn"),
+        ("Linear regression", ln["r2"], ln["rmse"], ""),
+        ("Random forest (200 trees)", rf["r2"], rf["rmse"], "ok"),
+        ("HistGradientBoosting (chosen)", ch["r2"], ch["rmse"], "ok"),
+    ]
+    def _meter(pct: float, cls: str = "") -> str:
+        w = max(0.0, min(100.0, float(pct)))
+        return f'<div class="meter"><i class="{cls}" style="width:{w:.1f}%"></i></div>'
+
+    model_rows = "".join(
+        f'<div><div class="mrow"><span>{name}</span>'
+        f'<span class="mv mono">R² {r2:+.3f} · RMSE {rmse:.2f}w</span></div>'
+        f'{_meter(max(0.0, r2 * 100.0), cls)}</div>'
+        for name, r2, rmse, cls in models
+    )
+    imps = ML.get("feature_importances", {})
+    labels = ML.get("feature_labels", {})
+    top_imps = list(imps.items())[:7]
+    max_imp = max((v for _, v in top_imps), default=1.0) or 1.0
+    imp_rows = "".join(
+        f'<div><div class="mrow"><span>{labels.get(f, f)}</span>'
+        f'<span class="mv mono">{v:.3f}</span></div>'
+        f'{_meter(v / max_imp * 100.0, "ok" if i < 3 else "")}</div>'
+        for i, (f, v) in enumerate(top_imps)
+    )
+    return kpis, model_rows, imp_rows
+
+
+ML_KPIS, ML_MODELS_HTML, ML_IMPS_HTML = ml_panel_html()
 
 
 def bars() -> str:
@@ -685,7 +730,7 @@ const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).t
 
 /* ---- nav ---- */
 const titles={facility:'My facility',live:'Live board',pharmacy:'Pharmacy channel',
-  radar:'Beds & radar',supply:'Supply & budget',waste:'Waste & environment',method:'Method'};
+  radar:'Beds & radar',supply:'Supply & budget',waste:'Waste & environment',ml:'ML forecast',method:'Method'};
 function go(id,push){
   const panel=$('#p-'+id); if(!panel) return;
   $$('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
@@ -996,6 +1041,8 @@ NAV = [
      '<path d="M4 20V9m5 11V4m5 16v-7m5 7V7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
     ("waste", "Waste & environment",
      '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'),
+    ("ml", "ML forecast",
+     '<path d="M4 17l5-5 4 3 7-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="7" r="1.8" fill="currentColor"/>'),
     ("method", "Method",
      '<path d="M4 6h16M4 12h10M4 18h16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'),
 ]
@@ -1330,6 +1377,31 @@ HTML = f"""<!doctype html>
       <span><i class="ok-dot"></i>held up better</span></div></div>
   </section>
   <p class="panel-status" role="status">Waste &amp; environment loaded.</p>
+</section>
+
+<!-- ================= ML FORECAST ================= -->
+<section class="panel" id="p-ml" aria-labelledby="ml-h1">
+  <div class="head"><div>
+    <p class="eyebrow">Predictive ML · scikit-learn</p>
+    <h1 id="ml-h1">Forecast elective-wait pressure before the queue backs up.</h1>
+    <p class="lede">Trained on 5,936 country-quarters with an honest 20% held-out split and
+    5-fold out-of-fold cross-validation. HistGradientBoosting reaches <span class="accent">R² 0.805</span>
+    vs 0.414 for linear regression.</p>
+  </div></div>
+
+  <h2 class="section-title">Holdout &amp; cross-validation benchmarks</h2>
+  <div class="kpis" role="group" aria-label="ML engine metrics">{ML_KPIS}</div>
+
+  <div class="grid2 section">
+    <div class="card"><h3>Model comparison (held-out 20% · n=1,188)</h3>
+      <p class="hint">Honest evaluation against naive mean and linear baselines.</p>
+      <div class="mlist">{ML_MODELS_HTML}</div></div>
+    <div class="card"><h3>Top held-out permutation drivers (Δ R²)</h3>
+      <p class="hint">Measured by permuting each feature on the held-out test slice.</p>
+      <div class="mlist">{ML_IMPS_HTML}</div></div>
+  </div>
+  <p class="note">{ML.get("note", "")}</p>
+  <p class="panel-status" role="status">ML forecast loaded.</p>
 </section>
 
 <!-- ================= METHOD ================= -->

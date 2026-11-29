@@ -11,6 +11,7 @@ out/
 video/rec/
 video/rec.webm
 video/build/
+video/motion/
 video/streamlit.log
 
 # Python

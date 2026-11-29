@@ -24,7 +24,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SLIDES_DIR = ROOT / "slides"
 ART_DIR = ROOT / "site" / "art"
-SHOTS_DIR = Path("/tmp/opencode/app")
+SHOTS_DIR = ROOT / "site" / "shots"
 
 DECK_HTML = SLIDES_DIR / "deck.html"
 DECK_PDF = SLIDES_DIR / "MEDINE_deck.pdf"
@@ -239,9 +239,9 @@ def slide(n: int, kicker: str, inner: str, cls: str = "") -> str:
 
 CSS = """
 :root{
-  --bg:#06080c; --panel:#0d1420; --panel-2:#101a26;
-  --teal:#3ee0c4; --amber:#f5b754; --red:#ff6b6b; --green:#5ee29a;
-  --ink:#eaf1f8; --dim:#8b97a8; --line:rgba(255,255,255,.08);
+  --bg:#f4f1ea; --panel:#fbf9f4; --panel-2:#efeadd;
+  --teal:#0f766e; --amber:#9a5b00; --red:#b3261e; --green:#1f7a4d;
+  --ink:#1a1815; --dim:#5f5a50; --line:#dcd6c8;
   --sans:'Liberation Sans',Arial,Helvetica,sans-serif;
   --mono:'DejaVu Sans Mono',monospace;
 }
@@ -256,10 +256,10 @@ body{margin:0}
   padding:44px 72px 52px;  /* 72px side padding */
   background:var(--bg);
   background-image:
-    radial-gradient(ellipse 980px 520px at 92% -14%, rgba(62,224,196,.10), transparent 62%),
-    radial-gradient(ellipse 820px 460px at -10% 112%, rgba(245,183,84,.085), transparent 62%),
-    linear-gradient(rgba(255,255,255,.032) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.032) 1px, transparent 1px);
+    radial-gradient(ellipse 980px 520px at 92% -14%, rgba(15,118,110,.07), transparent 62%),
+    radial-gradient(ellipse 820px 460px at -10% 112%, rgba(154,91,0,.06), transparent 62%),
+    linear-gradient(rgba(26,24,21,.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26,24,21,.035) 1px, transparent 1px);
   background-size:auto,auto,40px 40px,40px 40px;  /* faint 40px grid */
   background-position:0 0;
   page-break-after:always; break-after:page;
@@ -268,8 +268,8 @@ body{margin:0}
 
 .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
   color:var(--teal);margin:0 0 12px;display:flex;align-items:center;gap:10px;flex:none}
-.kicker .kn{color:var(--amber);border:1px solid rgba(245,183,84,.35);border-radius:6px;padding:2px 7px;
-  background:rgba(245,183,84,.07)}
+.kicker .kn{color:var(--amber);border:1px solid rgba(154,91,0,.35);border-radius:6px;padding:2px 7px;
+  background:rgba(154,91,0,.08)}
 .kicker .mk{width:15px;height:15px;vertical-align:-3px;margin-right:-4px}
 .body{flex:1;display:flex;flex-direction:column;min-height:0;position:relative}
 
@@ -296,13 +296,13 @@ b,strong{color:var(--ink)}
 
 .chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:12px;
   color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
-.chip.teal{border-color:rgba(62,224,196,.4);color:var(--teal);background:rgba(62,224,196,.06)}
-.chip.amber{border-color:rgba(245,183,84,.4);color:var(--amber);background:rgba(245,183,84,.06)}
+.chip.teal{border-color:rgba(15,118,110,.35);color:var(--teal);background:rgba(15,118,110,.08)}
+.chip.amber{border-color:rgba(154,91,0,.35);color:var(--amber);background:rgba(154,91,0,.08)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--teal);display:inline-block}
 
 /* pill (title) */
 .pill{align-self:flex-start;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--teal);border:1px solid rgba(62,224,196,.35);background:rgba(62,224,196,.06);
+  color:var(--teal);border:1px solid rgba(15,118,110,.32);background:rgba(15,118,110,.08);
   border-radius:999px;padding:7px 15px}
 
 /* footer */
@@ -310,16 +310,16 @@ b,strong{color:var(--ink)}
   align-items:center;gap:18px;font-family:var(--mono);font-size:10.5px;color:var(--dim);letter-spacing:.05em;
   border-top:1px solid var(--line);padding-top:9px}
 .foot .fl{white-space:nowrap} .foot .fr{white-space:nowrap;color:var(--teal)}
-.foot .fd{color:rgba(139,151,168,.75);font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
+.foot .fd{color:var(--dim);font-size:9.5px;letter-spacing:.06em;white-space:nowrap}
 
 /* browser-frame screenshot card */
 .frame{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--panel);
-  box-shadow:0 0 0 1px rgba(62,224,196,.06), 0 18px 44px rgba(0,0,0,.55), 0 0 42px rgba(62,224,196,.10);
+  box-shadow:0 16px 36px rgba(26,24,21,.10);
   display:flex;flex-direction:column;min-height:0}
 .frame .bar{flex:none;height:28px;display:flex;align-items:center;gap:7px;padding:0 12px;
-  background:linear-gradient(#141e2b,#0d1420);border-bottom:1px solid var(--line)}
-.frame .bar i{width:9px;height:9px;border-radius:50%;background:#26364a;display:block}
-.frame .bar i:nth-child(1){background:#3a4b60}
+  background:var(--panel-2);border-bottom:1px solid var(--line)}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#c9c2b1;display:block}
+.frame .bar i:nth-child(1){background:#b0a793}
 .frame .bar .u{font-family:var(--mono);font-size:9.5px;color:var(--dim);margin-left:6px;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frame .shot{flex:1;min-height:0;overflow:hidden}
@@ -327,8 +327,7 @@ b,strong{color:var(--ink)}
 
 /* slide 1 title */
 .s1 .title-wrap{text-align:left;margin-top:6px}
-.s1 .logo{width:430px;height:auto;display:block;margin-bottom:14px;
-  filter:drop-shadow(0 0 22px rgba(62,224,196,.25))}
+.s1 .logo{width:430px;height:auto;display:block;margin-bottom:14px}
 .s1 h1{font-size:58px;margin-top:2px}
 .s1 .subtitle{font-size:22px;color:var(--ink);margin-top:10px}
 .s1 .subtitle b{color:var(--teal)}
@@ -355,10 +354,10 @@ b,strong{color:var(--ink)}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:9px;height:9px;border-radius:2px;display:inline-block}
 .grid212{display:grid;grid-template-columns:repeat(53,1fr);gap:3px;width:100%}
-.grid212 i{display:block;width:100%;aspect-ratio:1;border-radius:2px;background:#28323f}
-.grid212 i.red{background:var(--red);box-shadow:0 0 3px rgba(255,107,107,.55)}
-.grid212 i.teal{background:var(--teal);box-shadow:0 0 3px rgba(62,224,196,.5)}
-.grid212 i.grey{background:#28323f}
+.grid212 i{display:block;width:100%;aspect-ratio:1;border-radius:2px;background:#c9c2b1}
+.grid212 i.red{background:var(--red)}
+.grid212 i.teal{background:var(--teal)}
+.grid212 i.grey{background:#c9c2b1}
 
 /* slide 4 pipeline */
 .pipe{display:flex;align-items:stretch;gap:12px;margin:18px 0 16px;flex:none}
@@ -380,8 +379,7 @@ b,strong{color:var(--ink)}
 /* slide 6 list */
 .ticks{list-style:none;display:flex;flex-direction:column;gap:11px;margin-top:4px}
 .ticks li{display:flex;gap:11px;font-size:14.5px;line-height:1.45;color:var(--ink)}
-.ticks li::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--teal);margin-top:7px;flex:none;
-  box-shadow:0 0 8px rgba(62,224,196,.5)}
+.ticks li::before{content:'';width:8px;height:8px;border-radius:2px;background:var(--teal);margin-top:7px;flex:none}
 
 /* slide 7 shelves + drone */
 .shelf{width:100%;border-collapse:collapse;font-size:12.5px}
@@ -390,14 +388,14 @@ b,strong{color:var(--ink)}
 .shelf th:first-child{text-align:left}
 .shelf td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;font-family:var(--mono);font-size:12px}
 .shelf td:first-child{text-align:left;font-family:var(--sans);font-weight:600}
-.shelf tr.total td{border-top:1px solid rgba(62,224,196,.4);border-bottom:none;color:var(--teal);padding-top:8px}
+.shelf tr.total td{border-top:1px solid rgba(15,118,110,.35);border-bottom:none;color:var(--teal);padding-top:8px}
 .drone{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;
-  background:linear-gradient(180deg,rgba(62,224,196,.05),var(--panel));border:1px solid rgba(62,224,196,.25);
+  background:var(--panel);border:1px solid rgba(15,118,110,.28);
   border-radius:14px;padding:13px 16px}
 .drone svg{width:64px;height:44px}
 .drone .route{font-family:var(--mono);font-size:13px;color:var(--teal);margin-top:3px}
 .badge{display:inline-block;font-family:var(--mono);font-size:11px;border-radius:999px;padding:3px 10px;
-  background:rgba(245,183,84,.1);border:1px solid rgba(245,183,84,.4);color:var(--amber);margin-left:8px}
+  background:rgba(154,91,0,.09);border:1px solid rgba(154,91,0,.35);color:var(--amber);margin-left:8px}
 
 /* slide 8 routing table */
 .route-table{width:100%;border-collapse:collapse;font-size:13px}
@@ -424,7 +422,7 @@ b,strong{color:var(--ink)}
 .range-track{height:12px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;position:relative;
   overflow:hidden}
 .range-fill{position:absolute;top:0;bottom:0;left:0;right:0;
-  background:linear-gradient(90deg,transparent 30%,rgba(62,224,196,.55) 30%,rgba(62,224,196,.55) 78%,transparent 78%)}
+  background:linear-gradient(90deg,transparent 30%,rgba(15,118,110,.45) 30%,rgba(15,118,110,.45) 78%,transparent 78%)}
 
 /* slide 11 method */
 .chain{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0}
@@ -438,7 +436,7 @@ b,strong{color:var(--ink)}
 
 /* slide 12 close */
 .s12{align-items:center;text-align:center}
-.s12 .logo{width:440px;margin:8px auto 18px;filter:drop-shadow(0 0 24px rgba(62,224,196,.25))}
+.s12 .logo{width:440px;margin:8px auto 18px}
 .s12 .ask{font-size:26px;font-weight:700;line-height:1.3;letter-spacing:-.01em;max-width:34ch;margin:4px auto 18px}
 .s12 .ask .amber{color:var(--amber)}
 .s12 .chips{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
@@ -446,8 +444,8 @@ b,strong{color:var(--ink)}
 .s12 .disc{font-size:11.5px;color:var(--dim);max-width:80ch;margin:0 auto}
 
 /* drone svg bits */
-.drone-body{fill:#132334;stroke:#3ee0c4;stroke-width:1.4}
-.drone-rotor{stroke:#3ee0c4;stroke-width:1.6;stroke-linecap:round}
+.drone-body{fill:#efeadd;stroke:#0f766e;stroke-width:1.4}
+.drone-rotor{stroke:#0f766e;stroke-width:1.6;stroke-linecap:round}
 
 @page{size:1280px 720px;margin:0}
 @media print{
@@ -459,6 +457,16 @@ b,strong{color:var(--ink)}
 }
 """
 
+ECG_SVG = (
+    '<svg viewBox="0 0 640 44" style="width:100%;max-width:560px;height:32px;display:block;margin:14px 0 6px" aria-hidden="true">'
+    '<line x1="0" y1="22" x2="640" y2="22" stroke="#dcd6c8" stroke-width="1"/>'
+    '<path d="M0 22 H170 L185 22 L195 14 L204 30 L214 5 L224 38 L234 18 L244 22 H410 L422 22 L430 15 L438 28 L446 7 L454 36 L462 19 L470 22 H640" '
+    'fill="none" stroke="#0f766e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
+    '<circle cx="214" cy="5" r="3" fill="#9a5b00"/>'
+    '<circle cx="446" cy="7" r="3" fill="#0f766e"/>'
+    '</svg>'
+)
+
 # CSS-only inline SVG drone (no external image)
 DRONE_SVG = (
     '<svg viewBox="0 0 64 44" aria-hidden="true">'
@@ -467,7 +475,7 @@ DRONE_SVG = (
     '<circle cx="10" cy="10" r="5" class="drone-rotor" fill="none"/><circle cx="54" cy="10" r="5" class="drone-rotor" fill="none"/>'
     '<circle cx="10" cy="34" r="5" class="drone-rotor" fill="none"/><circle cx="54" cy="34" r="5" class="drone-rotor" fill="none"/>'
     '<rect x="21" y="18" width="22" height="10" rx="4" class="drone-body"/>'
-    '<rect x="28" y="22" width="8" height="5" rx="2" fill="#3ee0c4"/></svg>'
+    '<rect x="28" y="22" width="8" height="5" rx="2" fill="#0f766e"/></svg>'
 )
 
 # --------------------------------------------------------------------------- #
@@ -492,6 +500,7 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
         f'<img class="logo" src="{LOGO_SVG}" alt="MEDINE logo">'
         "<h1>MEDINE</h1>"
         '<p class="subtitle">Predictive Healthcare <b>Liquidity &amp; Dispatch</b> Network</p>'
+        f'{ECG_SVG}'
         '<p class="tagline">Catch the waste before it happens.</p>'
         '<div class="teamrow">'
         '<div><div class="k" style="font:.72em/1 \'DejaVu Sans Mono\',ui-monospace,monospace;letter-spacing:.22em;'
@@ -573,7 +582,7 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
             '<div class="legend">'
             '<span><i style="background:var(--red)"></i>critical (full)</span>'
             '<span><i style="background:var(--teal)"></i>idle / spare</span>'
-            '<span><i style="background:#28323f"></i>normal</span>'
+            '<span><i style="background:#c9c2b1"></i>normal</span>'
             f"<span style='margin-left:auto'>{REGIONS} dots · one per region</span></div>"
             f'<div class="grid212">{dots_html}</div>'
             "</div></div>",
@@ -817,9 +826,9 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
             '<span class="c">z-scored pull index</span><span class="a">→</span>'
             '<span class="c">greedy + budget allocation</span><span class="a">→</span>'
             '<span class="c">FEFO matching</span><span class="a">→</span>'
-            '<span class="c">peer benchmarking</span></div>'
+            '<span class="c">scikit-learn ML (R² 0.805)</span></div>'
             '<div class="note" style="margin:0 0 8px">Capacity decomposed into <b>common shock + country-specific residual</b>; '
-            "peers matched on structural covariates; modelled, labelled modelled.</div>"
+            "HistGradientBoosting forecasts elective wait (R² 0.805 vs Linear 0.414); modelled, labelled modelled.</div>"
             + f'<span class="chip teal"><span class="dot"></span>{len(proofs)} proofs · P1…P6 + P1b</span>'
             + '<span class="chip" style="margin-left:8px">regenerated by <span class="mono">pipeline.py</span> from public repo.</span>'
             + f'<div class="note" style="margin-top:8px"><span class="mono">{REPO_URL}</span> · '
@@ -837,6 +846,7 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
         '<section class="slide s12" data-n="12">'
         '<p class="pill" style="align-self:center;margin-bottom:14px">MEDINE · 10Alytics Global Hackathon 2026</p>'
         f'<img class="logo" src="{LOGO_SVG}" alt="MEDINE logo">'
+        f'{ECG_SVG.replace("margin:14px 0 6px", "margin:0 auto 14px")}'
         '<h2 style="margin-bottom:10px">Capacity, supplies and waste — <span class="amber">turned into a decision.</span></h2>'
         '<p class="ask">Close a <span class="amber">$632.5bn</span> hole with a '
         '<span class="teal">$681.3m routing layer.</span><br>'
