@@ -13,32 +13,48 @@
       "id": "problem",
       "surface": "slide",
       "slide": 1,
-      "text": "A regional health authority comes out of the pandemic with a worse emergency department, an elective waiting list that never cleared, and one question from the board. Why are we still behind, and what do we do about it? The dataset proves the damage. It does not answer the question."
+      "text": "Three things get wasted in a hospital every night, and none of them is a shortage. Medicine expires on a shelf because the ward that needs it is in the next region. A bed sits empty while the region beside it turns patients away. A clinician is off duty, eighteen minutes from a full emergency department. Every one of those is a visibility failure. This dataset proves the waste is real. It does not do anything about it. So we built the thing that does."
+    },
+    {
+      "id": "app_live",
+      "surface": "app",
+      "page": "Live board",
+      "scroll": 0.0,
+      "text": "This is the product, and it is page one. Three lanes, one board. Four hundred and fifty-six thousand dollars of medicine expires inside forty-five days. Three hundred and seventy-eight thousand of it can still be rescued tonight, because it has at least seven days of shelf life left. Fifty-seven beds are idle in regions that could take a transfer. Thirty-one clinician shifts are already matched across a twenty-minute ring. Nothing here is bought, and nothing is built."
+    },
+    {
+      "id": "app_drug",
+      "surface": "app",
+      "tab": "Find a medicine",
+      "page": "Live board",
+      "scroll": 0.0,
+      "text": "A nurse asks the only question that matters: who has this near me. The answer is ordered by which batch dies first, not by which pile is biggest. Insulin, in Finland, with forty-five days of cover but only seven days left on the shelf. That one row is the entire problem. The stock is fine. The placement is not."
+    },
+    {
+      "id": "app_int",
+      "surface": "app",
+      "tab": "Integration",
+      "page": "Live board",
+      "scroll": 0.0,
+      "text": "And the engine leaves the app. It emits transfer orders a stores team can load today. This batch, from here, to there, by this date, worth this much. One hundred and forty-eight moves. One hundred and twenty-five thousand units. Three hundred and seventy-eight thousand dollars rescued rather than written off. The same engine is served over a JSON API, so a procurement system asks the question directly. Point one environment variable at a real pharmacy export and the demo becomes a deployment, with no code changes. That is the difference between a dashboard and a solution."
     },
     {
       "id": "insight",
       "surface": "slide",
       "slide": 2,
-      "text": "Here is the insight everything else rests on. It was one shock, not thirty-two. Emergency four-hour compliance fell by a common ten point seven points in every single country. That part is the pandemic, and nobody controlled it. What separates the recovered from the stuck is the country-specific residual on top. A spread of eleven points, with a residual standard deviation of two point seven. Almost every team averages those two together and builds a league table. We separate them first."
+      "text": "Now the evidence that makes those destinations trustworthy. It was one shock, not thirty-two. Emergency four-hour compliance fell by a common ten point seven points in every single country. That part is the pandemic, and nobody controlled it. What separates the recovered from the stuck is the country-specific residual on top. A spread of eleven points, with a residual standard deviation of two point seven. Almost every team averages those two together and builds a league table. We separate them first, so we know where to send the stock."
     },
     {
       "id": "method",
       "surface": "slide",
       "slide": 3,
-      "text": "The method is three steps. The common shock is the cross-country median change. A country's residual is its own decline, minus that shock. Only the residual is a management number. A raw thirteen point fall is not actionable. A plus seven point residual is."
+      "text": "The method is three steps. The common shock is the cross-country median change. A country's residual is its own decline, minus that shock. Only the residual is a management number. A raw thirteen point fall is not actionable. A plus seven point residual is. And a destination is scored by need, plus the change in need, in that medicine's own clinical family."
     },
     {
       "id": "peers",
       "surface": "slide",
       "slide": 4,
       "text": "Then we ask a harder question. Is a country actually behind, or just different? Ranking Norway against Malawi is meaningless. So we pull real external data from the World Bank and the W.H.O, and match every country to its six nearest structural peers. Eleven of thirty-two are genuinely behind on emergency care. Thirteen on elective waiting. And the two verdicts disagree for twenty-two countries."
-    },
-    {
-      "id": "app_exec",
-      "surface": "app",
-      "page": "Executive summary",
-      "scroll": 0.0,
-      "text": "Now the app. This is every number in one place, pulled live from the same analysis pipeline the report uses. The common shock, the country spread, the avoidable bed-days, the modelled waste cost, the carbon, and the regions under critical supply stress."
     },
     {
       "id": "app_capacity",
@@ -52,7 +68,7 @@
       "surface": "app",
       "page": "Supply & procurement",
       "scroll": 0.0,
-      "text": "Supply availability. The dataset has no stock or inventory columns at all, so we model it honestly. A demand index against a capacity index, for every one of the two hundred and twelve regions. Fifty-two regions are under critical stress. Fifty-seven sit idle. Capacity exists. It is in the wrong place. So we rank procurement by return per dollar, and produce a dispatch board."
+      "text": "Supply availability. The dataset has no stock or inventory columns at all, so we model it honestly. A demand index against a capacity index, for every one of the two hundred and twelve regions. Fifty-two regions are under critical stress. Fifty-seven sit idle. And zero countries hold both. So the fix is a movement plan, not a building programme. Twenty-four pairings, five within a country and nineteen across borders."
     },
     {
       "id": "app_waste",
@@ -72,7 +88,7 @@
       "id": "close",
       "surface": "slide",
       "slide": 11,
-      "text": "MEDINE turns capacity, supplies and waste into a decision. Everything you have seen is modelled from the synthetic challenge dataset, and is not real-world evidence. Every external value is cited. The code, the report and the live app are all in the repository."
+      "text": "MEDINE catches the waste before it happens, then moves it to where it is needed. Everything you have seen is modelled from the synthetic challenge dataset, and is not real-world evidence. Every external value is cited. The code, the report, the order files and the live app are all in the repository."
     }
   ]
 }

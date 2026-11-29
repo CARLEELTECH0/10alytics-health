@@ -34,7 +34,7 @@ DECK = (ROOT / "slides" / "deck.html").as_uri()
 PAD_MS = 420
 
 HEADERS = {
-    "Executive summary": "The board's five questions, answered",
+    "Live board": "Tonight, three things are wasted that do not have to be",
     "Capacity & shock": "Capacity and the pandemic shock",
     "Supply & procurement": "Supply availability, procurement and dispatch",
     "Waste & environment": "Avoidable waste and environmental impact",
@@ -167,6 +167,12 @@ def goto_page(page, name: str) -> None:
     wait(page, 350)
 
 
+def goto_tab(page, name: str) -> None:
+    """Click a Streamlit tab inside the current page and let it settle."""
+    page.get_by_role("tab", name=name).first.click()
+    wait(page, 1_100)
+
+
 def glide(page, x: int, y: int) -> None:
     page.mouse.move(x, y, steps=22)
     wait(page, 260)
@@ -196,6 +202,35 @@ def drag_budget(page, from_frac: float, to_frac: float) -> None:
     wait(page, 1600)
 
 
+def act_live(page, budget: int) -> None:
+    """Scroll the rescue board so the KPI band and the routed batches both land."""
+    a = int(budget * 0.46)
+    wait(page, a)
+    wheel(page, 620, steps=10)
+    wait(page, max(budget - a - 900, 300))
+
+
+def act_drug(page, budget: int) -> None:
+    """Type a real search into the drug lane and let the ranked result paint."""
+    goto_tab(page, "Find a medicine")
+    wait(page, 700)
+    box = page.get_by_placeholder("e.g. insulin, amoxicillin, oxygen")
+    box.click()
+    box.type("insulin", delay=95)
+    page.keyboard.press("Enter")
+    wait(page, 2_800)
+    wheel(page, 260, steps=6)
+    wait(page, max(budget - 5_400, 300))
+
+
+def act_int(page, budget: int) -> None:
+    """Show the order file and the service endpoints - the engine outside the app."""
+    goto_tab(page, "Integration")
+    wait(page, 900)
+    wheel(page, 470, steps=8)
+    wait(page, max(budget - 2_300, 300))
+
+
 def act_exec(page, budget: int) -> None:
     wait(page, int(budget * 0.58))
     wheel(page, 640, steps=10)
@@ -221,7 +256,8 @@ def act_budget(page, budget: int) -> None:
     wait(page, max(budget - 3200, 400))
 
 
-ACTIONS = {"app_exec": act_exec, "app_supply": act_supply, "app_budget": act_budget}
+ACTIONS = {"app_live": act_live, "app_drug": act_drug, "app_int": act_int,
+           "app_exec": act_exec, "app_supply": act_supply, "app_budget": act_budget}
 
 
 def main() -> None:
@@ -270,10 +306,12 @@ def main() -> None:
                 else:
                     if "deck.html" in page.url or "localhost" not in page.url:
                         page.goto(URL)
-                        page.get_by_text(HEADERS["Executive summary"], exact=True).first.wait_for(
+                        page.get_by_text(HEADERS["Live board"], exact=True).first.wait_for(
                             state="visible", timeout=90_000)
                         wait(page, 800)
                     goto_page(page, sc["page"])
+                    if sc.get("tab"):
+                        goto_tab(page, sc["tab"])
                     t0 = clock.ms()
                     budget = sc["duration_ms"]
                     ACTIONS.get(sc["id"], lambda p, b: wait(p, b))(page, budget)

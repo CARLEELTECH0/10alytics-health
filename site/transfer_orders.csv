@@ -1,0 +1,149 @@
+order_id,batch_id,item,unit,qty,from_region,from_country,to_region,to_country,days_to_expiry,must_move_by,value_usd,need_score,route,priority
+MO-B140-FIL-11,B140-FIL-11,Filgrastim 300mcg,vial,1064,New Zealand Region 04,New Zealand,New Zealand Region 05,New Zealand,7,2026-11-28,34048.0,0.907,same country,CRITICAL
+MO-B090-INS-05,B090-INS-05,Insulin glargine 100IU,pen,649,Finland Region 06,Finland,Finland Region 01,Finland,7,2026-11-28,7463.5,1.092,same country,CRITICAL
+MO-B064-ATO-07,B064-ATO-07,Atorvastatin 20mg,tablet,851,Sweden Region 04,Sweden,Sweden Region 05,Sweden,7,2026-11-28,42.55,2.224,same country,CRITICAL
+MO-B177-AML-08,B177-AML-08,Amlodipine 5mg,tablet,570,South Africa Region 01,South Africa,South Africa Region 04,South Africa,7,2026-11-28,17.1,0.639,same country,CRITICAL
+MO-B024-MOR-12,B024-MOR-12,Morphine 10mg/ml,ampoule,2015,France Region 04,France,France Region 05,France,8,2026-11-29,3627.0,1.623,same country,CRITICAL
+MO-B148-AMO-00,B148-AMO-00,Amoxicillin 500mg,capsule,270,Japan Region 04,Japan,Japan Region 07,Japan,8,2026-11-29,29.7,0.501,same country,CRITICAL
+MO-B095-BIS-09,B095-BIS-09,Bisoprolol 5mg,tablet,586,Spain Region 03,Spain,Spain Region 05,Spain,8,2026-11-29,23.44,1.916,same country,CRITICAL
+MO-B120-ATO-07,B120-ATO-07,Atorvastatin 20mg,tablet,271,United States Region 12,United States,United States Region 06,United States,8,2026-11-29,13.55,1.549,same country,CRITICAL
+MO-B091-GLI-06,B091-GLI-06,Gliclazide 80mg,tablet,268,Finland Region 07,Finland,Finland Region 01,Finland,8,2026-11-29,10.72,1.092,same country,CRITICAL
+MO-B205-MET-04,B205-MET-04,Metformin 500mg,tablet,284,Malawi Region 01,Malawi,Malawi Region 03,Malawi,8,2026-11-29,8.52,0.413,same country,CRITICAL
+MO-B171-FIL-11,B171-FIL-11,Filgrastim 300mcg,vial,2346,Türkiye Region 03,Türkiye,Türkiye Region 01,Türkiye,9,2026-11-30,75072.0,0.172,same country,CRITICAL
+MO-B075-SAL-01,B075-SAL-01,Salbutamol inhaler 100mcg,inhaler,688,Norway Region 07,Norway,Norway Region 08,Norway,9,2026-11-30,1651.2,1.99,same country,CRITICAL
+MO-B092-MET-04,B092-MET-04,Metformin 500mg,tablet,723,Finland Region 08,Finland,Finland Region 01,Finland,9,2026-11-30,21.69,1.092,same country,CRITICAL
+MO-B037-AML-08,B037-AML-08,Amlodipine 5mg,tablet,246,Netherlands Region 01,Netherlands,Netherlands Region 03,Netherlands,9,2026-11-30,7.38,0.909,same country,CRITICAL
+MO-B094-MOR-12,B094-MOR-12,Morphine 10mg/ml,ampoule,422,Spain Region 02,Spain,Spain Region 05,Spain,10,2026-12-01,759.6,0.611,same country,CRITICAL
+MO-B008-CEF-02,B008-CEF-02,Ceftriaxone 1g vial,vial,582,United Kingdom Region 08,United Kingdom,United Kingdom Region 11,United Kingdom,10,2026-12-01,494.7,3.771,same country,CRITICAL
+MO-B080-ORA-14,B080-ORA-14,Oral rehydration salts,sachet,1294,Denmark Region 04,Denmark,Denmark Region 02,Denmark,10,2026-12-01,90.58,1.379,same country,CRITICAL
+MO-B038-AML-08,B038-AML-08,Amlodipine 5mg,tablet,527,Netherlands Region 02,Netherlands,Netherlands Region 03,Netherlands,10,2026-12-01,15.81,0.909,same country,CRITICAL
+MO-B065-PAR-13,B065-PAR-13,Paracetamol 500mg,tablet,807,Sweden Region 05,Sweden,Sweden Region 06,Sweden,10,2026-12-01,8.07,2.334,same country,CRITICAL
+MO-B028-FIL-11,B028-FIL-11,Filgrastim 300mcg,vial,437,France Region 08,France,France Region 04,France,11,2026-12-02,13984.0,1.69,same country,CRITICAL
+MO-B100-OXY-03,B100-OXY-03,"Oxygen mask, adult",mask,2078,Spain Region 08,Spain,Spain Region 03,Spain,11,2026-12-02,2285.8,2.088,same country,CRITICAL
+MO-B122-AMO-00,B122-AMO-00,Amoxicillin 500mg,capsule,821,Canada Region 02,Canada,Canada Region 03,Canada,11,2026-12-02,90.31,1.547,same country,CRITICAL
+MO-B011-ATO-07,B011-ATO-07,Atorvastatin 20mg,tablet,402,United Kingdom Region 11,United Kingdom,United Kingdom Region 03,United Kingdom,11,2026-12-02,20.1,1.544,same country,CRITICAL
+MO-B024-PAR-13,B024-PAR-13,Paracetamol 500mg,tablet,661,France Region 04,France,France Region 05,France,11,2026-12-02,6.61,1.623,same country,CRITICAL
+MO-B053-FIL-11,B053-FIL-11,Filgrastim 300mcg,vial,2085,Switzerland Region 01,Switzerland,Switzerland Region 05,Switzerland,12,2026-12-03,66720.0,1.216,same country,CRITICAL
+MO-B199-ORA-14,B199-ORA-14,Oral rehydration salts,sachet,1771,Ethiopia Region 03,Ethiopia,Ethiopia Region 01,Ethiopia,12,2026-12-03,123.97,0.257,same country,CRITICAL
+MO-B142-PAR-13,B142-PAR-13,Paracetamol 500mg,tablet,1659,New Zealand Region 06,New Zealand,New Zealand Region 08,New Zealand,12,2026-12-03,16.59,2.06,same country,CRITICAL
+MO-B146-AML-08,B146-AML-08,Amlodipine 5mg,tablet,222,Japan Region 02,Japan,Japan Region 06,Japan,12,2026-12-03,6.66,2.062,same country,CRITICAL
+MO-B206-MET-04,B206-MET-04,Metformin 500mg,tablet,163,Malawi Region 02,Malawi,Malawi Region 03,Malawi,12,2026-12-03,4.89,0.413,same country,CRITICAL
+MO-B122-OXY-03,B122-OXY-03,"Oxygen mask, adult",mask,603,Canada Region 02,Canada,Canada Region 03,Canada,13,2026-12-04,663.3,1.547,same country,CRITICAL
+MO-B070-AML-08,B070-AML-08,Amlodipine 5mg,tablet,2233,Norway Region 02,Norway,Norway Region 01,Norway,13,2026-12-04,66.99,0.359,same country,CRITICAL
+MO-B167-AMO-00,B167-AMO-00,Amoxicillin 500mg,capsule,513,Mexico Region 03,Mexico,Mexico Region 01,Mexico,13,2026-12-04,56.43,2.336,same country,CRITICAL
+MO-B193-GLI-06,B193-GLI-06,Gliclazide 80mg,tablet,986,Egypt Region 01,Egypt,Egypt Region 04,Egypt,13,2026-12-04,39.44,3.641,same country,CRITICAL
+MO-B018-BIS-09,B018-BIS-09,Bisoprolol 5mg,tablet,688,Ireland Region 06,Ireland,Ireland Region 07,Ireland,13,2026-12-04,27.52,1.129,same country,CRITICAL
+MO-B019-AML-08,B019-AML-08,Amlodipine 5mg,tablet,870,Ireland Region 07,Ireland,Ireland Region 05,Ireland,13,2026-12-04,26.1,0.106,same country,CRITICAL
+MO-B044-ORA-14,B044-ORA-14,Oral rehydration salts,sachet,1725,Netherlands Region 08,Netherlands,Netherlands Region 01,Netherlands,14,2026-12-05,120.75,1.094,same country,CRITICAL
+MO-B205-PAR-13,B205-PAR-13,Paracetamol 500mg,tablet,1736,Malawi Region 01,Malawi,Malawi Region 03,Malawi,14,2026-12-05,17.36,0.488,same country,CRITICAL
+MO-B045-OXY-15,B045-OXY-15,Oxytocin 10IU,ampoule,2753,Austria Region 01,Austria,Austria Region 06,Austria,15,2026-12-06,880.96,1.915,same country,HIGH
+MO-B107-SAL-01,B107-SAL-01,Salbutamol inhaler 100mcg,inhaler,262,Italy Region 07,Italy,Italy Region 01,Italy,15,2026-12-06,628.8,1.369,same country,HIGH
+MO-B096-OXY-03,B096-OXY-03,"Oxygen mask, adult",mask,72,Spain Region 04,Spain,Spain Region 03,Spain,15,2026-12-06,79.2,2.088,same country,HIGH
+MO-B156-MET-04,B156-MET-04,Metformin 500mg,tablet,212,South Korea Region 04,South Korea,South Korea Region 07,South Korea,15,2026-12-06,6.36,0.69,same country,HIGH
+MO-B060-CEF-02,B060-CEF-02,Ceftriaxone 1g vial,vial,782,Switzerland Region 08,Switzerland,Switzerland Region 07,Switzerland,16,2026-12-07,664.7,0.947,same country,HIGH
+MO-B092-OXY-15,B092-OXY-15,Oxytocin 10IU,ampoule,860,Finland Region 08,Finland,Finland Region 03,Finland,16,2026-12-07,275.2,2.601,same country,HIGH
+MO-B181-AMO-00,B181-AMO-00,Amoxicillin 500mg,capsule,998,India Region 01,India,Kenya Region 03,Kenya,16,2026-12-07,109.78,2.206,same income group,HIGH
+MO-B169-MOR-12,B169-MOR-12,Morphine 10mg/ml,ampoule,2132,Türkiye Region 01,Türkiye,Brazil Region 02,Brazil,17,2026-12-08,3837.6,0.592,same income group,HIGH
+MO-B060-INS-05,B060-INS-05,Insulin glargine 100IU,pen,172,Switzerland Region 08,Switzerland,Switzerland Region 04,Switzerland,17,2026-12-08,1978.0,0.351,same country,HIGH
+MO-B166-INS-05,B166-INS-05,Insulin glargine 100IU,pen,168,Mexico Region 02,Mexico,Mexico Region 01,Mexico,17,2026-12-08,1932.0,2.486,same country,HIGH
+MO-B212-ATO-07,B212-ATO-07,Atorvastatin 20mg,tablet,92,Rwanda Region 04,Rwanda,Malawi Region 01,Malawi,17,2026-12-08,4.6,2.342,same income group,HIGH
+MO-B019-MOR-12,B019-MOR-12,Morphine 10mg/ml,ampoule,2932,Ireland Region 07,Ireland,Ireland Region 04,Ireland,18,2026-12-09,5277.6,0.554,same country,HIGH
+MO-B141-OND-10,B141-OND-10,Ondansetron 4mg,tablet,6849,New Zealand Region 05,New Zealand,New Zealand Region 08,New Zealand,18,2026-12-09,1301.31,0.836,same country,HIGH
+MO-B193-AMO-00,B193-AMO-00,Amoxicillin 500mg,capsule,232,Egypt Region 01,Egypt,Kenya Region 03,Kenya,18,2026-12-09,25.52,2.206,same income group,HIGH
+MO-B037-ATO-07,B037-ATO-07,Atorvastatin 20mg,tablet,85,Netherlands Region 01,Netherlands,Netherlands Region 03,Netherlands,18,2026-12-09,4.25,0.909,same country,HIGH
+MO-B127-OXY-03,B127-OXY-03,"Oxygen mask, adult",mask,231,Canada Region 07,Canada,Canada Region 03,Canada,19,2026-12-10,254.1,1.547,same country,HIGH
+MO-B109-ORA-14,B109-ORA-14,Oral rehydration salts,sachet,3600,United States Region 01,United States,United States Region 06,United States,19,2026-12-10,252.0,2.147,same country,HIGH
+MO-B030-BIS-09,B030-BIS-09,Bisoprolol 5mg,tablet,616,Germany Region 02,Germany,Germany Region 04,Germany,19,2026-12-10,24.64,1.617,same country,HIGH
+MO-B151-AMO-00,B151-AMO-00,Amoxicillin 500mg,capsule,100,Japan Region 07,Japan,Japan Region 01,Japan,19,2026-12-10,11.0,0.42,same country,HIGH
+MO-B010-AML-08,B010-AML-08,Amlodipine 5mg,tablet,175,United Kingdom Region 10,United Kingdom,United Kingdom Region 11,United Kingdom,19,2026-12-10,5.25,2.341,same country,HIGH
+MO-B112-ATO-07,B112-ATO-07,Atorvastatin 20mg,tablet,106,United States Region 04,United States,United States Region 06,United States,20,2026-12-11,5.3,1.549,same country,HIGH
+MO-B134-PAR-13,B134-PAR-13,Paracetamol 500mg,tablet,124,Australia Region 06,Australia,Australia Region 03,Australia,20,2026-12-11,1.24,2.046,same country,HIGH
+MO-B078-SAL-01,B078-SAL-01,Salbutamol inhaler 100mcg,inhaler,1327,Denmark Region 02,Denmark,Denmark Region 06,Denmark,21,2026-12-12,3184.8,1.004,same country,HIGH
+MO-B175-OXY-03,B175-OXY-03,"Oxygen mask, adult",mask,540,China Region 03,China,Mexico Region 01,Mexico,21,2026-12-12,594.0,2.336,same income group,HIGH
+MO-B080-AMO-00,B080-AMO-00,Amoxicillin 500mg,capsule,1049,Denmark Region 04,Denmark,Denmark Region 02,Denmark,21,2026-12-12,115.39,1.379,same country,HIGH
+MO-B070-AMO-00,B070-AMO-00,Amoxicillin 500mg,capsule,368,Norway Region 02,Norway,Norway Region 08,Norway,21,2026-12-12,40.48,1.99,same country,HIGH
+MO-B199-OXY-15,B199-OXY-15,Oxytocin 10IU,ampoule,1737,Ethiopia Region 03,Ethiopia,Ethiopia Region 01,Ethiopia,22,2026-12-13,555.84,0.257,same country,HIGH
+MO-B187-OXY-15,B187-OXY-15,Oxytocin 10IU,ampoule,1198,Nigeria Region 03,Nigeria,Egypt Region 04,Egypt,22,2026-12-13,383.36,3.641,same income group,HIGH
+MO-B160-CEF-02,B160-CEF-02,Ceftriaxone 1g vial,vial,134,South Korea Region 08,South Korea,South Korea Region 06,South Korea,22,2026-12-13,113.9,2.478,same country,HIGH
+MO-B179-ORA-14,B179-ORA-14,Oral rehydration salts,sachet,1408,South Africa Region 03,South Africa,South Africa Region 04,South Africa,22,2026-12-13,98.56,2.18,same country,HIGH
+MO-B092-ORA-14,B092-ORA-14,Oral rehydration salts,sachet,538,Finland Region 08,Finland,Finland Region 03,Finland,22,2026-12-13,37.66,2.601,same country,HIGH
+MO-B186-AML-08,B186-AML-08,Amlodipine 5mg,tablet,63,Nigeria Region 02,Nigeria,Kenya Region 01,Kenya,22,2026-12-13,1.89,0.577,same income group,HIGH
+MO-B078-MOR-12,B078-MOR-12,Morphine 10mg/ml,ampoule,2440,Denmark Region 02,Denmark,Denmark Region 03,Denmark,23,2026-12-14,4392.0,1.2,same country,HIGH
+MO-B078-ATO-07,B078-ATO-07,Atorvastatin 20mg,tablet,407,Denmark Region 02,Denmark,Denmark Region 08,Denmark,23,2026-12-14,20.35,1.268,same country,HIGH
+MO-B007-AML-08,B007-AML-08,Amlodipine 5mg,tablet,462,United Kingdom Region 07,United Kingdom,United Kingdom Region 11,United Kingdom,23,2026-12-14,13.86,2.341,same country,HIGH
+MO-B187-SAL-01,B187-SAL-01,Salbutamol inhaler 100mcg,inhaler,725,Nigeria Region 03,Nigeria,Kenya Region 03,Kenya,24,2026-12-15,1740.0,2.206,same income group,HIGH
+MO-B179-OXY-03,B179-OXY-03,"Oxygen mask, adult",mask,1506,South Africa Region 03,South Africa,South Africa Region 04,South Africa,24,2026-12-15,1656.6,2.18,same country,HIGH
+MO-B074-OXY-03,B074-OXY-03,"Oxygen mask, adult",mask,191,Norway Region 06,Norway,Norway Region 08,Norway,24,2026-12-15,210.1,1.99,same country,HIGH
+MO-B084-FIL-11,B084-FIL-11,Filgrastim 300mcg,vial,514,Denmark Region 08,Denmark,Denmark Region 03,Denmark,25,2026-12-16,16448.0,1.2,same country,HIGH
+MO-B104-BIS-09,B104-BIS-09,Bisoprolol 5mg,tablet,780,Italy Region 04,Italy,Italy Region 07,Italy,25,2026-12-16,31.2,1.743,same country,HIGH
+MO-B167-PAR-13,B167-PAR-13,Paracetamol 500mg,tablet,369,Mexico Region 03,Mexico,Mexico Region 01,Mexico,25,2026-12-16,3.69,2.486,same country,HIGH
+MO-B079-INS-05,B079-INS-05,Insulin glargine 100IU,pen,281,Denmark Region 03,Denmark,Denmark Region 04,Denmark,26,2026-12-17,3231.5,1.167,same country,HIGH
+MO-B121-MOR-12,B121-MOR-12,Morphine 10mg/ml,ampoule,1362,Canada Region 01,Canada,Canada Region 02,Canada,26,2026-12-17,2451.6,1.572,same country,HIGH
+MO-B149-OXY-03,B149-OXY-03,"Oxygen mask, adult",mask,547,Japan Region 05,Japan,Japan Region 07,Japan,26,2026-12-17,601.7,0.501,same country,HIGH
+MO-B124-OXY-15,B124-OXY-15,Oxytocin 10IU,ampoule,366,Canada Region 04,Canada,Canada Region 02,Canada,26,2026-12-17,117.12,1.572,same country,HIGH
+MO-B118-AML-08,B118-AML-08,Amlodipine 5mg,tablet,520,United States Region 10,United States,United States Region 06,United States,26,2026-12-17,15.6,1.549,same country,HIGH
+MO-B016-ATO-07,B016-ATO-07,Atorvastatin 20mg,tablet,293,Ireland Region 04,Ireland,Ireland Region 07,Ireland,26,2026-12-17,14.65,1.129,same country,HIGH
+MO-B071-MET-04,B071-MET-04,Metformin 500mg,tablet,231,Norway Region 03,Norway,Norway Region 02,Norway,26,2026-12-17,6.93,1.467,same country,HIGH
+MO-B125-INS-05,B125-INS-05,Insulin glargine 100IU,pen,244,Canada Region 05,Canada,Canada Region 03,Canada,27,2026-12-18,2806.0,1.418,same country,HIGH
+MO-B067-SAL-01,B067-SAL-01,Salbutamol inhaler 100mcg,inhaler,53,Sweden Region 07,Sweden,Sweden Region 06,Sweden,27,2026-12-18,127.2,2.334,same country,HIGH
+MO-B003-FIL-11,B003-FIL-11,Filgrastim 300mcg,vial,579,United Kingdom Region 03,United Kingdom,United Kingdom Region 01,United Kingdom,28,2026-12-19,18528.0,0.953,same country,HIGH
+MO-B033-OND-10,B033-OND-10,Ondansetron 4mg,tablet,3085,Germany Region 05,Germany,Germany Region 04,Germany,28,2026-12-19,586.15,1.625,same country,HIGH
+MO-B027-GLI-06,B027-GLI-06,Gliclazide 80mg,tablet,897,France Region 07,France,France Region 08,France,28,2026-12-19,35.88,0.271,same country,HIGH
+MO-B076-BIS-09,B076-BIS-09,Bisoprolol 5mg,tablet,494,Norway Region 08,Norway,Norway Region 01,Norway,28,2026-12-19,19.76,0.359,same country,HIGH
+MO-B200-ATO-07,B200-ATO-07,Atorvastatin 20mg,tablet,305,Ethiopia Region 04,Ethiopia,Ethiopia Region 03,Ethiopia,28,2026-12-19,15.25,0.011,same country,HIGH
+MO-B125-OXY-15,B125-OXY-15,Oxytocin 10IU,ampoule,4176,Canada Region 05,Canada,Canada Region 02,Canada,29,2026-12-20,1336.32,1.572,same country,HIGH
+MO-B146-SAL-01,B146-SAL-01,Salbutamol inhaler 100mcg,inhaler,459,Japan Region 02,Japan,Japan Region 07,Japan,29,2026-12-20,1101.6,0.501,same country,HIGH
+MO-B008-SAL-01,B008-SAL-01,Salbutamol inhaler 100mcg,inhaler,434,United Kingdom Region 08,United Kingdom,United Kingdom Region 11,United Kingdom,29,2026-12-20,1041.6,3.771,same country,HIGH
+MO-B127-OND-10,B127-OND-10,Ondansetron 4mg,tablet,873,Canada Region 07,Canada,Canada Region 02,Canada,29,2026-12-20,165.87,1.572,same country,HIGH
+MO-B007-OXY-15,B007-OXY-15,Oxytocin 10IU,ampoule,283,United Kingdom Region 07,United Kingdom,United Kingdom Region 11,United Kingdom,29,2026-12-20,90.56,3.771,same country,HIGH
+MO-B130-MET-04,B130-MET-04,Metformin 500mg,tablet,404,Australia Region 02,Australia,Australia Region 04,Australia,29,2026-12-20,12.12,1.764,same country,HIGH
+MO-B028-CEF-02,B028-CEF-02,Ceftriaxone 1g vial,vial,577,France Region 08,France,France Region 04,France,30,2026-12-21,490.45,1.306,same country,HIGH
+MO-B182-OXY-15,B182-OXY-15,Oxytocin 10IU,ampoule,471,India Region 02,India,India Region 04,India,30,2026-12-21,150.72,1.047,same country,HIGH
+MO-B095-ORA-14,B095-ORA-14,Oral rehydration salts,sachet,1904,Spain Region 03,Spain,Spain Region 05,Spain,30,2026-12-21,133.28,2.25,same country,HIGH
+MO-B163-MET-04,B163-MET-04,Metformin 500mg,tablet,327,Brazil Region 03,Brazil,Brazil Region 02,Brazil,30,2026-12-21,9.81,1.691,same country,HIGH
+MO-B061-FIL-11,B061-FIL-11,Filgrastim 300mcg,vial,723,Sweden Region 01,Sweden,Sweden Region 06,Sweden,31,2026-12-22,23136.0,0.736,same country,NORMAL
+MO-B107-MOR-12,B107-MOR-12,Morphine 10mg/ml,ampoule,1232,Italy Region 07,Italy,Italy Region 05,Italy,31,2026-12-22,2217.6,1.16,same country,NORMAL
+MO-B031-SAL-01,B031-SAL-01,Salbutamol inhaler 100mcg,inhaler,295,Germany Region 03,Germany,Germany Region 08,Germany,31,2026-12-22,708.0,3.795,same country,NORMAL
+MO-B031-OND-10,B031-OND-10,Ondansetron 4mg,tablet,2963,Germany Region 03,Germany,Germany Region 04,Germany,31,2026-12-22,562.97,1.625,same country,NORMAL
+MO-B067-ATO-07,B067-ATO-07,Atorvastatin 20mg,tablet,3761,Sweden Region 07,Sweden,Sweden Region 05,Sweden,31,2026-12-22,188.05,2.224,same country,NORMAL
+MO-B063-MET-04,B063-MET-04,Metformin 500mg,tablet,147,Sweden Region 03,Sweden,Sweden Region 05,Sweden,31,2026-12-22,4.41,0.79,same country,NORMAL
+MO-B117-OXY-03,B117-OXY-03,"Oxygen mask, adult",mask,432,United States Region 09,United States,United States Region 06,United States,32,2026-12-23,475.2,2.147,same country,NORMAL
+MO-B164-INS-05,B164-INS-05,Insulin glargine 100IU,pen,14,Brazil Region 04,Brazil,Brazil Region 02,Brazil,32,2026-12-23,161.0,1.691,same country,NORMAL
+MO-B081-AML-08,B081-AML-08,Amlodipine 5mg,tablet,902,Denmark Region 05,Denmark,Denmark Region 08,Denmark,32,2026-12-23,27.06,1.268,same country,NORMAL
+MO-B024-GLI-06,B024-GLI-06,Gliclazide 80mg,tablet,142,France Region 04,France,France Region 08,France,32,2026-12-23,5.68,0.271,same country,NORMAL
+MO-B109-SAL-01,B109-SAL-01,Salbutamol inhaler 100mcg,inhaler,690,United States Region 01,United States,United States Region 06,United States,33,2026-12-24,1656.0,2.147,same country,NORMAL
+MO-B170-OND-10,B170-OND-10,Ondansetron 4mg,tablet,377,Türkiye Region 02,Türkiye,Türkiye Region 01,Türkiye,33,2026-12-24,71.63,0.172,same country,NORMAL
+MO-B187-AMO-00,B187-AMO-00,Amoxicillin 500mg,capsule,406,Nigeria Region 03,Nigeria,Kenya Region 03,Kenya,33,2026-12-24,44.66,2.206,same income group,NORMAL
+MO-B076-ATO-07,B076-ATO-07,Atorvastatin 20mg,tablet,90,Norway Region 08,Norway,Norway Region 01,Norway,33,2026-12-24,4.5,0.359,same country,NORMAL
+MO-B135-AML-08,B135-AML-08,Amlodipine 5mg,tablet,126,Australia Region 07,Australia,Australia Region 05,Australia,34,2026-12-25,3.78,0.255,same country,NORMAL
+MO-B039-AMO-00,B039-AMO-00,Amoxicillin 500mg,capsule,1297,Netherlands Region 03,Netherlands,Netherlands Region 06,Netherlands,35,2026-12-26,142.67,1.041,same country,NORMAL
+MO-B053-MET-04,B053-MET-04,Metformin 500mg,tablet,112,Switzerland Region 01,Switzerland,Switzerland Region 04,Switzerland,35,2026-12-26,3.36,0.351,same country,NORMAL
+MO-B042-FIL-11,B042-FIL-11,Filgrastim 300mcg,vial,1079,Netherlands Region 06,Netherlands,Netherlands Region 08,Netherlands,36,2026-12-27,34528.0,1.027,same country,NORMAL
+MO-B200-ORA-14,B200-ORA-14,Oral rehydration salts,sachet,823,Ethiopia Region 04,Ethiopia,Ethiopia Region 03,Ethiopia,36,2026-12-27,57.61,1.475,same country,NORMAL
+MO-B182-CEF-02,B182-CEF-02,Ceftriaxone 1g vial,vial,349,India Region 02,India,Kenya Region 03,Kenya,37,2026-12-28,296.65,2.206,same income group,NORMAL
+MO-B047-CEF-02,B047-CEF-02,Ceftriaxone 1g vial,vial,219,Austria Region 03,Austria,Austria Region 08,Austria,37,2026-12-28,186.15,1.348,same country,NORMAL
+MO-B010-ORA-14,B010-ORA-14,Oral rehydration salts,sachet,901,United Kingdom Region 10,United Kingdom,United Kingdom Region 11,United Kingdom,37,2026-12-28,63.07,3.771,same country,NORMAL
+MO-B028-OXY-15,B028-OXY-15,Oxytocin 10IU,ampoule,1220,France Region 08,France,France Region 04,France,38,2026-12-29,390.4,1.69,same country,NORMAL
+MO-B079-OXY-15,B079-OXY-15,Oxytocin 10IU,ampoule,541,Denmark Region 03,Denmark,Denmark Region 02,Denmark,38,2026-12-29,173.12,1.379,same country,NORMAL
+MO-B134-ORA-14,B134-ORA-14,Oral rehydration salts,sachet,1104,Australia Region 06,Australia,Australia Region 03,Australia,38,2026-12-29,77.28,2.046,same country,NORMAL
+MO-B119-GLI-06,B119-GLI-06,Gliclazide 80mg,tablet,123,United States Region 11,United States,United States Region 09,United States,38,2026-12-29,4.92,1.909,same country,NORMAL
+MO-B133-PAR-13,B133-PAR-13,Paracetamol 500mg,tablet,477,Australia Region 05,Australia,Australia Region 03,Australia,39,2026-12-30,4.77,2.046,same country,NORMAL
+MO-B044-MET-04,B044-MET-04,Metformin 500mg,tablet,82,Netherlands Region 08,Netherlands,Netherlands Region 01,Netherlands,39,2026-12-30,2.46,1.094,same country,NORMAL
+MO-B194-INS-05,B194-INS-05,Insulin glargine 100IU,pen,966,Egypt Region 02,Egypt,Egypt Region 04,Egypt,40,2026-12-31,11109.0,3.641,same country,NORMAL
+MO-B097-INS-05,B097-INS-05,Insulin glargine 100IU,pen,706,Spain Region 05,Spain,Spain Region 08,Spain,40,2026-12-31,8119.0,1.123,same country,NORMAL
+MO-B190-ORA-14,B190-ORA-14,Oral rehydration salts,sachet,490,Kenya Region 02,Kenya,Kenya Region 03,Kenya,40,2026-12-31,34.3,2.206,same country,NORMAL
+MO-B129-PAR-13,B129-PAR-13,Paracetamol 500mg,tablet,420,Australia Region 01,Australia,Australia Region 03,Australia,40,2026-12-31,4.2,2.046,same country,NORMAL
+MO-B012-OXY-03,B012-OXY-03,"Oxygen mask, adult",mask,313,United Kingdom Region 12,United Kingdom,United Kingdom Region 11,United Kingdom,41,2027-01-01,344.3,3.771,same country,NORMAL
+MO-B165-MOR-12,B165-MOR-12,Morphine 10mg/ml,ampoule,2427,Mexico Region 01,Mexico,Mexico Region 04,Mexico,42,2027-01-02,4368.6,0.235,same country,NORMAL
+MO-B138-OND-10,B138-OND-10,Ondansetron 4mg,tablet,325,New Zealand Region 02,New Zealand,New Zealand Region 05,New Zealand,42,2027-01-02,61.75,0.907,same country,NORMAL
+MO-B052-ATO-07,B052-ATO-07,Atorvastatin 20mg,tablet,914,Austria Region 08,Austria,Austria Region 05,Austria,42,2027-01-02,45.7,1.762,same country,NORMAL
+MO-B087-ATO-07,B087-ATO-07,Atorvastatin 20mg,tablet,222,Finland Region 03,Finland,Finland Region 07,Finland,42,2027-01-02,11.1,2.525,same country,NORMAL
+MO-B097-MET-04,B097-MET-04,Metformin 500mg,tablet,301,Spain Region 05,Spain,Spain Region 08,Spain,42,2027-01-02,9.03,1.123,same country,NORMAL
+MO-B173-PAR-13,B173-PAR-13,Paracetamol 500mg,tablet,384,China Region 01,China,China Region 03,China,42,2027-01-02,3.84,1.189,same country,NORMAL
+MO-B159-ATO-07,B159-ATO-07,Atorvastatin 20mg,tablet,536,South Korea Region 07,South Korea,Finland Region 03,Finland,43,2027-01-03,26.8,2.601,same income group,NORMAL
+MO-B151-INS-05,B151-INS-05,Insulin glargine 100IU,pen,95,Japan Region 07,Japan,Japan Region 02,Japan,44,2027-01-04,1092.5,0.447,same country,NORMAL
+MO-B146-OND-10,B146-OND-10,Ondansetron 4mg,tablet,1073,Japan Region 02,Japan,Japan Region 07,Japan,44,2027-01-04,203.87,1.691,same country,NORMAL
+MO-B197-AML-08,B197-AML-08,Amlodipine 5mg,tablet,1442,Ethiopia Region 01,Ethiopia,Ethiopia Region 03,Ethiopia,44,2027-01-04,43.26,0.011,same country,NORMAL
+MO-B016-BIS-09,B016-BIS-09,Bisoprolol 5mg,tablet,299,Ireland Region 04,Ireland,Ireland Region 07,Ireland,44,2027-01-04,11.96,1.129,same country,NORMAL
+MO-B179-PAR-13,B179-PAR-13,Paracetamol 500mg,tablet,320,South Africa Region 03,South Africa,South Africa Region 04,South Africa,44,2027-01-04,3.2,2.18,same country,NORMAL
+MO-B003-BIS-09,B003-BIS-09,Bisoprolol 5mg,tablet,650,United Kingdom Region 03,United Kingdom,United Kingdom Region 11,United Kingdom,45,2027-01-05,26.0,2.341,same country,NORMAL

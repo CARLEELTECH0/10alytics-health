@@ -24,8 +24,13 @@ WORK = VID / "build"          # ignores into .gitignore via video/build
 OUT = VID / "medine_demo.mp4"
 
 FPS = 25
-W, H = 1920, 1080
+W, H = 1280, 720               # 720p: the rule is a hard 10 MB cap, not a resolution
 XFADE = 0.5                    # seconds of fade in/out on picture
+
+# The submission rule is "strictly capped at 10MB". We target below it with room
+# to spare, and hit the target with a two-pass encode rather than guessing a CRF.
+SIZE_TARGET_B = 9_400_000
+AUDIO_KBPS = 72                # narration is speech; mono 72k is transparent here
 
 
 def run(cmd: list[str]) -> None:
@@ -114,19 +119,42 @@ def main() -> None:
     muxed = WORK / "voice.m4a"
     run(["ffmpeg", "-y", "-v", "error", *inputs,
          "-filter_complex", fc, "-map", "[out]",
-         "-ar", "48000", "-ac", "2", "-c:a", "aac", "-b:a", "192k", str(muxed)])
+         "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "96k", str(muxed)])
 
-    # --- final mux ---------------------------------------------------------
+    # --- single raw mux, then a size-targeted two-pass encode --------------
+    raw = WORK / "muxed_raw.mp4"
     run(["ffmpeg", "-y", "-v", "error",
          "-i", str(silent), "-i", str(muxed),
-         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-         "-shortest", "-movflags", "+faststart", str(OUT)])
+         "-c:v", "copy", "-c:a", "copy", "-shortest", str(raw)])
+
+    talk_kbps = SIZE_TARGET_B * 8 / total_s / 1000.0
+    video_kbps = max(110, int(talk_kbps - AUDIO_KBPS - 6))
+    log = WORK / "ffpass"
+
+    enc = ["-c:v", "libx264", "-preset", "slow", "-profile:v", "high",
+           "-b:v", f"{video_kbps}k",
+           "-maxrate", f"{int(video_kbps * 1.7)}k",
+           "-bufsize", f"{int(video_kbps * 3)}k",
+           "-pix_fmt", "yuv420p", "-g", str(FPS * 5),
+           "-passlogfile", str(log)]
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(raw), "-an",
+         *enc, "-pass", "1", "-f", "null", "/dev/null"])
+    run(["ffmpeg", "-y", "-v", "error", "-i", str(raw),
+         *enc, "-pass", "2",
+         "-c:a", "aac", "-b:a", f"{AUDIO_KBPS}k", "-ac", "1",
+         "-movflags", "+faststart", str(OUT)])
 
     dur = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration,size",
          "-of", "default=nw=1", str(OUT)], capture_output=True, text=True).stdout
+    mb = OUT.stat().st_size / 1e6
     print(f"\nnarration {total_s:.1f}s across {n} scenes")
-    print(f"wrote {OUT.relative_to(ROOT)}\n{dur.strip()}")
+    print(f"video {video_kbps} kbps + audio {AUDIO_KBPS} kbps  ->  {mb:.2f} MB "
+          f"({SIZE_TARGET_B / 1e6:.1f} MB budget, {OUT.name})")
+    print(dur.strip())
+    if OUT.stat().st_size > 10_000_000:
+        print("!! OVER THE 10 MB RULE — lower SIZE_TARGET_B", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":
