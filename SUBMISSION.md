@@ -78,7 +78,7 @@ Maps every official rule in the brief to where it is satisfied. "Public" means n
 | Official rule | Where satisfied | Status / evidence |
 |---|---|---|
 | **Deck ≤12 single PDF** | `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, live `https://carleeltech0.github.io/10alytics-health/MEDINE_deck.pdf`, source `slides/deck.html`, `slides/build_deck.py`, `slides/mkpdf.py` | **Done.** Single PDF; 12-page 16:9 deck; `@page{size:1280px 720px;margin:0}`; PDF size **1.26 MB**; warm-neutral light + clinical teal (`#0f766e`) palette; not multiple PDFs; not >12 pages. |
-| **Video ≤10MB MP4/MOV/MKV** | `video/medine_demo.mp4`, `docs/media/medine_demo.mp4`, `video/VIDEO_PACKAGE.md`; live `https://carleeltech0.github.io/10alytics-health/media/medine_demo.mp4` | **Done.** H.264 + AAC mono, 1280x720, 25fps, **56.76s (~1 min)**, **4,729,983 bytes (4.73 MB) <10,000,000**; 5-scene medical story covering rescue, shock decomposition, ML (`R² 0.805`), bed/clinician routing, waste/carbon, and proofs. Both `video/` and `docs/media/` are identical. |
+| **Video ≤10MB MP4/MOV/MKV** | `video/medine_demo.mp4`, `docs/media/medine_demo.mp4`, `video/VIDEO_PACKAGE.md`; live `https://carleeltech0.github.io/10alytics-health/media/medine_demo.mp4` | **Done.** H.264 + AAC mono, 1280x720, 25fps, **56.76s (~1 min)**, **8,483,300 bytes (8.48 MB) <10,000,000**; 5-scene medical story covering rescue, shock decomposition, ML (`R² 0.805`), bed/clinician routing, waste/carbon, and proofs. Both `video/` and `docs/media/` are identical. |
 | **Public repo + README** | `https://github.com/CARLEELTECH0/10alytics-health`, `README.md` | **Done.** Public repo, comprehensive README, badges, live links, run/tests, data honesty, team, license/citation. |
 | **All deliverables public** | Site `https://carleeltech0.github.io/10alytics-health/`, app `/app.html`, `docs/REPORT.md`, `docs/MEDINE_deck.pdf`, `docs/media/medine_demo.mp4`, repo `slides/`, `video/`, `docs/`, `SUBMISSION.md`, `README.md` | **Done.** No private-only deliverable; no account needed; no `<REPO_URL>` placeholder; no hidden source requirement; `out/` regenerable and gitignored. |
 | **Team + members on deck title** | `slides/deck.html` title slide, `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, `slides/build_deck.py` `TEAM_NAME` / `MEMBERS_HTML_FALLBACK`, `README.md` | **Done.** Title slide says **Team MEDINE** + members **Famakinwa Adedeji**, **Jimoh Khalilulah**, **Oniyide Josutofunmi**; `<title>` is `MEDINE — Healthcare Capacity, Supplies and Waste`. No invented members. |
@@ -88,7 +88,7 @@ Maps every official rule in the brief to where it is satisfied. "Public" means n
 
 - **Single PDF deck, not 13+ pages:** `slides/MEDINE_deck.pdf`.
 - **Video file type:** MP4; MOV/MKV also allowed by rule but not needed; **not** `webm` (`video/rec.webm` is source-only, not submission video).
-- **Size:** `video/medine_demo.mp4` & `docs/media/medine_demo.mp4`: **4,729,983 bytes (4.73 MB)**, 56.76s, well under the 10 MB cap.
+- **Size:** `video/medine_demo.mp4` & `docs/media/medine_demo.mp4`: **8,483,300 bytes (8.48 MB)**, 56.76s, well under the 10 MB cap.
 - **Public:** GitHub repo `CARLEELTECH0/10alytics-health`, Pages `carleeltech0.github.io/10alytics-health`, public video; no auth; no private repo requirement.
 - **No `git` commands required** for reproducibility; run `python src/pipeline.py` + `python -m pytest tests -q`.
 

@@ -1,13 +1,14 @@
-"""Render the 1-minute MEDINE medical-grade story video (frame-exact to narration).
+"""Render the 1-minute MEDINE medical-grade story video (motion-designer + pynk choreography).
 
-Unified warm-neutral light + clinical teal (#0f766e) palette, matching the
-landing page, facility portal, and 12-page PDF deck. Reads all numbers live
-from out/analysis.pkl, out/headline.json, and out/ml_metrics.json, and uses
-reproducible screenshots from site/shots/.
+Applies continuous camera motion, 3D perspective browser showcases, Bezier-arc
+drone flight, live ECG sweep, staggered spring entrances, and beat-synced
+kinetic typography on the unified warm-neutral light + clinical teal (#0f766e)
+medical palette. Reads all numbers live from out/analysis.pkl, out/headline.json,
+and out/ml_metrics.json, and uses reproducible screenshots from site/shots/.
 
     ./.venv/bin/python video/motion.py
 
-Writes video/medine_demo.mp4 (target ~60s, well under 10 MB).
+Writes video/medine_demo.mp4 (target ~57s, well under 10 MB).
 """
 from __future__ import annotations
 
@@ -43,17 +44,13 @@ DOCT = BUNDLE["doctors"]["totals"]
 ORDERS = BUNDLE["orders"]
 RADAR = BUNDLE["radar"]
 
-_at_risk = float(STOCK["at_risk_usd"])
 _rescue = float(STOCK["rescuable_usd"])
 _batches = int(STOCK["batches"])
 _n_ord = len(ORDERS)
-_qty = int(ORDERS["qty"].sum())
-_xb = int((ORDERS["from_country"] != ORDERS["to_country"]).sum())
 _crit = int(RADAR["full"].sum())
 _idle = int(RADAR["idle"].sum())
 _shock = float(HEAD["common_ed_shock"])
 _sd = float(HEAD["ed_residual_sd"])
-_cost = float(HEAD["avoidable_cost_usd"])
 _bed = float(HEAD["avoidable_bed_days"])
 _proc = float(HEAD["procurement_to_close_usd"])
 _co2lo = float(HEAD["co2e_tonnes_low"])
@@ -68,7 +65,7 @@ DELTAS = [{"c": r.country, "d": round(float(r.delta), 2), "r": round(float(r.res
           for r in _ed.itertuples()]
 
 TEMPLATE = """<!doctype html><html><head><meta charset="utf-8">
-<style>/*__CSS__*/</style></head><body><div id="stage">/*__BODY__*/</div>
+<style>/*__CSS__*/</style></head><body><div id="stage"><div id="cam">/*__BODY__*/</div></div>
 <script>/*__JS__*/
 window.pynkSeek = render;
 render(0);
@@ -86,39 +83,43 @@ html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:v
   font-family:"Liberation Sans",Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility}
 #stage{position:relative;width:1280px;height:720px;overflow:hidden;background:var(--bg)}
-.grid{position:absolute;inset:0;
-  background-image:linear-gradient(rgba(26,24,21,.045) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(26,24,21,.045) 1px,transparent 1px);
+#cam{position:absolute;inset:0;transform-origin:50% 48%;will-change:transform}
+.grid{position:absolute;inset:-40px;
+  background-image:linear-gradient(rgba(15,118,110,.055) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(15,118,110,.055) 1px,transparent 1px);
   background-size:64px 64px;
-  -webkit-mask-image:radial-gradient(820px 540px at 50% 44%,#000 10%,transparent 80%);
-  mask-image:radial-gradient(820px 540px at 50% 44%,#000 10%,transparent 80%)}
-.glow{position:absolute;border-radius:50%;filter:blur(84px);opacity:.45;pointer-events:none}
+  -webkit-mask-image:radial-gradient(840px 560px at 50% 46%,#000 18%,transparent 82%);
+  mask-image:radial-gradient(840px 560px at 50% 46%,#000 18%,transparent 82%)}
+.glow{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
 .teal{color:var(--teal)}.amber{color:var(--amber)}.red{color:var(--red)}.ok{color:var(--ok)}.dim{color:var(--dim)}
 .mono{font-family:"DejaVu Sans Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .eyebrow{font:700 12px/1 "DejaVu Sans Mono",monospace;letter-spacing:.20em;
   text-transform:uppercase;color:var(--teal);display:flex;align-items:center;gap:10px}
-.h1{font-size:84px;line-height:.98;letter-spacing:-.04em;font-weight:700;color:var(--ink)}
+.h1{font-size:74px;line-height:.98;letter-spacing:-.04em;font-weight:700;color:var(--ink)}
 .h2{font-size:48px;line-height:1.06;letter-spacing:-.03em;font-weight:700;color:var(--ink)}
-.h3{font-size:28px;line-height:1.15;letter-spacing:-.02em;font-weight:700;color:var(--ink)}
-.body{font-size:18px;line-height:1.45;color:var(--dim)}
+.body{font-size:17px;line-height:1.45;color:var(--dim)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;
-  box-shadow:0 12px 28px -18px rgba(26,24,21,.16)}
+  box-shadow:0 16px 36px -20px rgba(26,24,21,.18)}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;
-  font:700 11.5px/1 "DejaVu Sans Mono",monospace;letter-spacing:.10em;text-transform:uppercase;
-  border:1px solid rgba(15,118,110,.30);color:var(--teal);background:rgba(15,118,110,.08)}
-.chip.amber{border-color:rgba(154,91,0,.32);color:var(--amber);background:rgba(154,91,0,.08)}
-.chip.red{border-color:rgba(179,38,30,.32);color:var(--red);background:rgba(179,38,30,.08)}
-.shot{position:absolute;border:1px solid #c9c2b1;border-radius:14px;overflow:hidden;
-  background:var(--panel);box-shadow:0 24px 54px -22px rgba(26,24,21,.22)}
-.shot .bar{height:28px;background:var(--panel2);border-bottom:1px solid var(--line);
+  font:700 11.5px/1 "DejaVu Sans Mono",monospace;letter-spacing:.09em;text-transform:uppercase;
+  border:1px solid rgba(15,118,110,.30);color:var(--teal);background:rgba(15,118,110,.09)}
+.chip.amber{border-color:rgba(154,91,0,.32);color:var(--amber);background:rgba(154,91,0,.09)}
+.chip.red{border-color:rgba(179,38,30,.32);color:var(--red);background:rgba(179,38,30,.09)}
+.shot3d{position:relative;border:1px solid #c9c2b1;border-radius:14px;overflow:hidden;
+  background:var(--panel);box-shadow:0 28px 60px -24px rgba(26,24,21,.28);transform-style:preserve-3d}
+.shot3d .bar{height:28px;background:var(--panel2);border-bottom:1px solid var(--line);
   display:flex;align-items:center;gap:6px;padding:0 12px}
-.shot .bar i{width:8px;height:8px;border-radius:50%;background:#c9c2b1;display:block}
-.shot .bar span{font:11px/1 "DejaVu Sans Mono",monospace;color:var(--dim);margin-left:8px}
-.shot img{display:block;width:100%;height:auto}
-.pad{position:absolute;left:64px;top:48px;right:64px;bottom:44px}
+.shot3d .bar i{width:8px;height:8px;border-radius:50%;background:#c9c2b1;display:block}
+.shot3d .bar span{font:11px/1 "DejaVu Sans Mono",monospace;color:var(--dim);margin-left:8px}
+.shot3d .vp{position:relative;height:calc(100% - 28px);overflow:hidden}
+.shot3d img{display:block;width:100%;height:auto;transform-origin:top left;will-change:transform}
+.scan{position:absolute;left:0;right:0;height:38px;
+  background:linear-gradient(180deg,rgba(15,118,110,0),rgba(15,118,110,.14),rgba(15,118,110,0));
+  border-top:1px solid rgba(15,118,110,.35);pointer-events:none}
+.pad{position:absolute;left:60px;top:44px;right:60px;bottom:44px}
 .k{font:700 11px/1 "DejaVu Sans Mono",monospace;letter-spacing:.16em;color:var(--dim);text-transform:uppercase}
-.footbar{position:absolute;left:64px;right:64px;bottom:20px;display:flex;justify-content:space-between;
-  font:11px/1 "DejaVu Sans Mono",monospace;color:var(--dim);border-top:1px solid var(--line);padding-top:10px}
+.footbar{position:absolute;left:60px;right:60px;bottom:18px;display:flex;justify-content:space-between;
+  font:11px/1 "DejaVu Sans Mono",monospace;color:var(--dim);border-top:1px solid var(--line);padding-top:9px}
 """
 
 ENGINE = r"""
@@ -126,18 +127,23 @@ const $ = s => document.querySelector(s);
 const c = x => x < 0 ? 0 : x > 1 ? 1 : x;
 const eo = x => { x = c(x); return 1 - Math.pow(1 - x, 3); };
 const eio = x => { x = c(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2; };
-const bk = x => { x = c(x); const s = 1.7; return 1 + (s+1)*Math.pow(x-1,3) + s*Math.pow(x-1,2); };
+const bk = x => { x = c(x); const s = 1.65; return 1 + (s+1)*Math.pow(x-1,3) + s*Math.pow(x-1,2); };
 function P(t,s,d,e){ return (e||eo)(c((t-s)/(d||0.0001))); }
-function fade(el,t,s,d,e){ if(!el) return; el.style.opacity = P(t,s,d,e); }
+function fade(el,t,s,d){ if(!el) return; el.style.opacity = P(t,s,d); }
 function rise(el,t,s,d,dist){ if(!el) return; const p=P(t,s,d);
-  el.style.opacity=p; el.style.transform='translateY('+((1-p)*(dist===undefined?24:dist))+'px)'; }
-function pop(el,t,s,d){ if(!el) return; const p=P(t,s,d,bk);
-  el.style.opacity=c((t-s)/((d||0.4)*0.45)); el.style.transform='scale('+(0.86+0.14*p)+')'; }
+  el.style.opacity=p; el.style.transform='translateY('+((1-p)*(dist===undefined?28:dist))+'px)'; }
+function spring(el,t,s,d,y0){ if(!el) return; const p=P(t,s,d,bk);
+  el.style.opacity=c((t-s)/((d||0.4)*0.35));
+  el.style.transform='translateY('+((1-p)*(y0||22))+'px) scale('+(0.90+0.10*p)+')'; }
 function cnt(el,t,s,d,a,b,fmt){ if(!el) return; const p=eo(c((t-s)/(d||0.5)));
   const v=a+(b-a)*p; el.textContent = fmt ? fmt(v) : Math.round(v); }
 function dash(el,t,s,d){ if(!el) return; const L=el.getTotalLength();
   el.style.strokeDasharray=L; el.style.strokeDashoffset=L*(1-eio(c((t-s)/(d||1)))); }
 const money = v => '$' + Math.round(v).toLocaleString('en-US');
+function bezier2(p0,p1,p2,u){
+  const m=1-u;
+  return [m*m*p0[0]+2*m*u*p1[0]+u*u*p2[0], m*m*p0[1]+2*m*u*p1[1]+u*u*p2[1]];
+}
 """
 
 
@@ -162,7 +168,7 @@ def glow(x, y, w, h, colour, op=0.45):
 
 MED_CROSS = (
     '<svg width="24" height="24" viewBox="0 0 44 44" style="flex:none">'
-    '<rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#fbf9f4" stroke="#0f766e" stroke-opacity=".38" stroke-width="2"/>'
+    '<rect x="1.5" y="1.5" width="41" height="41" rx="11" fill="#fbf9f4" stroke="#0f766e" stroke-opacity=".42" stroke-width="2"/>'
     '<path d="M22 11v22M11 22h22" stroke="#0f766e" stroke-width="4.6" stroke-linecap="round"/>'
     '<circle cx="33" cy="11" r="3" fill="#9a5b00"/></svg>'
 )
@@ -171,44 +177,57 @@ MED_CROSS = (
 # --------------------------------------------------------------- scene 1 ---
 def sc_story_hook(dur: float) -> str:
     cards = [
-        ("01 · MEDICINE", "Insulin expires on a rural shelf", "20 km from an empty ward", "var(--teal)"),
-        ("02 · BEDS", "Wards sit idle across a border", "while neighbouring regions turn patients away", "var(--amber)"),
-        ("03 · CLINICIANS", "Specialists sit off duty", "18 minutes from a full emergency department", "var(--red)"),
+        ("01 · MEDICINE", "Insulin expires on a rural shelf", "20 km from an empty ward", "var(--teal)", "7 DAYS LEFT"),
+        ("02 · BEDS", "Wards sit idle across a border", "next region turns patients away", "var(--amber)", "57 IDLE"),
+        ("03 · CLINICIANS", "Specialists sit off duty", "18 min from a full ED", "var(--red)", "18 MIN OUT"),
     ]
     c_html = "".join(
-        f'<div class="card" id="hc{i}" style="padding:22px 24px;border-top:3px solid {col};opacity:0">'
-        f'<div class="k" style="color:{col}">{k}</div>'
-        f'<div style="font-size:22px;font-weight:700;margin-top:10px;line-height:1.2">{t}</div>'
-        f'<div class="body" style="font-size:15px;margin-top:8px">{s}</div></div>'
-        for i, (k, t, s, col) in enumerate(cards)
+        f'<div class="card" id="hc{i}" style="padding:20px 22px;border-top:4px solid {col};opacity:0">'
+        f'<div style="display:flex;justify-content:space-between;align-items:center">'
+        f'<span class="k" style="color:{col}">{k}</span>'
+        f'<span class="chip" style="padding:4px 9px;font-size:10px;border-color:{col};color:{col}">{badge}</span></div>'
+        f'<div style="font-size:21px;font-weight:700;margin-top:12px;line-height:1.2">{t}</div>'
+        f'<div class="body" style="font-size:14.5px;margin-top:8px">{s}</div></div>'
+        for i, (k, t, s, col, badge) in enumerate(cards)
     )
     body = shell(
         '<div class="pad">'
         f'<div style="display:flex;justify-content:space-between;align-items:center">'
         f'<div class="eyebrow" id="eb">{MED_CROSS}<span>MEDINE · 10ALYTICS GLOBAL HACKATHON 2026</span></div>'
         f'<span class="chip red mono" id="clk">03:00 AM · CLINICAL SHIFT</span></div>'
-        '<div class="h1" id="title" style="margin-top:24px;font-size:66px;opacity:0">'
+        '<div class="h1" id="title" style="margin-top:20px;font-size:64px;opacity:0">'
         'Three wastes before <span class="teal">sunrise.</span></div>'
-        '<svg viewBox="0 0 1152 46" style="width:100%;height:46px;margin:14px 0 18px">'
-        '<line x1="0" y1="23" x2="1152" y2="23" stroke="#dcd6c8" stroke-width="1"/>'
-        '<path id="ecg" d="M0 23 H320 L345 23 L358 14 L370 32 L383 4 L396 41 L410 17 L422 23 H740 L760 23 L772 15 L784 31 L796 6 L808 39 L820 18 L832 23 H1152" '
-        'fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        '<svg viewBox="0 0 1160 52" style="width:100%;height:52px;margin:10px 0 16px;overflow:visible">'
+        '<line x1="0" y1="26" x2="1160" y2="26" stroke="#dcd6c8" stroke-width="1"/>'
+        '<path id="ecg" d="M0 26 H280 L305 26 L318 15 L330 37 L343 4 L356 47 L370 18 L382 26 H680 L700 26 L712 16 L724 36 L736 6 L748 45 L760 20 L772 26 H1160" '
+        'fill="none" stroke="#0f766e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>'
+        '<circle id="ecgd" cx="0" cy="26" r="5" fill="#9a5b00"/></svg>'
         f'<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">{c_html}</div>'
-        '<div id="punch" class="card" style="margin-top:22px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-left:5px solid var(--teal);opacity:0">'
-        '<div style="font-size:26px;font-weight:700">Not a shortage. <span class="teal">A placement failure.</span></div>'
+        '<div id="punch" class="card" style="margin-top:20px;padding:18px 24px;display:flex;justify-content:space-between;align-items:center;border-left:6px solid var(--teal);opacity:0">'
+        '<div style="font-size:28px;font-weight:700;letter-spacing:-.02em">Not a shortage. <span class="teal">A placement failure.</span></div>'
         '<span class="chip">SDG 3 &amp; SDG 12</span></div>'
         '</div>'
         '<div class="footbar"><span>MEDINE · Predictive Healthcare Liquidity &amp; Dispatch</span><span>32 countries · 212 regions</span></div>',
-        glow(780, -140, 560, 440, "rgba(15,118,110,.14)")
+        glow(800, -140, 560, 440, "rgba(15,118,110,.15)")
     )
     js = f"""
+const DUR={dur:.3f};
 function render(t){{
-  fade($('#eb'),t,0.0,0.4);
-  pop($('#clk'),t,0.1,0.5);
-  rise($('#title'),t,0.2,0.7,20);
-  dash($('#ecg'),t,0.4,2.2);
-  for(let i=0;i<3;i++) rise($('#hc'+i),t,1.4+i*1.6,0.7,22);
-  rise($('#punch'),t,6.8,0.8,16);
+  const camScale = 1.0 + 0.055 * (t / DUR);
+  $('#cam').style.transform = 'scale(' + camScale.toFixed(4) + ')';
+  fade($('#eb'),t,0.0,0.35);
+  spring($('#clk'),t,0.05,0.45,10);
+  const pulse = 1 + 0.06 * Math.sin(t * 6.5);
+  $('#clk').style.transform += ' scale(' + pulse.toFixed(3) + ')';
+  rise($('#title'),t,0.15,0.55,22);
+  dash($('#ecg'),t,0.2,2.6);
+  const p = $('#ecg'), L = p.getTotalLength(), u = eio(c((t-0.2)/2.6));
+  const pt = p.getPointAtLength(Math.min(L, L*u));
+  $('#ecgd').setAttribute('cx', pt.x); $('#ecgd').setAttribute('cy', pt.y);
+  spring($('#hc0'),t,1.3,0.6,24);
+  spring($('#hc1'),t,3.4,0.6,24);
+  spring($('#hc2'),t,5.2,0.6,24);
+  spring($('#punch'),t,7.2,0.65,20);
 }}
 """
     return page(body, js)
@@ -218,48 +237,64 @@ function render(t){{
 def sc_story_rescue(dur: float) -> str:
     body = shell(
         '<div class="pad">'
-        f'<div class="eyebrow" id="eb">{MED_CROSS}<span>01 · LIVE DISPATCH &amp; PHARMACY</span></div>'
-        '<div class="h2" id="hd" style="margin-top:10px;opacity:0">From shelf expiry to <span class="teal">executable order.</span></div>'
-        '<div style="display:grid;grid-template-columns:1.05fr 1.25fr;gap:22px;margin-top:18px;height:470px">'
+        f'<div class="eyebrow" id="eb">{MED_CROSS}<span>01 · LIVE DISPATCH &amp; DRONE RESCUE</span></div>'
+        '<div class="h2" id="hd" style="margin-top:8px;opacity:0">From shelf expiry to <span class="teal">executable order.</span></div>'
+        '<div style="display:grid;grid-template-columns:1.0fr 1.3fr;gap:22px;margin-top:16px;height:476px;perspective:1100px">'
         '<div style="display:flex;flex-direction:column;gap:14px">'
         '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">'
-        '<div class="card" id="k1" style="padding:16px;opacity:0"><div class="k">Expiring stock rescued</div>'
+        '<div class="card" id="k1" style="padding:16px;opacity:0"><div class="k">Rescued tonight</div>'
         '<div class="mono teal" id="v1" style="font-size:34px;font-weight:700;margin-top:6px">$0</div>'
-        f'<div class="body" style="font-size:13px;margin-top:4px">{_n_ord} transfer orders</div></div>'
-        '<div class="card" id="k2" style="padding:16px;opacity:0"><div class="k">Pharmacy network</div>'
-        f'<div class="mono amber" id="v2" style="font-size:34px;font-weight:700;margin-top:6px">{_batches}</div>'
-        '<div class="body" style="font-size:13px;margin-top:4px">hospital + community</div></div>'
+        f'<div class="body" style="font-size:13px;margin-top:4px">{_n_ord} executable orders</div></div>'
+        '<div class="card" id="k2" style="padding:16px;opacity:0"><div class="k">Pharmacy shelves</div>'
+        '<div class="mono amber" id="v2" style="font-size:34px;font-weight:700;margin-top:6px">0</div>'
+        '<div class="body" style="font-size:13px;margin-top:4px">486 hosp · 481 community</div></div>'
         '</div>'
         '<div class="card" id="dr" style="padding:18px 20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;opacity:0">'
         '<div style="display:flex;justify-content:space-between;align-items:center">'
-        '<span class="k" style="color:var(--amber)">DRONE LAST-MILE · MODELLED</span>'
+        '<span class="k" style="color:var(--amber)">DRONE LAST-MILE · ACTIVE LEG</span>'
         '<span class="chip amber">41 min by air</span></div>'
-        '<div style="font-size:21px;font-weight:700;margin-top:6px">Filgrastim 300mcg · 2,346 vials</div>'
-        '<svg viewBox="0 0 440 105" style="width:100%;height:105px">'
-        '<line x1="20" y1="84" x2="420" y2="84" stroke="#dcd6c8" stroke-width="1.5"/>'
-        '<path id="darc" d="M26 84 Q220 8 414 84" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-dasharray="6 6"/>'
-        '<circle cx="26" cy="84" r="5" fill="#0f766e"/><circle cx="414" cy="84" r="5" fill="#9a5b00"/>'
-        '<text x="26" y="100" font-size="11" fill="#5f5a50" font-family="DejaVu Sans Mono">Türkiye R03</text>'
-        '<text x="414" y="100" font-size="11" fill="#5f5a50" font-family="DejaVu Sans Mono" text-anchor="end">Türkiye R01</text>'
+        '<div style="font-size:21px;font-weight:700;margin-top:4px">Filgrastim 300mcg · 2,346 vials</div>'
+        '<svg viewBox="0 0 440 116" style="width:100%;height:116px;overflow:visible">'
+        '<line x1="20" y1="90" x2="420" y2="90" stroke="#dcd6c8" stroke-width="1.5"/>'
+        '<path d="M26 90 Q220 10 414 90" fill="none" stroke="#dcd6c8" stroke-width="2" stroke-dasharray="5 5"/>'
+        '<path id="darc" d="M26 90 Q220 10 414 90" fill="none" stroke="#0f766e" stroke-width="3"/>'
+        '<circle cx="26" cy="90" r="5" fill="#0f766e"/><circle cx="414" cy="90" r="5" fill="#9a5b00"/>'
+        '<g id="uav" transform="translate(26,90)">'
+        '<circle r="9" fill="#fbf9f4" stroke="#9a5b00" stroke-width="2"/>'
+        '<path d="M-12 -10h7M5 -10h7M-12 10h7M5 10h7" stroke="#0f766e" stroke-width="2" stroke-linecap="round"/>'
+        '<circle r="3" fill="#9a5b00"/></g>'
+        '<text x="26" y="108" font-size="11" fill="#5f5a50" font-family="DejaVu Sans Mono">Türkiye R03</text>'
+        '<text x="414" y="108" font-size="11" fill="#5f5a50" font-family="DejaVu Sans Mono" text-anchor="end">Türkiye R01</text>'
         '</svg>'
         '<div class="body" style="font-size:13.5px">Saves <b>$75,072</b> before 9-day expiry — flies only when flying beats write-off.</div>'
         '</div></div>'
-        f'<div class="shot" id="sh" style="position:relative;height:100%;opacity:0">'
+        f'<div class="shot3d" id="sh" style="height:100%;opacity:0">'
         f'<div class="bar"><i></i><i></i><i></i><span>MEDINE · Live rescue board</span></div>'
-        f'<img src="file://{ASSETS}/1_rescue.png" style="height:calc(100% - 28px);object-fit:cover;object-position:top left"></div>'
+        f'<div class="vp"><img id="im" src="file://{ASSETS}/1_rescue.png"><div class="scan" id="sc"></div></div></div>'
         '</div></div>'
         '<div class="footbar"><span>FEFO 45-day scanner + 7-day buffer</span><span>212 regions · 16 clinical items</span></div>',
-        glow(-120, 420, 560, 420, "rgba(154,91,0,.10)")
+        glow(-120, 420, 560, 420, "rgba(154,91,0,.11)")
     )
     js = f"""
+const DUR={dur:.3f};
 function render(t){{
-  fade($('#eb'),t,0.0,0.4);
-  rise($('#hd'),t,0.15,0.6,18);
-  pop($('#k1'),t,0.5,0.5); pop($('#k2'),t,0.8,0.5);
-  cnt($('#v1'),t,0.6,2.2,0,{_rescue},money);
-  rise($('#dr'),t,2.0,0.7,20);
-  dash($('#darc'),t,2.8,2.5);
-  rise($('#sh'),t,1.0,0.9,24);
+  $('#cam').style.transform = 'scale(' + (1.0 + 0.04*(t/DUR)).toFixed(4) + ')';
+  fade($('#eb'),t,0.0,0.35);
+  rise($('#hd'),t,0.1,0.5,20);
+  spring($('#k1'),t,0.4,0.55,18); spring($('#k2'),t,0.75,0.55,18);
+  cnt($('#v1'),t,0.5,2.4,0,{_rescue},money);
+  cnt($('#v2'),t,0.8,1.8,0,{_batches},v=>Math.round(v));
+  spring($('#dr'),t,2.0,0.65,20);
+  dash($('#darc'),t,3.4,4.8);
+  const u = eio(c((t-3.4)/4.8));
+  const pt = bezier2([26,90],[220,10],[414,90],u);
+  $('#uav').setAttribute('transform','translate('+pt[0].toFixed(1)+','+pt[1].toFixed(1)+')');
+  fade($('#sh'),t,0.5,0.6);
+  const ry = -5.5 + 4.5 * eio(c(t/DUR));
+  $('#sh').style.transform = 'rotateY('+ry.toFixed(2)+'deg) rotateX(1.2deg)';
+  const sc = 1.15 - 0.06*(t/DUR), panY = -12 - 55*eio(c((t-1.0)/6.5));
+  $('#im').style.transform = 'scale('+sc.toFixed(3)+') translateY('+panY.toFixed(1)+'px)';
+  $('#sc').style.top = (60 + 260 * ((t*0.42)%1)).toFixed(0) + 'px';
 }}
 """
     return page(body, js)
@@ -268,53 +303,68 @@ function render(t){{
 # --------------------------------------------------------------- scene 3 ---
 def sc_story_spine(dur: float) -> str:
     dots = "".join(
-        f'<circle class="sd" cx="{32 + (i / 31) * 476:.1f}" cy="{115 - ((d["r"] + 4.5) / 12.0) * 85:.1f}" '
+        f'<circle class="sd" cx="{30 + (i / 31) * 480:.1f}" cy="{115 - ((d["r"] + 4.5) / 12.0) * 85:.1f}" '
         f'r="6.5" fill="{"#b3261e" if d["r"] > 0 else "#0f766e"}" opacity="0"/>'
         for i, d in enumerate(DELTAS)
     )
     body = shell(
         '<div class="pad">'
         f'<div class="eyebrow" id="eb">{MED_CROSS}<span>02 · SHOCK DECOMPOSITION &amp; SCIKIT-LEARN ML</span></div>'
-        '<div class="h2" id="hd" style="margin-top:10px;opacity:0">Strip the pandemic shock. <span class="teal">Forecast the queue.</span></div>'
-        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:18px;height:470px">'
+        '<div class="h2" id="hd" style="margin-top:8px;opacity:0">Strip the pandemic shock. <span class="teal">Forecast the queue.</span></div>'
+        '<div style="display:grid;grid-template-columns:1fr 1.05fr;gap:22px;margin-top:16px;height:476px">'
         '<div class="card" id="c1" style="padding:22px;display:flex;flex-direction:column;opacity:0">'
         '<div class="k">ED 4-hr compliance · 32 countries</div>'
         f'<div style="font-size:28px;font-weight:700;margin-top:6px"><span class="red">{_shock:.2f} pts</span> common shock</div>'
         f'<div class="body" style="font-size:14px;margin-top:4px">Residual SD <b>{_sd:.2f}</b> separates policy from pathogen · 6-peer k-NN match.</div>'
-        f'<svg viewBox="0 0 540 150" style="width:100%;height:150px;margin-top:14px">'
-        '<line x1="20" y1="83" x2="520" y2="83" stroke="#9a5b00" stroke-width="1.5" stroke-dasharray="5 5"/>'
-        '<text x="24" y="75" font-size="11" fill="#9a5b00" font-family="DejaVu Sans Mono">common shock -10.72</text>'
+        f'<svg viewBox="0 0 540 155" style="width:100%;height:155px;margin-top:12px">'
+        '<line id="shk" x1="20" y1="83" x2="520" y2="83" stroke="#9a5b00" stroke-width="2" stroke-dasharray="6 5"/>'
+        '<text x="24" y="74" font-size="11" fill="#9a5b00" font-family="DejaVu Sans Mono">common shock -10.72 pts</text>'
         f'{dots}</svg>'
         '<div style="margin-top:auto;display:flex;gap:10px">'
         '<span class="chip">11/32 behind ED peers</span>'
         '<span class="chip amber">23/32 persistent backlog</span></div>'
         '</div>'
         '<div class="card" id="c2" style="padding:22px;display:flex;flex-direction:column;opacity:0">'
-        '<div class="k">Scikit-learn ML · elective_wait_weeks</div>'
-        f'<div style="font-size:28px;font-weight:700;margin-top:6px">HistGradientBoosting <span class="teal">R² {_r2_hgb:.3f}</span></div>'
-        '<div class="body" style="font-size:14px;margin-top:4px">Held-out 20% test (n=1,188) + 5-fold OOF CV (R² 0.814).</div>'
-        '<div style="margin-top:18px;display:flex;flex-direction:column;gap:14px">'
-        f'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Naive mean baseline</span><span class="mono dim">R² {_r2_nv:+.3f}</span></div>'
-        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:5px;overflow:hidden"><div id="b0" style="height:100%;width:2%;background:#9a5b00"></div></div></div>'
+        '<div style="display:flex;justify-content:space-between;align-items:center">'
+        '<span class="k">Scikit-learn ML · elective_wait_weeks</span>'
+        '<span class="chip" id="r2pill">R² 0.805</span></div>'
+        '<div style="font-size:26px;font-weight:700;margin-top:6px">HistGradientBoosting <span class="teal" id="r2num">R² 0.000</span></div>'
+        '<div class="body" style="font-size:13.5px;margin-top:4px">Held-out 20% test (n=1,188) + 5-fold OOF CV (R² 0.814).</div>'
+        '<div style="margin-top:16px;display:flex;flex-direction:column;gap:12px">'
+        f'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Naive mean</span><span class="mono dim">R² {_r2_nv:+.3f}</span></div>'
+        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:4px;overflow:hidden"><div id="b0" style="height:100%;width:2%;background:#9a5b00"></div></div></div>'
         f'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span>Linear regression</span><span class="mono">R² {_r2_lin:.3f}</span></div>'
-        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:5px;overflow:hidden"><div id="b1" style="height:100%;width:0%;background:#5f5a50"></div></div></div>'
-        f'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span class="teal">HistGradientBoosting (chosen)</span><span class="mono teal">R² {_r2_hgb:.3f}</span></div>'
-        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:5px;overflow:hidden"><div id="b2" style="height:100%;width:0%;background:#0f766e"></div></div></div>'
+        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:4px;overflow:hidden"><div id="b1" style="height:100%;width:0%;background:#5f5a50"></div></div></div>'
+        f'<div><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700"><span class="teal">HistGradientBoosting</span><span class="mono teal">R² {_r2_hgb:.3f}</span></div>'
+        '<div style="height:12px;background:#efeadd;border-radius:6px;margin-top:4px;overflow:hidden"><div id="b2" style="height:100%;width:0%;background:#0f766e"></div></div></div>'
         '</div>'
-        '<div class="body" style="font-size:13px;margin-top:auto">Top drivers: excess mortality, spend/capita, ED 4-hr compliance, beds/1k.</div>'
+        '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:auto" id="drv">'
+        '<span class="chip amber">Excess mortality</span>'
+        '<span class="chip">Spend/capita</span>'
+        '<span class="chip">ED 4-hr</span>'
+        '<span class="chip">Beds/1k</span></div>'
         '</div></div></div>'
-        '<div class="footbar"><span>World Bank + WHO structural covariates</span><span>Honest holdout evaluation</span></div>',
-        glow(820, 40, 520, 420, "rgba(15,118,110,.12)")
+        '<div class="footbar"><span>World Bank + WHO structural covariates</span><span>Honest holdout + permutation drivers</span></div>',
+        glow(820, 40, 520, 420, "rgba(15,118,110,.13)")
     )
     js = f"""
+const DUR={dur:.3f};
 function render(t){{
-  fade($('#eb'),t,0.0,0.4);
-  rise($('#hd'),t,0.15,0.6,18);
-  rise($('#c1'),t,0.4,0.7,20);
-  rise($('#c2'),t,1.2,0.7,20);
-  document.querySelectorAll('.sd').forEach((d,i)=>{{ d.style.opacity=P(t,0.8+i*0.06,0.35); }});
-  $('#b1').style.width=(P(t,2.5,1.2)*{_r2_lin*100:.1f})+'%';
-  $('#b2').style.width=(P(t,3.0,1.4)*{_r2_hgb*100:.1f})+'%';
+  $('#cam').style.transform = 'scale(' + (1.0 + 0.045*(t/DUR)).toFixed(4) + ')';
+  fade($('#eb'),t,0.0,0.35);
+  rise($('#hd'),t,0.1,0.5,20);
+  spring($('#c1'),t,0.35,0.6,22);
+  dash($('#shk'),t,0.7,1.4);
+  document.querySelectorAll('.sd').forEach((d,i)=>{{
+    const p = P(t, 0.9+i*0.07, 0.4, bk);
+    d.style.opacity = c((t-(0.9+i*0.07))/0.2);
+    d.setAttribute('r', (6.5 * p).toFixed(2));
+  }});
+  spring($('#c2'),t,2.2,0.65,24);
+  cnt($('#r2num'),t,3.4,2.0,0,{_r2_hgb},v=>'R² '+v.toFixed(3));
+  $('#b1').style.width=(P(t,3.0,1.4)*{_r2_lin*100:.1f})+'%';
+  $('#b2').style.width=(P(t,3.4,1.8)*{_r2_hgb*100:.1f})+'%';
+  spring($('#drv'),t,5.6,0.6,14);
 }}
 """
     return page(body, js)
@@ -325,42 +375,61 @@ def sc_story_impact(dur: float) -> str:
     dots = []
     for i, r in enumerate(RADAR.itertuples()):
         col = "#b3261e" if r.full else ("#0f766e" if r.idle else "#c9c2b1")
-        dots.append(f'<i class="rd" style="display:block;width:100%;aspect-ratio:1;border-radius:3px;background:{col};opacity:0"></i>')
+        dots.append(f'<i class="rd" style="display:block;width:100%;aspect-ratio:1;border-radius:3px;background:{col};opacity:0;transform:scale(0.4)"></i>')
     body = shell(
         '<div class="pad">'
         f'<div class="eyebrow" id="eb">{MED_CROSS}<span>03 · GLOBAL CAPACITY, CLINICIANS &amp; WASTE</span></div>'
-        '<div class="h2" id="hd" style="margin-top:10px;opacity:0">Close a <span class="amber">$632.5bn</span> waste with <span class="teal">0.108%</span> of it.</div>'
-        '<div style="display:grid;grid-template-columns:1.1fr 1fr;gap:22px;margin-top:18px;height:470px">'
+        '<div class="h2" id="hd" style="margin-top:8px;opacity:0">Close a <span class="amber">$632.5bn</span> waste with <span class="teal">0.108%</span> of it.</div>'
+        '<div style="display:grid;grid-template-columns:1.12fr 1fr;gap:22px;margin-top:16px;height:476px">'
         '<div class="card" id="c1" style="padding:22px;display:flex;flex-direction:column;opacity:0">'
         '<div class="k">212 health regions · 0 countries hold both</div>'
-        '<div style="display:flex;gap:14px;margin:12px 0 16px">'
-        f'<div style="flex:1"><div class="mono red" style="font-size:36px;font-weight:700">{_crit}</div><div class="body" style="font-size:12.5px">Critical</div></div>'
-        f'<div style="flex:1"><div class="mono teal" style="font-size:36px;font-weight:700">{_idle}</div><div class="body" style="font-size:12.5px">Idle</div></div>'
-        '<div style="flex:1"><div class="mono amber" style="font-size:36px;font-weight:700">24</div><div class="body" style="font-size:12.5px">Bed pairings</div></div>'
-        f'<div style="flex:1"><div class="mono ok" style="font-size:36px;font-weight:700">{DOCT["shifts_assigned"]}</div><div class="body" style="font-size:12.5px">Shifts filled</div></div>'
+        '<div style="display:flex;gap:14px;margin:10px 0 14px">'
+        '<div style="flex:1"><div class="mono red" id="n_cr" style="font-size:36px;font-weight:700">0</div><div class="body" style="font-size:12.5px">Critical</div></div>'
+        '<div style="flex:1"><div class="mono teal" id="n_id" style="font-size:36px;font-weight:700">0</div><div class="body" style="font-size:12.5px">Idle</div></div>'
+        '<div style="flex:1"><div class="mono amber" id="n_pr" style="font-size:36px;font-weight:700">0</div><div class="body" style="font-size:12.5px">Bed pairings</div></div>'
+        '<div style="flex:1"><div class="mono ok" id="n_sh" style="font-size:36px;font-weight:700">0</div><div class="body" style="font-size:12.5px">Shifts filled</div></div>'
         '</div>'
-        f'<div style="display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:6px">{"".join(dots)}</div>'
+        f'<div style="display:grid;grid-template-columns:repeat(26,1fr);gap:4px;margin-top:4px">{"".join(dots)}</div>'
         '<div class="body" style="font-size:13px;margin-top:auto">5 domestic + 19 cross-border bed routes · 10/10 clinician surge requests filled.</div>'
         '</div>'
         '<div style="display:flex;flex-direction:column;gap:14px">'
-        '<div class="card" id="k1" style="padding:20px;opacity:0"><div class="k">Procurement to close all gaps</div>'
-        '<div class="mono teal" id="p1" style="font-size:44px;font-weight:700;margin-top:6px">$0</div>'
-        '<div class="body" style="font-size:14px;margin-top:4px">Just <b>0.108%</b> of annual avoidable care waste.</div></div>'
-        '<div class="card" id="k2" style="padding:20px;opacity:0"><div class="k">Annual avoidable waste (modelled)</div>'
-        '<div class="mono amber" style="font-size:44px;font-weight:700;margin-top:6px">$632.5bn</div>'
-        f'<div class="body" style="font-size:14px;margin-top:4px">{_bed/1e6:,.1f}M bed-days · <b>{_co2lo/1e6:,.1f}–{_co2hi/1e6:,.1f} Mt CO₂e/yr</b> (NHS SDU).</div></div>'
+        '<div class="card" id="k1" style="padding:18px 20px;opacity:0">'
+        '<div class="k">Procurement to close all gaps</div>'
+        '<div class="mono teal" id="p1" style="font-size:42px;font-weight:700;margin-top:4px">$0</div>'
+        '<div style="height:10px;background:#efeadd;border-radius:6px;margin-top:10px;overflow:hidden">'
+        '<div id="sliv" style="height:100%;width:0%;background:linear-gradient(90deg,#0f766e,#1f7a4d)"></div></div>'
+        '<div class="body" style="font-size:13.5px;margin-top:6px">Just <b>0.108%</b> of annual avoidable care waste (×1000 scale bar).</div></div>'
+        '<div class="card" id="k2" style="padding:18px 20px;flex:1;display:flex;flex-direction:column;justify-content:space-between;opacity:0">'
+        '<div class="k">Annual avoidable waste &amp; carbon (modelled)</div>'
+        '<div class="mono amber" style="font-size:42px;font-weight:700">$632.5bn</div>'
+        '<div style="height:10px;background:#efeadd;border-radius:6px;overflow:hidden;position:relative">'
+        '<div id="co2b" style="height:100%;width:0%;background:linear-gradient(90deg,#0f766e,#9a5b00)"></div></div>'
+        f'<div class="body" style="font-size:13.5px">{_bed/1e6:,.1f}M bed-days · <b>{_co2lo/1e6:,.1f}–{_co2hi/1e6:,.1f} Mt CO₂e/yr</b> (NHS SDU).</div></div>'
         '</div></div></div>'
         '<div class="footbar"><span>Modelled coordination recommendation, not an order</span><span>NHS SDU 37.9 / 89.5 kgCO₂e</span></div>',
-        glow(700, 380, 560, 400, "rgba(154,91,0,.10)")
+        glow(700, 380, 560, 400, "rgba(154,91,0,.11)")
     )
     js = f"""
+const DUR={dur:.3f};
 function render(t){{
-  fade($('#eb'),t,0.0,0.4);
-  rise($('#hd'),t,0.15,0.6,18);
-  rise($('#c1'),t,0.4,0.7,20);
-  pop($('#k1'),t,1.5,0.6); pop($('#k2'),t,2.3,0.6);
-  cnt($('#p1'),t,1.6,2.2,0,{_proc/1e6:.1f},v=>'$'+v.toFixed(1)+'m');
-  document.querySelectorAll('.rd').forEach((d,i)=>{{ d.style.opacity=P(t,0.7+i*0.015,0.25); }});
+  $('#cam').style.transform = 'scale(' + (1.0 + 0.045*(t/DUR)).toFixed(4) + ')';
+  fade($('#eb'),t,0.0,0.35);
+  rise($('#hd'),t,0.1,0.5,20);
+  spring($('#c1'),t,0.3,0.6,22);
+  cnt($('#n_cr'),t,0.5,1.6,0,{_crit});
+  cnt($('#n_id'),t,0.7,1.6,0,{_idle});
+  cnt($('#n_pr'),t,2.5,1.4,0,24);
+  cnt($('#n_sh'),t,3.4,1.4,0,{DOCT['shifts_assigned']});
+  document.querySelectorAll('.rd').forEach((d,i)=>{{
+    const q = P(t, 0.5+i*0.016, 0.28, bk);
+    d.style.opacity = c((t-(0.5+i*0.016))/0.15);
+    d.style.transform = 'scale(' + (0.4 + 0.6*q).toFixed(2) + ')';
+  }});
+  spring($('#k1'),t,4.8,0.6,20);
+  cnt($('#p1'),t,5.0,2.2,0,{_proc/1e6:.1f},v=>'$'+v.toFixed(1)+'m');
+  $('#sliv').style.width = (P(t,5.4,2.0)*100).toFixed(1) + '%';
+  spring($('#k2'),t,7.2,0.6,20);
+  $('#co2b').style.width = (P(t,7.8,2.2)*78).toFixed(1) + '%';
 }}
 """
     return page(body, js)
@@ -371,36 +440,48 @@ def sc_story_close(dur: float) -> str:
     body = shell(
         '<div class="pad">'
         f'<div class="eyebrow" id="eb">{MED_CROSS}<span>04 · RE-DERIVABLE, DEPLOYABLE, LIVE</span></div>'
-        '<div style="display:grid;grid-template-columns:1.05fr 1.2fr;gap:24px;margin-top:14px;height:510px;align-items:center">'
+        '<div style="display:grid;grid-template-columns:1.05fr 1.2fr;gap:24px;margin-top:12px;height:510px;align-items:center;perspective:1100px">'
         '<div>'
         '<div class="h1" id="hd" style="font-size:56px;line-height:1.05;opacity:0">MEDINE.<br>'
         '<span class="teal">Catch the waste before it happens.</span></div>'
-        '<div id="chips" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:20px;opacity:0">'
+        '<svg viewBox="0 0 460 32" style="width:100%;height:32px;margin:14px 0">'
+        '<line x1="0" y1="16" x2="460" y2="16" stroke="#dcd6c8" stroke-width="1"/>'
+        '<path id="ecg2" d="M0 16 H140 L152 16 L160 8 L168 24 L176 3 L184 29 L192 12 L200 16 H460" '
+        'fill="none" stroke="#0f766e" stroke-width="2.2" stroke-linecap="round"/></svg>'
+        '<div id="chips" style="display:flex;flex-wrap:wrap;gap:9px;margin-top:8px;opacity:0">'
         '<span class="chip">7 proofs (P1–P6)</span>'
         '<span class="chip">424 facility views</span>'
         '<span class="chip amber">JSON API + CSV orders</span>'
         '<span class="chip">ML R² 0.805</span></div>'
-        '<div class="card" id="cit" style="margin-top:20px;padding:16px 18px;opacity:0">'
+        '<div class="card" id="cit" style="margin-top:18px;padding:16px 18px;opacity:0">'
         '<div class="k">Honest &amp; reproducible</div>'
         '<div class="body" style="font-size:13.5px;margin-top:6px">'
-        'Modelled on the synthetic 10Alytics challenge dataset (2018–2024). '
+        'Modelled on synthetic 10Alytics challenge data (2018–2024). '
         'World Bank, WHO &amp; NHS factors cited in <code>external/SOURCES.md</code>.</div></div>'
         '</div>'
-        f'<div class="shot" id="sh" style="position:relative;height:460px;opacity:0">'
+        f'<div class="shot3d" id="sh" style="height:460px;opacity:0">'
         f'<div class="bar"><i></i><i></i><i></i><span>app.html · Facility Portal · 212 × 2 views</span></div>'
-        f'<img src="file://{ASSETS}/facility_top.png" style="height:calc(100% - 28px);object-fit:cover;object-position:top left"></div>'
+        f'<div class="vp"><img id="im2" src="file://{ASSETS}/facility_top.png"><div class="scan" id="sc2"></div></div></div>'
         '</div></div>'
         '<div class="footbar"><span>github.com/CARLEELTECH0/10alytics-health</span><span>carleeltech0.github.io/10alytics-health</span></div>',
-        glow(740, -100, 560, 440, "rgba(15,118,110,.12)")
+        glow(740, -100, 560, 440, "rgba(15,118,110,.14)")
     )
-    js = """
-function render(t){
-  fade($('#eb'),t,0.0,0.4);
-  rise($('#hd'),t,0.15,0.7,20);
-  rise($('#chips'),t,1.2,0.6,14);
-  rise($('#cit'),t,2.0,0.7,14);
-  rise($('#sh'),t,0.7,0.9,24);
-}
+    js = f"""
+const DUR={dur:.3f};
+function render(t){{
+  $('#cam').style.transform = 'scale(' + (1.0 + 0.04*(t/DUR)).toFixed(4) + ')';
+  fade($('#eb'),t,0.0,0.35);
+  rise($('#hd'),t,0.15,0.65,22);
+  dash($('#ecg2'),t,1.2,2.4);
+  spring($('#chips'),t,2.0,0.6,16);
+  spring($('#cit'),t,4.5,0.65,16);
+  fade($('#sh'),t,0.5,0.7);
+  const ry = 5.0 - 4.5*eio(c(t/DUR));
+  $('#sh').style.transform = 'rotateY('+ry.toFixed(2)+'deg) rotateX(1.0deg)';
+  const sc = 1.12 - 0.05*(t/DUR), panY = -5 - 48*eio(c((t-1.5)/9.0));
+  $('#im2').style.transform = 'scale('+sc.toFixed(3)+') translateY('+panY.toFixed(1)+'px)';
+  $('#sc2').style.top = (40 + 340 * ((t*0.35)%1)).toFixed(0) + 'px';
+}}
 """
     return page(body, js)
 
