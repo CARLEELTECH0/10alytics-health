@@ -112,6 +112,15 @@
       "duration_ms": 16392
     },
     {
+      "id": "app_pharmacy",
+      "surface": "app",
+      "slide": null,
+      "page": "Pharmacy",
+      "scroll": 0.0,
+      "audio": "video/audio/scene_app_pharmacy.mp3",
+      "duration_ms": 32472
+    },
+    {
       "id": "close",
       "surface": "slide",
       "slide": 11,
@@ -121,5 +130,5 @@
       "duration_ms": 16176
     }
   ],
-  "total_ms": 273480
+  "total_ms": 305952
 }

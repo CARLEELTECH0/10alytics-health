@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 60" width="300" height="60" role="img" aria-label="MEDINE — Predictive Healthcare Liquidity &amp; Dispatch">
+  <defs>
+    <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3ee0c4"/><stop offset="1" stop-color="#6ff0d9"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(0,8)">
+    <rect x="1.5" y="1.5" width="41" height="41" rx="12" fill="#0a0f16"
+          stroke="rgba(62,224,196,.45)" stroke-width="1.4"/>
+    <circle cx="22" cy="22" r="15.5" fill="none" stroke="rgba(62,224,196,.22)"
+            stroke-dasharray="2 6" stroke-width="1.2"/>
+    <path d="M22 11.5v21M11.5 22h21" stroke="url(#lg)" stroke-width="4.4" stroke-linecap="round"/>
+    <circle cx="33.5" cy="10.5" r="3.1" fill="#f5b754"/>
+  </g>
+  <text x="56" y="34" font-family="Liberation Sans, Arial, Helvetica, sans-serif"
+        font-size="25" font-weight="700" letter-spacing="1.4" fill="#f2f6fb">MEDINE</text>
+  <text x="57" y="48" font-family="DejaVu Sans Mono, monospace" font-size="7.2"
+        letter-spacing="2.1" fill="#8b97a8">LIQUIDITY &amp; DISPATCH</text>
+</svg>

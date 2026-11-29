@@ -85,6 +85,12 @@
       "text": "And this is the prescription. Move the budget, and the plan re-optimises. Nurses, beds, discharge pathways, ranked by marginal return. A descriptive dashboard stops at the chart. This gives the board a costed, line-by-line plan."
     },
     {
+      "id": "app_pharmacy",
+      "surface": "app",
+      "page": "Pharmacy",
+      "text": "Medicine does not only waste in the ward. Most dispensable stock sits on a community pharmacy shelf, in a rural region a hospital dashboard never sees. So MEDINE treats every pharmacy as a node: a hundred and six hospital pharmacies, a hundred and six community ones, sixteen medicines, nine hundred and sixty-seven batches. Same engine, same routing rules. And when a batch has days left and the clinic is two hours away by road, the last mile goes by drone. The engine prices the alternative, and only flies when flying beats the write-off."
+    },
+    {
       "id": "close",
       "surface": "slide",
       "slide": 11,
