@@ -208,19 +208,32 @@ def kpi(label: str, value: str, foot: str, tone: str = "") -> str:
             f'<p class="kpi-foot">{foot}</p></div>')
 
 
+def transport_mode(days: int, qty: int, same_country: bool) -> tuple[str, str]:
+    """Return (label, css_class) for how a batch is delivered."""
+    if days <= 9 or (days <= 14 and qty <= 500):
+        return ("Drone", "mode-drone")
+    if not same_country or qty >= 800:
+        return ("Dispatch van", "mode-van")
+    return ("Courier bike", "mode-bike")
+
+
 def order_rows(rows) -> str:
     out = []
     for r in rows:
         d = r["days"]
         chip = ("hot" if d <= 14 else "warm" if d <= 30 else "")
+        mode_lbl, mode_cls = transport_mode(d, r["qty"], r["from_country"] == r["to_country"])
         out.append(
-            f'<tr><td><b>{r["item"]}</b><span class="sub">{r["batch"]}</span></td>'
+            f'<tr data-live-bt="{r["batch"]}"><td><b>{r["item"]}</b><span class="sub">{r["batch"]}</span></td>'
             f'<td>{r["from_region"]}<span class="sub">{r["from_country"]}</span></td>'
             f'<td class="arrow" aria-label="to">→</td>'
             f'<td>{r["to_region"]}<span class="sub">{r["to_country"]}</span></td>'
             f'<td class="num">{r["qty"]:,} <span class="unit">{r["unit"]}</span></td>'
+            f'<td><span class="chip {mode_cls}">{mode_lbl}</span></td>'
             f'<td><span class="chip {chip}">{d} d</span></td>'
-            f'<td class="num">{usd(r["value"])}</td></tr>')
+            f'<td class="num">{usd(r["value"])}</td>'
+            f'<td class="num"><button class="mini" type="button" data-live-dispatch="{r["batch"]}" '
+            f'data-item="{r["item"]}" data-mode="{mode_lbl}">Dispatch</button></td></tr>')
     return "".join(out)
 
 
@@ -469,9 +482,16 @@ button:disabled{opacity:.5;cursor:not-allowed;filter:none}
   margin-bottom:var(--s5);font-size:14px;color:var(--text)}
 .summary-banner b{color:var(--accent)}
 .act-toast{display:none;align-items:center;justify-content:space-between;gap:var(--s3);
-  background:#ecfdf5;border:1px solid rgba(5,150,105,.35);border-radius:var(--r-md);
-  padding:var(--s3) var(--s4);margin-bottom:var(--s4);font-size:13.5px;color:var(--text)}
+  position:fixed;bottom:20px;right:20px;z-index:999;max-width:440px;
+  background:#ecfdf5;border:1px solid rgba(5,150,105,.45);border-radius:var(--r-md);
+  box-shadow:0 16px 36px rgba(15,23,42,.18);
+  padding:var(--s3) var(--s4);font-size:13.5px;color:var(--text)}
 .act-toast.show{display:flex}
+.mode-drone{background:#fef3c7;color:#92400e;border-color:#f59e0b}
+.mode-van{background:#e0f2fe;color:#075985;border-color:#7dd3fc}
+.mode-bike{background:#dcfce7;color:#166534;border-color:#86efac}
+.gap-match{margin-top:var(--s3);padding:10px 12px;border-radius:var(--r-sm);
+  background:#ecfdf5;border:1px solid rgba(5,150,105,.35);font-size:13px;color:var(--text)}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s4)}
 .list-block{list-style:none;margin:0;padding:0}
 
@@ -818,19 +838,53 @@ function fillRegions(){
       (r.ch==='community'?'Community pharmacy · ':'Hospital pharmacy · ')+r.n, r.n)));
 }
 
+function txMode(days,qty,sameCountry){
+  if(days<=9||(days<=14&&qty<=500)) return {lbl:'Drone',cls:'mode-drone'};
+  if(!sameCountry||qty>=800) return {lbl:'Dispatch van',cls:'mode-van'};
+  return {lbl:'Courier bike',cls:'mode-bike'};
+}
+
+const STATE_KEY='medine_actions_v1';
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(STATE_KEY)||'{}'); }catch(_){ return {}; }
+}
+const APP_STATE=Object.assign({dispatched:{},accepted:{},gap:{}}, loadState());
+function saveState(){
+  try{ localStorage.setItem(STATE_KEY, JSON.stringify(APP_STATE)); }catch(_){}
+  const n=Object.keys(APP_STATE.dispatched).length+Object.keys(APP_STATE.accepted).length+Object.keys(APP_STATE.gap).length;
+  const el=$('#act-count'); if(el) el.innerHTML='actions <b>'+n+'</b>';
+}
+let lastUndo=null, toastTimer=null;
+function showToast(html, undoFn){
+  const box=$('#fact'), log=$('#fact-msg'), undo=$('#fact-undo');
+  if(log) log.innerHTML=html;
+  if(box) box.classList.add('show');
+  lastUndo=undoFn||null;
+  if(undo){ undo.style.display=undoFn?'inline-flex':'none'; }
+  if(toastTimer) clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>{ if(box) box.classList.remove('show'); }, 6500);
+}
+
 function renderFacility(name){
   if(!fout) return;
   if(FAC_ERROR){ fout.innerHTML=errorState('Facility data failed to load.'); wireRetry(); return; }
   const r=REG[name];
   if(!r){ fout.innerHTML=errorState('No facility named "'+name+'".'); wireRetry(); return; }
 
-  const st=(FAC.stock[name]||[]).slice();
+  const baseInb=(FAC.orders||[]).filter(o=>o.to===name).sort((a,b)=>a.d-b.d);
+  const baseOut=(FAC.orders||[]).filter(o=>o.fr===name).sort((a,b)=>a.d-b.d);
+  const acceptedInb=baseInb.filter(o=>APP_STATE.accepted[o.bt]);
+  const st=[
+    ...acceptedInb.map(o=>[o.it,o.u,o.q,o.d,o.v,o.bt+' · Received']),
+    ...(FAC.stock[name]||[]).slice()
+  ];
+  const activeOut=baseOut.filter(o=>!APP_STATE.dispatched[o.bt]);
+  const activeInb=baseInb.filter(o=>!APP_STATE.accepted[o.bt]);
+
   const soon=st.filter(b=>b[3]>0&&b[3]<=45);
   const exp=st.filter(b=>b[3]<=0).length;
   const val=st.reduce((s,b)=>s+b[4],0), sval=soon.reduce((s,b)=>s+b[4],0);
   const units=st.reduce((s,b)=>s+b[2],0);
-  const inb=(FAC.orders||[]).filter(o=>o.to===name).sort((a,b)=>a.d-b.d);
-  const out=(FAC.orders||[]).filter(o=>o.fr===name).sort((a,b)=>a.d-b.d);
   const ch=r.ch==='community'?'Community pharmacy':'Hospital pharmacy';
 
   const kpis='<div class="kpis">'+
@@ -839,42 +893,53 @@ function renderFacility(name){
     K('Expiring ≤ 45 days', esc(ng(soon.length)),
       usd(sval)+' exposed'+(exp?' · '+esc(ng(exp))+' already expired':''),
       soon.length||exp?'warn':'')+
-    K('Transfers', out.length+' out · '+inb.length+' in',
-      out.length?'action list below':'nothing queued')+'</div>';
+    K('Transfers', activeOut.length+' out · '+activeInb.length+' in',
+      activeOut.length||activeInb.length?'action list below':'nothing queued')+'</div>';
 
   const famRows=Object.entries(r.fam).map(([k,v])=>
     '<div class="mrow"><span class="cap">'+esc(k)+
     '</span><span class="mv">'+esc(v)+'</span></div>').join('');
 
-  const outRows=out.map(o=>
-    '<tr id="out-'+esc(o.bt)+'"><td><b>'+esc(o.it)+'</b><span class="sub">'+esc(o.bt)+'</span></td>'+
+  const outRows=baseOut.map(o=>{
+    const done=!!APP_STATE.dispatched[o.bt];
+    const m=txMode(o.d,o.q,o.fc===o.tc);
+    return '<tr id="out-'+esc(o.bt)+'" class="'+(done?'done':'')+'"><td><b>'+esc(o.it)+'</b><span class="sub">'+esc(o.bt)+'</span></td>'+
     '<td>'+esc(o.to)+'<span class="sub">'+esc(o.tc)+'</span></td>'+
     '<td class="num">'+ng(o.q)+' <span class="unit">'+esc(o.u)+'</span></td>'+
+    '<td><span class="chip '+m.cls+'">'+m.lbl+'</span></td>'+
     '<td><span class="chip '+chipf(o.d)+'">'+chipl(o.d)+'</span></td>'+
     '<td class="num">'+usd(o.v)+'</td>'+
     '<td class="num"><button class="mini" type="button" data-dispatch="'+esc(o.bt)+
-    '" data-item="'+esc(o.it)+'">Mark dispatched</button></td></tr>').join('')||
-    '<tr><td colspan="6"><div class="empty">Nothing to send out — this facility holds no '+
+    '" data-item="'+esc(o.it)+'" data-mode="'+m.lbl+'"'+(done?' disabled':'')+'>'+(done?'Dispatched ✓':'Mark dispatched')+'</button></td></tr>';
+  }).join('')||
+    '<tr><td colspan="7"><div class="empty">Nothing to send out — this facility holds no '+
     'expiring stock another region needs.</div></td></tr>';
 
-  const inRows=inb.map(o=>
-    '<tr id="in-'+esc(o.bt)+'"><td><b>'+esc(o.it)+'</b><span class="sub">'+esc(o.bt)+'</span></td>'+
+  const inRows=baseInb.map(o=>{
+    const done=!!APP_STATE.accepted[o.bt];
+    const m=txMode(o.d,o.q,o.fc===o.tc);
+    return '<tr id="in-'+esc(o.bt)+'" class="'+(done?'done':'')+'"><td><b>'+esc(o.it)+'</b><span class="sub">'+esc(o.bt)+'</span></td>'+
     '<td>'+esc(o.fr)+'<span class="sub">'+esc(o.fc)+'</span></td>'+
     '<td class="num">'+ng(o.q)+' <span class="unit">'+esc(o.u)+'</span></td>'+
+    '<td><span class="chip '+m.cls+'">'+m.lbl+'</span></td>'+
     '<td><span class="chip '+chipf(o.d)+'">'+chipl(o.d)+'</span></td>'+
     '<td class="num">'+usd(o.v)+'</td>'+
     '<td class="num"><button class="mini" type="button" data-accept="'+esc(o.bt)+
-    '" data-item="'+esc(o.it)+'">Accept</button></td></tr>').join('')||
-    '<tr><td colspan="6"><div class="empty">Nothing inbound — this facility is not a '+
+    '" data-item="'+esc(o.it)+'" data-mode="'+m.lbl+'"'+(done?' disabled':'')+'>'+(done?'Accepted ✓':'Accept')+'</button></td></tr>';
+  }).join('')||
+    '<tr><td colspan="7"><div class="empty">Nothing inbound — this facility is not a '+
     'destination on the current plan.</div></td></tr>';
 
-  const stRows=st.map(b=>
-    '<tr><td><b>'+esc(b[0])+'</b><span class="sub">'+esc(b[5])+'</span></td>'+
+  const stRows=st.map(b=>{
+    const isNew=String(b[5]||'').includes('Received');
+    return '<tr><td><b>'+esc(b[0])+'</b><span class="sub">'+esc(b[5])+'</span></td>'+
     '<td class="num">'+ng(b[2])+' <span class="unit">'+esc(b[1])+'</span></td>'+
-    '<td><span class="chip '+chipf(b[3])+'">'+chipl(b[3])+'</span></td>'+
-    '<td class="num">'+usd(b[4])+'</td></tr>').join('')||
+    '<td>'+(isNew?'<span class="chip ok">Received</span> ':'')+'<span class="chip '+chipf(b[3])+'">'+chipl(b[3])+'</span></td>'+
+    '<td class="num">'+usd(b[4])+'</td></tr>';
+  }).join('')||
     '<tr><td colspan="4"><div class="empty">No batches tracked at this node.</div></td></tr>';
 
+  const gapInfo=APP_STATE.gap[name];
   const capCard='<div class="card"><h3>My capacity &amp; need</h3>'+
     '<p class="hint">Where this facility sits on the network, and what it is short of.</p>'+
     '<div class="mlist">'+
@@ -892,8 +957,9 @@ function renderFacility(name){
     '<div class="mrow"><span>Vacancy · burnout</span><span class="mv">'+esc(r.vac)+'% · '+esc(r.bur)+'</span></div>'+
     '</div>'+
     '<p class="klabel">Clinical load</p>'+'<div class="mlist">'+famRows+'</div>'+
-    '<button class="btn-secondary mt4" type="button" id="freq">'+
-    'Request supply for this gap</button>'+
+    (gapInfo?'<div class="gap-match"><b>Supply matched:</b> '+esc(gapInfo.focus)+' requested · paired with <b>'+esc(gapInfo.donor)+'</b> via <span class="chip '+esc(gapInfo.modeCls)+'">'+esc(gapInfo.mode)+'</span></div>':'')+
+    '<button class="btn-secondary mt4" type="button" id="freq"'+(gapInfo?' disabled':'')+'>'+
+    (gapInfo?'Supply matched ✓':'Request supply for this gap')+'</button>'+
     '</div>';
 
   const outTable='<div class="card"><h3>Outgoing transfers — from me</h3>'+
@@ -901,7 +967,7 @@ function renderFacility(name){
     'dispatched to clear the queue.</p>'+
     '<div class="table-wrap"><table><caption>Outgoing transfers from '+esc(name)+'</caption>'+
     '<thead><tr><th scope="col">medicine</th><th scope="col">send to</th>'+
-    '<th scope="col" class="num">units</th><th scope="col">shelf life</th>'+
+    '<th scope="col" class="num">units</th><th scope="col">transport</th><th scope="col">shelf life</th>'+
     '<th scope="col" class="num">value</th><th scope="col"><span class="sub">action</span></th></tr></thead>'+
     '<tbody>'+outRows+'</tbody></table></div></div>';
 
@@ -909,7 +975,7 @@ function renderFacility(name){
     '<p class="hint">What the engine has routed here, because this is where it is needed.</p>'+
     '<div class="table-wrap"><table><caption>Incoming transfers to '+esc(name)+'</caption>'+
     '<thead><tr><th scope="col">medicine</th><th scope="col">from</th>'+
-    '<th scope="col" class="num">units</th><th scope="col">shelf life</th>'+
+    '<th scope="col" class="num">units</th><th scope="col">transport</th><th scope="col">shelf life</th>'+
     '<th scope="col" class="num">value</th><th scope="col"><span class="sub">action</span></th></tr></thead>'+
     '<tbody>'+inRows+'</tbody></table></div></div>';
 
@@ -920,9 +986,9 @@ function renderFacility(name){
     '<th scope="col">shelf life</th><th scope="col" class="num">value</th></tr></thead>'+
     '<tbody>'+stRows+'</tbody></table></div></div>';
 
-  const statusSummary = (out.length || inb.length)
-    ? `<b>Action summary:</b> ${out.length} outgoing batch${out.length===1?'':'es'} ready to dispatch, ${inb.length} incoming matched, ICU at ${r.icu}%.`
-    : `<b>Status:</b> No urgent expiring stock to ship out. ${inb.length} incoming transfer${inb.length===1?'':'s'} queued; ICU at ${r.icu}%.`;
+  const statusSummary = (activeOut.length || activeInb.length)
+    ? `<b>Action summary:</b> ${activeOut.length} outgoing batch${activeOut.length===1?'':'es'} ready to dispatch, ${activeInb.length} incoming matched, ICU at ${r.icu}%.`
+    : `<b>Status:</b> No urgent expiring stock to ship out. ${activeInb.length} incoming transfer${activeInb.length===1?'':'s'} queued; ICU at ${r.icu}%.`;
 
   fout.innerHTML=
     '<div class="fhead"><div class="fhead-main"><p class="eyebrow">'+esc(r.i)+' · '+esc(r.a)+'</p>'+
@@ -930,14 +996,12 @@ function renderFacility(name){
     '<span class="fbadge '+esc(r.ch)+'">'+ch+'</span>'+
     '<span class="fbadge">'+esc(r.b)+' · '+esc(r.c)+'</span></div>'+
     '<div class="summary-banner"><span>'+statusSummary+'</span>'+
-    (out.length?'<span class="chip hot">'+out.length+' urgent dispatch</span>':'<span class="chip ok">Shelf stable</span>')+'</div>'+
+    (activeOut.length?'<span class="chip hot">'+activeOut.length+' urgent dispatch</span>':'<span class="chip ok">Shelf stable</span>')+'</div>'+
     kpis+
-    '<div class="act-toast" id="fact" role="status" aria-live="polite" aria-atomic="true"><span id="fact-msg"></span>'+
-    '<button class="mini" type="button" id="fact-undo" style="display:none">Undo</button></div>'+
     '<div class="grid2">'+outTable+capCard+'</div>'+
     '<div class="grid2 section">'+stockTable+inTable+'</div>'+
     '<p class="note">Modelled from the synthetic 10Alytics challenge dataset · figures '+
-    'match the network board exactly · actions are simulated locally in this browser.</p>';
+    'match the network board exactly · actions persist locally in this browser.</p>';
 
   wireActions();
   countUp(fout);
@@ -945,49 +1009,57 @@ function renderFacility(name){
 
 function wireRetry(){const b=$('#fretry'); if(b)b.addEventListener('click',()=>renderFacility(frSel?frSel.value:''));}
 
-let actionCount=0, lastUndo=null;
-function bumpActions(delta){
-  actionCount=Math.max(0,actionCount+delta);
-  const el=$('#act-count');
-  if(el) el.innerHTML='actions <b>'+actionCount+'</b>';
-}
-
 function wireActions(){
-  const box=$('#fact'), log=$('#fact-msg'), undo=$('#fact-undo');
-  const say=(t,fn)=>{
-    if(log)log.innerHTML=t;
-    if(box)box.classList.add('show');
-    lastUndo=fn||null;
-    if(undo){ undo.style.display=fn?'inline-flex':'none'; }
-  };
-  if(undo) undo.addEventListener('click',()=>{
-    if(lastUndo){ lastUndo(); lastUndo=null; undo.style.display='none';
-      if(log) log.innerHTML='<b>Reverted</b> — last action undone.'; }
-  });
   document.querySelectorAll('[data-dispatch]').forEach(b=>b.addEventListener('click',()=>{
-    const tr=b.closest('tr'); if(tr)tr.classList.add('done'); b.disabled=true;
-    bumpActions(1);
-    say('<b>Dispatched</b> — '+esc(b.dataset.item)+' ('+esc(b.dataset.dispatch)+') queued for '+
-        esc(REG[frSel.value].n)+'. Stock freed from this shelf.',
-        ()=>{ if(tr)tr.classList.remove('done'); b.disabled=false; bumpActions(-1); });
+    const bt=b.dataset.dispatch, it=b.dataset.item, mode=b.dataset.mode||'Dispatch van';
+    APP_STATE.dispatched[bt]={item:it,mode:mode,ts:Date.now()};
+    saveState();
+    renderFacility(frSel.value);
+    syncLiveButtons();
+    showToast('<b>Dispatched via '+esc(mode)+'</b> — '+esc(it)+' ('+esc(bt)+') is now in transit.',
+      ()=>{ delete APP_STATE.dispatched[bt]; saveState(); renderFacility(frSel.value); syncLiveButtons(); });
   }));
   document.querySelectorAll('[data-accept]').forEach(b=>b.addEventListener('click',()=>{
-    const tr=b.closest('tr'); if(tr)tr.classList.add('done'); b.disabled=true;
-    bumpActions(1);
-    say('<b>Accepted</b> — '+esc(b.dataset.item)+' ('+esc(b.dataset.accept)+') added to '+
-        esc(REG[frSel.value].n)+'. Batch is now on this shelf, not in transit.',
-        ()=>{ if(tr)tr.classList.remove('done'); b.disabled=false; bumpActions(-1); });
+    const bt=b.dataset.accept, it=b.dataset.item, mode=b.dataset.mode||'Dispatch van';
+    APP_STATE.accepted[bt]={item:it,mode:mode,ts:Date.now()};
+    saveState();
+    renderFacility(frSel.value);
+    showToast('<b>Accepted</b> — '+esc(it)+' ('+esc(bt)+', '+esc(mode)+') added to shelf stock.',
+      ()=>{ delete APP_STATE.accepted[bt]; saveState(); renderFacility(frSel.value); });
   }));
   const rq=$('#freq');
   if(rq) rq.addEventListener('click',()=>{
-    rq.disabled=true;
-    bumpActions(1);
-    const r=REG[frSel.value];
+    const name=frSel.value, r=REG[name];
     const worst=Object.entries(r.fam).sort((a,b)=>b[1]-a[1])[0];
-    say('<b>Request logged</b> — '+esc(r.n)+' is short on '+esc(worst[0])+
-        ' capacity; routed to the allocation queue.',
-        ()=>{ rq.disabled=false; bumpActions(-1); });
+    const donorObj=Object.values(REG).find(x=>x.n!==r.n && x.c===r.c && x.free>0) || Object.values(REG).find(x=>x.n!==r.n && x.free>0) || r;
+    const sameC=donorObj.c===r.c;
+    const mode=sameC?'Courier bike':'Dispatch van', modeCls=sameC?'mode-bike':'mode-van';
+    APP_STATE.gap[name]={focus:worst[0],donor:donorObj.n,mode:mode,modeCls:modeCls,ts:Date.now()};
+    saveState();
+    renderFacility(name);
+    showToast('<b>Supply matched</b> — '+esc(donorObj.n)+' will send '+esc(worst[0])+' cover via '+esc(mode)+'.',
+      ()=>{ delete APP_STATE.gap[name]; saveState(); renderFacility(name); });
   });
+}
+
+function syncLiveButtons(){
+  document.querySelectorAll('[data-live-dispatch]').forEach(b=>{
+    const bt=b.dataset.liveDispatch, done=!!APP_STATE.dispatched[bt];
+    const tr=b.closest('tr'); if(tr) tr.classList.toggle('done',done);
+    b.disabled=done; b.textContent=done?'Dispatched ✓':'Dispatch';
+  });
+}
+function wireLiveActions(){
+  syncLiveButtons();
+  document.querySelectorAll('[data-live-dispatch]').forEach(b=>b.addEventListener('click',()=>{
+    const bt=b.dataset.liveDispatch, it=b.dataset.item, mode=b.dataset.mode||'Dispatch van';
+    APP_STATE.dispatched[bt]={item:it,mode:mode,ts:Date.now()};
+    saveState();
+    syncLiveButtons();
+    if(frSel&&frSel.value) renderFacility(frSel.value);
+    showToast('<b>Dispatched via '+esc(mode)+'</b> — '+esc(it)+' ('+esc(bt)+') is on the way.',
+      ()=>{ delete APP_STATE.dispatched[bt]; saveState(); syncLiveButtons(); if(frSel&&frSel.value) renderFacility(frSel.value); });
+  }));
 }
 
 function initFacility(){
@@ -1111,19 +1183,24 @@ function renderLiveOrders(rows, totalOrders){
   const tb=$('#live-tbody'); if(!tb || !Array.isArray(rows) || !rows.length) return;
   tb.innerHTML=rows.slice(0,20).map(r=>{
     const d=Number(r.days_to_expiry??r.days??0);
-    const cls=d<=7?'pill-d':'pill-w';
+    const cls=d<=14?'hot':d<=30?'warm':'';
     const val=Math.round(Number(r.value_usd??r.value??0)).toLocaleString('en-US');
-    const qty=Math.round(Number(r.qty??0)).toLocaleString('en-US');
-    return `<tr>
-      <td><b>${esc(r.item||'')}</b><br><span class="sub mono">${esc(r.batch_id||r.batch||'')}</span></td>
-      <td>${esc(r.from_region||'')}<br><span class="sub">${esc(r.from_country||'')}</span></td>
-      <td class="sub">→</td>
-      <td>${esc(r.to_region||'')}<br><span class="sub">${esc(r.to_country||'')}</span></td>
-      <td class="num">${qty} <span class="sub">${esc(r.unit||'')}</span></td>
-      <td><span class="${cls}">${d} d</span></td>
-      <td class="num"><b>$${val}</b></td>
+    const qty=Math.round(Number(r.qty??0));
+    const bt=r.batch_id||r.batch||'';
+    const m=txMode(d,qty,(r.from_country||'')===(r.to_country||''));
+    return `<tr data-live-bt="${esc(bt)}">
+      <td><b>${esc(r.item||'')}</b><span class="sub">${esc(bt)}</span></td>
+      <td>${esc(r.from_region||'')}<span class="sub">${esc(r.from_country||'')}</span></td>
+      <td class="arrow">→</td>
+      <td>${esc(r.to_region||'')}<span class="sub">${esc(r.to_country||'')}</span></td>
+      <td class="num">${ng(qty)} <span class="unit">${esc(r.unit||'')}</span></td>
+      <td><span class="chip ${m.cls}">${m.lbl}</span></td>
+      <td><span class="chip ${cls}">${d} d</span></td>
+      <td class="num">${usd(val)}</td>
+      <td class="num"><button class="mini" type="button" data-live-dispatch="${esc(bt)}" data-item="${esc(r.item||'')}" data-mode="${m.lbl}">Dispatch</button></td>
     </tr>`;
   }).join('');
+  wireLiveActions();
   const h3=$('#live-queue-title');
   if(h3 && totalOrders!=null) h3.textContent=`Active transfer queue (${totalOrders} orders · live)`;
   const st=$('#live-panel-status');
@@ -1190,8 +1267,15 @@ function initApiBridge(){
 /* ---- boot ---- */
 function boot(){
   if(reduce){document.querySelectorAll('animateMotion').forEach(e=>e.remove());}
+  const undoBtn=$('#fact-undo');
+  if(undoBtn) undoBtn.addEventListener('click',()=>{
+    if(lastUndo){ lastUndo(); lastUndo=null; undoBtn.style.display='none';
+      const l=$('#fact-msg'); if(l) l.innerHTML='<b>Reverted</b> — last action undone.'; }
+  });
+  saveState();
   initFacility();
   initOrb();
+  wireLiveActions();
   initApiBridge();
   clock();setInterval(clock,20000);
   go((location.hash||'#facility').slice(1)||'facility',0);
@@ -1363,8 +1447,8 @@ HTML = f"""<!doctype html>
       <caption>Expiring medicine transfer queue</caption>
       <thead><tr><th scope="col">medicine</th><th scope="col">from</th>
       <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
-      <th scope="col" class="num">units</th><th scope="col">expires in</th>
-      <th scope="col" class="num">value</th></tr></thead>
+      <th scope="col" class="num">units</th><th scope="col">transport</th><th scope="col">expires in</th>
+      <th scope="col" class="num">value</th><th scope="col"><span class="sub">action</span></th></tr></thead>
       <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
     </table></div>
   </div>
@@ -1470,6 +1554,7 @@ HTML = f"""<!doctype html>
 </main>
 </div>
 </div>
+<div class="act-toast" id="fact" role="status" aria-live="polite" aria-atomic="true"><span id="fact-msg"></span><button class="mini" type="button" id="fact-undo" style="display:none">Undo</button></div>
 <script type="application/json" id="fac-data">{FAC_JSON}</script>
 <script>{JS}</script>
 </body>
