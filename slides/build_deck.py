@@ -104,8 +104,15 @@ LOGO_SVG = data_uri(ART_DIR / "logo.svg", "image/svg+xml")
 MARK_SVG = data_uri(ART_DIR / "mark.svg", "image/svg+xml")
 
 
+PHOTO_DIR = SLIDES_DIR / "photos"
+
+
 def shot(name: str) -> str:
     return data_uri(SHOTS_DIR / name, "image/png")
+
+
+def photo(name: str) -> str:
+    return data_uri(PHOTO_DIR / name, "image/jpeg")
 
 
 def fmt_usd(v: float) -> str:
@@ -324,6 +331,12 @@ b,strong{color:var(--ink)}
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .frame .shot{flex:1;min-height:0;overflow:hidden}
 .frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.photo-card{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);
+  background:var(--panel);box-shadow:0 18px 40px -22px rgba(26,24,21,.24);height:100%}
+.photo-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.photo-cap{position:absolute;left:10px;bottom:10px;padding:4px 10px;border-radius:999px;
+  font:600 10.5px/1.2 "DejaVu Sans Mono",monospace;letter-spacing:.06em;text-transform:uppercase;
+  background:rgba(251,249,244,.92);color:var(--ink);border:1px solid var(--line)}
 
 /* slide 1 title */
 .s1 .title-wrap{text-align:left;margin-top:6px}
@@ -496,7 +509,8 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
     slides.append(
         '<section class="slide s1" data-n="1">'
         '<p class="pill">10Alytics Global Hackathon 2026 · Track 1: Health · SDG 3 &amp; 12</p>'
-        '<div class="body title-wrap">'
+        '<div class="body" style="display:grid;grid-template-columns:1.25fr 1fr;gap:30px;align-items:center;flex:1;min-height:0">'
+        '<div class="title-wrap" style="padding:0">'
         f'<img class="logo" src="{LOGO_SVG}" alt="MEDINE logo">'
         "<h1>MEDINE</h1>"
         '<p class="subtitle">Predictive Healthcare <b>Liquidity &amp; Dispatch</b> Network</p>'
@@ -518,6 +532,8 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
         f'<span class="chip teal"><span class="dot"></span>{REGIONS} regions</span>'
         '<span class="chip amber">$632bn/yr</span>'
         "</div></div>"
+        f'<div class="photo-card" style="height:440px"><img src="{photo("hospital_ward.jpg")}" alt="Clinicians coordinating ward capacity"><span class="photo-cap">Frontline bed &amp; clinical coordination</span></div>'
+        "</div>"
         + footer(1)
         + "</section>"
     )
@@ -682,9 +698,9 @@ def build_slides(bundle: dict, team: str, members_html: str) -> list[str]:
             7,
             "PHARMACY + DRONE",
             "<h2>Two shelves. <span class='teal'>One network.</span> Drone last mile.</h2>"
-            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;height:150px;margin-bottom:12px">'
-            + frame(shot("pharmacy.png"), "app /pharmacy · hospital", "Hospital pharmacy channel")
-            + frame(shot("pharmacy_community.png"), "app /pharmacy · community", "Community pharmacy channel")
+            + '<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;height:175px;margin-bottom:12px">'
+            + f'<div class="photo-card"><img src="{photo("pharmacy_shelf.jpg")}" alt="Pharmacist inspecting cold-chain insulin vials"><span class="photo-cap">Hospital &amp; community cold-chain scan</span></div>'
+            + f'<div class="photo-card"><img src="{photo("drone_delivery.jpg")}" alt="Medical drone delivering cold-chain medicine to rural clinic"><span class="photo-cap">Drone last-mile dispatch · 41 min by air</span></div>'
             + "</div>"
             + '<div style="display:grid;grid-template-columns:1.25fr 1fr;gap:16px;flex:1;min-height:0">'
             + '<div class="card p2" style="display:flex;flex-direction:column;justify-content:center">'
