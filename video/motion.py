@@ -463,7 +463,7 @@ def sc_story_close(dur: float) -> str:
         f'<div class="bar"><i></i><i></i><i></i><span>app.html · Facility Portal · 212 × 2 views</span></div>'
         f'<div class="vp"><img id="im2" src="file://{ASSETS}/facility_top.png"><div class="scan" id="sc2"></div></div></div>'
         '</div></div>'
-        '<div class="footbar"><span>github.com/CARLEELTECH0/10alytics-health</span><span>medine-10alytics-health.netlify.app</span></div>',
+        '<div class="footbar"><span>github.com/CARLEELTECH0/10alytics-health</span><span>Team Hackermon · 10Alytics 2026</span></div>',
         glow(740, -100, 560, 440, "rgba(15,118,110,.14)")
     )
     js = f"""

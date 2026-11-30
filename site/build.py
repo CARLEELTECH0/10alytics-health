@@ -26,7 +26,7 @@ SHOTS = SITE / "shots"
 sys.path.insert(0, str(ROOT / "src"))
 
 REPO = "https://github.com/CARLEELTECH0/10alytics-health"
-SITE_URL = "https://carleeltech0.github.io/10alytics-health/"
+SITE_URL = "https://github.com/CARLEELTECH0/10alytics-health"
 
 BUNDLE = pickle.loads((ROOT / "out" / "analysis.pkl").read_bytes())
 HEADLINE = json.loads((ROOT / "out" / "headline.json").read_text())
