@@ -18,12 +18,12 @@ Track: Health
 Challenge: Healthcare Capacity, Supplies and Waste
 SDGs: SDG 3 (Good Health and Well-Being) + SDG 12 (Responsible Consumption and Production)
 
-Live site (Vercel, no watermark): https://quick-summit-00qauym.tmp.now
-App (Vercel, no watermark): https://quick-summit-00qauym.tmp.now/app.html
+Live site (Vercel, no watermark): https://medine-10alytics-health.vercel.app
+App (Vercel, no watermark): https://medine-10alytics-health.vercel.app/app.html
 Public repo + README: https://github.com/CARLEELTECH0/10alytics-health
-Deck PDF (single, <=12 pages): https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf · repo source slides/MEDINE_deck.pdf
+Deck PDF (single, <=12 pages): https://medine-10alytics-health.vercel.app/MEDINE_deck.pdf · repo source slides/MEDINE_deck.pdf
 Pitch Video (face-to-camera + B-roll, 9.26 MB): video/medine_pitch.mp4
-Demo Video (90s motion + narration, 9.09 MB): video/medine_demo.mp4 · https://quick-summit-00qauym.tmp.now/media/medine_demo.mp4
+Demo Video (90s motion + narration, 9.09 MB): video/medine_demo.mp4 · https://medine-10alytics-health.vercel.app/media/medine_demo.mp4
 Report: https://github.com/CARLEELTECH0/10alytics-health/blob/main/docs/REPORT.md
 Submission pack: https://github.com/CARLEELTECH0/10alytics-health/blob/main/SUBMISSION.md
 
@@ -65,9 +65,9 @@ MEDINE — Predictive Healthcare Liquidity & Dispatch Network
 
 Most health analytics ends at a dashboard. MEDINE ends at an order. On synthetic data it separates the -10.72pt ED shock from country residuals, finds 52 critical vs 57 idle regions, models USD632.5bn avoidable cost, emits 24 modelled pairings + USD681.3m gap closure, and turns FEFO stock rescue into accept/dispatch/request-supply orders. Modelled, not real-world evidence.
 
-Live: https://quick-summit-00qauym.tmp.now/
+Live: https://medine-10alytics-health.vercel.app/
 Repo: https://github.com/CARLEELTECH0/10alytics-health
-Deck: https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf
+Deck: https://medine-10alytics-health.vercel.app/MEDINE_deck.pdf
 #10AlyticsGlobalHackaton #SDG12 #10AlyticsHackathon2026
 ```
 
@@ -79,10 +79,10 @@ Maps every official rule in the brief to where it is satisfied. "Public" means n
 
 | Official rule | Where satisfied | Status / evidence |
 |---|---|---|
-| **Deck PDF ≤12 single PDF** | `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, live `https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf`, source `slides/deck.html`, `slides/build_deck.py`, `slides/mkpdf.py` | **Done.** Single PDF; 12-page 16:9 deck; `@page{size:1280px 720px;margin:0}`; warm-neutral light + clinical teal (`#0f766e`) palette; not multiple PDFs; not >12 pages. |
+| **Deck PDF ≤12 single PDF** | `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, live `https://medine-10alytics-health.vercel.app/MEDINE_deck.pdf`, source `slides/deck.html`, `slides/build_deck.py`, `slides/mkpdf.py` | **Done.** Single PDF; 12-page 16:9 deck; `@page{size:1280px 720px;margin:0}`; warm-neutral light + clinical teal (`#0f766e`) palette; not multiple PDFs; not >12 pages. |
 | **Video ≤10MB MP4/MOV/MKV** | `video/medine_pitch.mp4` (face-to-camera pitch, 9.26 MB) & `video/medine_demo.mp4` (narrated demo, 9.09 MB), `docs/media/medine_demo.mp4`, `video/VIDEO_PACKAGE.md` | **Done.** `medine_pitch.mp4` (69.36s, 9,256,441 bytes) + `medine_demo.mp4` (89.40s, 9,090,120 bytes), both H.264 + AAC mono, 1280x720, 25fps, <10 MB. |
 | **Public repo + README** | `https://github.com/CARLEELTECH0/10alytics-health`, `README.md` | **Done.** Public repo, comprehensive README, badges, live links, run/tests, data honesty, team, license/citation. |
-| **All deliverables public** | Site `https://quick-summit-00qauym.tmp.now/`, app `/app.html`, `docs/REPORT.md`, `MEDINE_deck.pdf`, `media/medine_demo.mp4`, repo `slides/`, `video/`, `docs/`, `SUBMISSION.md`, `README.md` | **Done.** No private-only deliverable; no account needed; no `<REPO_URL>` placeholder; no hidden source requirement; `out/` regenerable and gitignored. |
+| **All deliverables public** | Site `https://medine-10alytics-health.vercel.app/`, app `/app.html`, `docs/REPORT.md`, `MEDINE_deck.pdf`, `media/medine_demo.mp4`, repo `slides/`, `video/`, `docs/`, `SUBMISSION.md`, `README.md` | **Done.** No private-only deliverable; no account needed; no `<REPO_URL>` placeholder; no hidden source requirement; `out/` regenerable and gitignored. |
 | **Team + members on deck title** | `slides/deck.html` title slide, `slides/MEDINE_deck.pdf`, `docs/MEDINE_deck.pdf`, `slides/build_deck.py` `TEAM_NAME` / `MEMBERS_HTML_FALLBACK`, `README.md` | **Done.** Title slide says **Team MEDINE** + members **Famakinwa Adedeji**, **Jimoh Khalilulah**, **Oniyide Josutofunmi**; `<title>` is `MEDINE — Healthcare Capacity, Supplies and Waste`. No invented members. |
 | **No late submission** | This checklist + `video/VIDEO_PACKAGE.md` upload notes + voting plan below | **Done before deadline.** Submit LMS by official deadline; don't edit after lock; public links are live; voting 30 Nov–4 Dec 2026. |
 

@@ -48,15 +48,15 @@ Hospitals do not mainly have a shortage problem. They have a **placement** probl
 
 ## Live links
 
-Public site is hosted on Vercel (zero-watermark) at `https://quick-summit-00qauym.tmp.now` (and mirrored on GitHub Pages `docs/`).
+Public site is hosted on Vercel (zero-watermark) at `https://medine-10alytics-health.vercel.app` (mirrored in `docs/`).
 
 | Deliverable | Link |
 |---|---|
-| **Site (Vercel)** | <https://quick-summit-00qauym.tmp.now> |
-| **App (Vercel)** (`/app.html`) | <https://quick-summit-00qauym.tmp.now/app.html> |
-| **Deck PDF** | <https://quick-summit-00qauym.tmp.now/MEDINE_deck.pdf> · repo source `slides/MEDINE_deck.pdf` |
-| **Pitch Video (faces + B-roll)** | `video/medine_pitch.mp4` (69.4s, 9.22 MB) |
-| **Demo Video (narrated motion)** | <https://quick-summit-00qauym.tmp.now/media/medine_demo.mp4> · repo source `video/medine_demo.mp4` · copy `video/VIDEO_PACKAGE.md` |
+| **Site (Vercel)** | <https://medine-10alytics-health.vercel.app> |
+| **App (Vercel)** (`/app.html`) | <https://medine-10alytics-health.vercel.app/app.html> |
+| **Deck PDF** | <https://medine-10alytics-health.vercel.app/MEDINE_deck.pdf> · repo source `slides/MEDINE_deck.pdf` |
+| **Pitch Video (faces + B-roll)** | `video/medine_pitch.mp4` (69.4s, 9.26 MB) |
+| **Demo Video (narrated motion)** | <https://medine-10alytics-health.vercel.app/media/medine_demo.mp4> · repo source `video/medine_demo.mp4` · copy `video/VIDEO_PACKAGE.md` |
 | **Report** | <https://github.com/CARLEELTECH0/10alytics-health/blob/main/docs/REPORT.md> · source `docs/REPORT.md` |
 | **Submission pack** | `SUBMISSION.md` |
 | **Public repo** | <https://github.com/CARLEELTECH0/10alytics-health> |
@@ -307,7 +307,7 @@ Deck title slide renders `Famakinwa Adedeji · Jimoh Khalilulah · Oniyide Josut
 
 ## Hackathon
 
-**10Alytics Global Hackathon 2026**, **Health track** (Track 1: Health), challenge **_Healthcare Capacity, Supplies and Waste_**, **SDG 3 + SDG 12**. MEDINE = **Predictive Healthcare Liquidity & Dispatch Network**. Public repo `https://github.com/CARLEELTECH0/10alytics-health`; live `https://quick-summit-00qauym.tmp.now/`. Submission pack `SUBMISSION.md`; demo `video/VIDEO_PACKAGE.md`. Voting 30 Nov - 4 Dec.
+**10Alytics Global Hackathon 2026**, **Health track** (Track 1: Health), challenge **_Healthcare Capacity, Supplies and Waste_**, **SDG 3 + SDG 12**. MEDINE = **Predictive Healthcare Liquidity & Dispatch Network**. Public repo `https://github.com/CARLEELTECH0/10alytics-health`; live `https://medine-10alytics-health.vercel.app/`. Submission pack `SUBMISSION.md`; demo `video/VIDEO_PACKAGE.md`. Voting 30 Nov - 4 Dec.
 
 ## License
 
@@ -324,7 +324,7 @@ If MEDINE helps your work, cite the project, not the synthetic dataset as real e
   year         = {2026},
   note         = {10Alytics Global Hackathon 2026, Health track, Healthcare Capacity, Supplies and Waste; SDG 3 + SDG 12; synthetic data, modelled figures not real-world evidence},
   howpublished = {\url{https://github.com/CARLEELTECH0/10alytics-health}},
-  url          = {https://quick-summit-00qauym.tmp.now/}
+  url          = {https://medine-10alytics-health.vercel.app/}
 }
 ```
 
