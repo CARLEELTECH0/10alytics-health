@@ -872,11 +872,35 @@ function showToast(html, undoFn){
   toastTimer=setTimeout(()=>{ if(box) box.classList.remove('show'); }, 6500);
 }
 
+const FX={
+  'Australia':['A$',1.54,'AUD'],'Austria':['€',0.92,'EUR'],'Brazil':['R$',5.80,'BRL'],
+  'Canada':['CA$',1.40,'CAD'],'China':['¥',7.24,'CNY'],'Denmark':['kr ',7.05,'DKK'],
+  'Egypt':['E£',49.5,'EGP'],'Ethiopia':['Br ',122,'ETB'],'Finland':['€',0.92,'EUR'],
+  'France':['€',0.92,'EUR'],'Germany':['€',0.92,'EUR'],'India':['₹',84.5,'INR'],
+  'Ireland':['€',0.92,'EUR'],'Italy':['€',0.92,'EUR'],'Japan':['¥',154,'JPY'],
+  'Kenya':['KSh ',129,'KES'],'Malawi':['MK ',1734,'MWK'],'Mexico':['MX$',20.3,'MXN'],
+  'Netherlands':['€',0.92,'EUR'],'New Zealand':['NZ$',1.69,'NZD'],'Nigeria':['₦',1650,'NGN'],
+  'Norway':['kr ',11.0,'NOK'],'Rwanda':['RF ',1375,'RWF'],'South Africa':['R',18.1,'ZAR'],
+  'South Korea':['₩',1395,'KRW'],'Spain':['€',0.92,'EUR'],'Sweden':['kr ',10.9,'SEK'],
+  'Switzerland':['CHF ',0.88,'CHF'],'Türkiye':['₺',34.6,'TRY'],'Uganda':['USh ',3680,'UGX'],
+  'United Kingdom':['£',0.79,'GBP'],'United States':['$',1,'USD']
+};
+function fmtCur(usdVal, country){
+  const [sym, rate]=FX[country]||['$',1,'USD'];
+  const v=usdVal*rate;
+  if(v>=1e9) return sym+(v/1e9).toFixed(1)+'bn';
+  if(v>=1e6) return sym+(v/1e6).toFixed(1)+'m';
+  if(v>=1e3) return sym+Math.round(v/1e3).toLocaleString('en-US')+'k';
+  return sym+Math.round(v).toLocaleString('en-US');
+}
+
 function renderFacility(name){
   if(!fout) return;
   if(FAC_ERROR){ fout.innerHTML=errorState('Facility data failed to load.'); wireRetry(); return; }
   const r=REG[name];
   if(!r){ fout.innerHTML=errorState('No facility named "'+name+'".'); wireRetry(); return; }
+  const cur=v=>fmtCur(v, r.c);
+  const fxCode=(FX[r.c]||['$',1,'USD'])[2];
 
   const baseInb=(FAC.orders||[]).filter(o=>o.to===name).sort((a,b)=>a.d-b.d);
   const baseOut=(FAC.orders||[]).filter(o=>o.fr===name).sort((a,b)=>a.d-b.d);
@@ -896,9 +920,9 @@ function renderFacility(name){
 
   const kpis='<div class="kpis">'+
     K('On the shelf', esc(ng(st.length))+' batches', esc(ng(units))+' units · '+esc(ng(r.hc))+' sites')+
-    K('Value held', usd(val), 'list-price basis','ok')+
+    K('Value held', cur(val), 'list-price · '+fxCode,'ok')+
     K('Expiring ≤ 45 days', esc(ng(soon.length)),
-      usd(sval)+' exposed'+(exp?' · '+esc(ng(exp))+' already expired':''),
+      cur(sval)+' exposed'+(exp?' · '+esc(ng(exp))+' already expired':''),
       soon.length||exp?'warn':'')+
     K('Transfers', activeOut.length+' out · '+activeInb.length+' in',
       activeOut.length||activeInb.length?'action list below':'nothing queued')+'</div>';
@@ -915,7 +939,7 @@ function renderFacility(name){
     '<td class="num">'+ng(o.q)+' <span class="unit">'+esc(o.u)+'</span></td>'+
     '<td><span class="chip '+m.cls+'">'+m.lbl+'</span></td>'+
     '<td><span class="chip '+chipf(o.d)+'">'+chipl(o.d)+'</span></td>'+
-    '<td class="num">'+usd(o.v)+'</td>'+
+    '<td class="num">'+cur(o.v)+'</td>'+
     '<td class="num"><button class="mini" type="button" data-dispatch="'+esc(o.bt)+
     '" data-item="'+esc(o.it)+'" data-mode="'+m.lbl+'"'+(done?' disabled':'')+'>'+(done?'Dispatched ✓':'Mark dispatched')+'</button></td></tr>';
   }).join('')||
@@ -930,7 +954,7 @@ function renderFacility(name){
     '<td class="num">'+ng(o.q)+' <span class="unit">'+esc(o.u)+'</span></td>'+
     '<td><span class="chip '+m.cls+'">'+m.lbl+'</span></td>'+
     '<td><span class="chip '+chipf(o.d)+'">'+chipl(o.d)+'</span></td>'+
-    '<td class="num">'+usd(o.v)+'</td>'+
+    '<td class="num">'+cur(o.v)+'</td>'+
     '<td class="num"><button class="mini" type="button" data-accept="'+esc(o.bt)+
     '" data-item="'+esc(o.it)+'" data-mode="'+m.lbl+'"'+(done?' disabled':'')+'>'+(done?'Accepted ✓':'Accept')+'</button></td></tr>';
   }).join('')||
@@ -942,7 +966,7 @@ function renderFacility(name){
     return '<tr><td><b>'+esc(b[0])+'</b><span class="sub">'+esc(b[5])+'</span></td>'+
     '<td class="num">'+ng(b[2])+' <span class="unit">'+esc(b[1])+'</span></td>'+
     '<td>'+(isNew?'<span class="chip ok">Received</span> ':'')+'<span class="chip '+chipf(b[3])+'">'+chipl(b[3])+'</span></td>'+
-    '<td class="num">'+usd(b[4])+'</td></tr>';
+    '<td class="num">'+cur(b[4])+'</td></tr>';
   }).join('')||
     '<tr><td colspan="4"><div class="empty">No batches tracked at this node.</div></td></tr>';
 
