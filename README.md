@@ -16,7 +16,7 @@
 
 > **Every dashboard shows what is already wasted. MEDINE shows what is about to be wasted, and where to send it.**
 
-MEDINE is a **predictive healthcare liquidity and dispatch network**, not another dashboard. On a synthetic 32-country / 212-region health dataset, it separates the shock every country shared from the residual each country can act on, finds capacity that exists but sits in the wrong place, prices supply gaps and avoidable waste, scans medicine stock against expiry, and emits an **order**: **accept / dispatch / request supply**. It does not stop at telling a board what happened; it produces the transfer order a stores team can execute.
+MEDINE is a **predictive healthcare liquidity and dispatch network**, not another dashboard. On a synthetic 32-country / 212-region health dataset, it separates the shock every country shared from the residual each country can act on, finds capacity that exists but sits in the wrong place, prices supply gaps and avoidable waste, scans medicine stock against expiry, routes time-critical **organs & biologics** within cold-ischemia hours (ABO-compatible + air/drone leg), and emits an **order**: **accept / dispatch / request supply**. It does not stop at telling a board what happened; it produces the transfer order a stores team can execute.
 
 ## The wedge
 

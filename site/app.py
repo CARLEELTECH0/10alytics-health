@@ -22,9 +22,11 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
+from organs import organ_matches
 
 BUNDLE = pickle.loads((ROOT / "out" / "analysis.pkl").read_bytes())
 HEAD = json.loads((ROOT / "out" / "headline.json").read_text())
+ORGANS = organ_matches(BUNDLE["radar"])
 
 AS_OF = date(2026, 11, 28)
 SITE = ROOT / "site"
@@ -686,10 +688,10 @@ select{min-height:44px;padding:0 var(--s3);border-radius:var(--r-md);background:
     padding:0 var(--s2);border-right:0;border-top:1px solid var(--border);background:var(--surface)}
   .brand,.railfoot{display:none}
   .nav{flex-direction:row;margin:0;gap:0;width:100%;justify-content:space-around}
-  .nav button{flex-direction:column;gap:4px;width:auto;min-height:48px;padding:4px 8px;
-    font-size:11px;justify-content:center}
-  .nav button svg{width:20px;height:20px}
-  .nav button span{display:block;font-size:10.5px;line-height:1}
+  .nav button{flex-direction:column;gap:4px;width:auto;min-height:48px;padding:4px 4px;
+    font-size:10px;justify-content:center}
+  .nav button svg{width:19px;height:19px}
+  .nav button span{display:block;font-size:9.5px;line-height:1;white-space:nowrap}
   .wrap{padding:var(--s4) var(--s4) 92px}
   .topbar{padding:var(--s3) var(--s4)}
   .picker{grid-template-columns:1fr}
@@ -737,9 +739,9 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cssVar=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 
 /* ---- nav ---- */
-const titles={facility:'My Facility',live:'Stock Transfers',pharmacy:'Pharmacies & Drone',
-  radar:'Beds & Staff',supply:'Budget & Waste'};
-const alias={waste:'supply',ml:'supply',method:'facility'};
+const titles={facility:'My Facility',live:'Stock & Organ Transfers',
+  pharmacy:'Pharmacies & Drone',radar:'Beds & Staff',supply:'Budget & Waste'};
+const alias={waste:'supply',ml:'supply',method:'facility',organ:'live',organs:'live'};
 function go(id,push){
   const target=alias[id]||id;
   const panel=$('#p-'+target); if(!panel) return;
@@ -855,10 +857,10 @@ const STATE_KEY='medine_actions_v1';
 function loadState(){
   try{ return JSON.parse(localStorage.getItem(STATE_KEY)||'{}'); }catch(_){ return {}; }
 }
-const APP_STATE=Object.assign({dispatched:{},accepted:{},gap:{}}, loadState());
+const APP_STATE=Object.assign({dispatched:{},accepted:{},gap:{},organs:{}}, loadState());
 function saveState(){
   try{ localStorage.setItem(STATE_KEY, JSON.stringify(APP_STATE)); }catch(_){}
-  const n=Object.keys(APP_STATE.dispatched).length+Object.keys(APP_STATE.accepted).length+Object.keys(APP_STATE.gap).length;
+  const n=Object.keys(APP_STATE.dispatched).length+Object.keys(APP_STATE.accepted).length+Object.keys(APP_STATE.gap).length+Object.keys(APP_STATE.organs||{}).length;
   const el=$('#act-count'); if(el) el.innerHTML='actions <b>'+n+'</b>';
 }
 let lastUndo=null, toastTimer=null;
@@ -997,12 +999,19 @@ function renderFacility(name){
     ? `<b>Action summary:</b> ${activeOut.length} outgoing batch${activeOut.length===1?'':'es'} ready to dispatch, ${activeInb.length} incoming matched, ICU at ${r.icu}%.`
     : `<b>Status:</b> No urgent expiring stock to ship out. ${activeInb.length} incoming transfer${activeInb.length===1?'':'s'} queued; ICU at ${r.icu}%.`;
 
+  let orgNote='';
+  try{
+    const od=JSON.parse(($('#organ-data')||{}).textContent||'{}');
+    const mine=(od.rows||[]).filter(x=>x.from_name===name||x.to_name===name);
+    if(mine.length) orgNote=` · <a href="#organs" data-go="live" onclick="document.querySelector('[data-tx=org]')?.click()" style="color:var(--accent);font-weight:700">${mine.length} organ cold-chain leg${mine.length===1?'':'s'}</a>`;
+  }catch(_){}
+
   fout.innerHTML=
-    '<div class="fhead"><div class="fhead-main"><p class="eyebrow">'+esc(r.i)+' · '+esc(r.a)+'</p>'+
+    '<div class="fhead"><div class="fhead-main"><p class="eyebrow">FACILITY PROFILE · '+esc(r.i)+' · '+esc(r.a)+'</p>'+
     '<h2 class="fac-name">'+esc(r.n)+'</h2></div>'+
     '<span class="fbadge '+esc(r.ch)+'">'+ch+'</span>'+
     '<span class="fbadge">'+esc(r.b)+' · '+esc(r.c)+'</span></div>'+
-    '<div class="summary-banner"><span>'+statusSummary+'</span>'+
+    '<div class="summary-banner"><span>'+statusSummary+orgNote+'</span>'+
     (activeOut.length?'<span class="chip hot">'+activeOut.length+' urgent dispatch</span>':'<span class="chip ok">Shelf stable</span>')+'</div>'+
     kpis+
     '<div class="grid2">'+outTable+capCard+'</div>'+
@@ -1309,6 +1318,116 @@ function initApiBridge(){
   if(localStorage.getItem(API_KEY)) connectApi();
 }
 
+/* ---- organs cold-chain ---- */
+function initOrgans(){
+  const rawEl=$('#organ-data'), tbody=$('#org-tbody');
+  if(!rawEl||!tbody) return;
+  let data; try{ data=JSON.parse(rawEl.textContent); }catch(_){ return; }
+  let rows=(data.rows||[]).slice();
+  let filterTier='all', q='';
+
+  const ABO_COMPAT={
+    'O-':['O-','O+','A-','A+','B-','B+','AB-','AB+'],
+    'O+':['O+','A+','B+','AB+'],
+    'A-':['A-','A+','AB-','AB+'],
+    'A+':['A+','AB+'],
+    'B-':['B-','B+','AB-','AB+'],
+    'B+':['B+','AB+'],
+    'AB-':['AB-','AB+'],
+    'AB+':['AB+'],
+  };
+
+  function render(){
+    const filtered=rows.filter(r=>{
+      if(filterTier==='cit6'&&r.cit_left_h>6) return false;
+      if(filterTier==='cit12'&&(r.cit_left_h<=6||r.cit_left_h>12)) return false;
+      if(filterTier==='cit24'&&r.cit_left_h<=12) return false;
+      if(q){
+        const hay=(r.organ+' '+r.donor_abo+' '+r.recip_abo+' '+r.from_name+' '+r.from_country+' '+r.to_name+' '+r.to_country).toLowerCase();
+        if(!hay.includes(q)) return false;
+      }
+      return true;
+    });
+    if(!filtered.length){
+      tbody.innerHTML='<tr><td colspan="7" class="muted" style="text-align:center;padding:24px">No cold-chain matches for this filter.</td></tr>';
+      return;
+    }
+    tbody.innerHTML=filtered.map(r=>{
+      const done=!!(APP_STATE.organs&&APP_STATE.organs[r.id]);
+      const cls=r.cit_left_h<=6?'hot':(r.cit_left_h<=12?'warm':'ok');
+      const modeCls=r.mode.includes('Air')?'mode-drone':'mode-van';
+      return '<tr class="'+(done?'done':'')+'" data-oid="'+esc(r.id)+'">'+
+        '<td><b>'+esc(r.organ)+'</b><span class="sub">'+esc(r.id)+' · max '+r.max_cit_h+'h CIT</span></td>'+
+        '<td><span class="chip ok">'+esc(r.donor_abo)+' &rarr; '+esc(r.recip_abo)+'</span><span class="sub">HLA '+r.hla_pct+'%</span></td>'+
+        '<td>'+esc(r.from_name)+'<span class="sub">'+esc(r.from_country)+'</span></td>'+
+        '<td class="arrow">&rarr;</td>'+
+        '<td>'+esc(r.to_name)+'<span class="sub">'+esc(r.to_country)+'</span></td>'+
+        '<td><span class="chip '+cls+'">'+r.cit_left_h.toFixed(1)+'h left</span><span class="sub">'+r.transit_h.toFixed(1)+'h transit · +'+r.margin_h.toFixed(1)+'h</span></td>'+
+        '<td><span class="chip '+modeCls+'">'+esc(r.mode)+'</span></td>'+
+        '<td><button class="mini '+(done?'done':'')+'" type="button" data-oact="'+esc(r.id)+'">'+(done?'Air leg booked':'Dispatch air')+'</button></td>'+
+      '</tr>';
+    }).join('');
+  }
+
+  tbody.addEventListener('click',e=>{
+    const b=e.target.closest('button[data-oact]'); if(!b) return;
+    const oid=b.dataset.oact;
+    const r=rows.find(x=>x.id===oid); if(!r) return;
+    APP_STATE.organs=APP_STATE.organs||{};
+    if(APP_STATE.organs[oid]) return;
+    APP_STATE.organs[oid]={t:Date.now()};
+    saveState(); render();
+    showToast('<b>Air leg booked</b> — '+esc(r.organ)+' ('+esc(r.donor_abo)+' &rarr; '+esc(r.recip_abo)+') to '+esc(r.to_name)+' ('+r.cit_left_h.toFixed(1)+'h CIT left).',()=>{
+      delete APP_STATE.organs[oid]; saveState(); render();
+    });
+  });
+
+  $$('#p-live .fpill').forEach(p=>p.addEventListener('click',()=>{
+    $$('#p-live .fpill').forEach(x=>x.classList.remove('on'));
+    p.classList.add('on');
+    filterTier=p.dataset.ofilt||'all';
+    render();
+  }));
+  $$('[data-tx]').forEach(b=>b.addEventListener('click',()=>{
+    const mode=b.dataset.tx;
+    $$('[data-tx]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on?'true':'false');});
+    const mv=$('#tx-med-view'), ov=$('#tx-org-view');
+    if(mv) mv.style.display=mode==='med'?'block':'none';
+    if(ov) ov.style.display=mode==='org'?'block':'none';
+  }));
+  if(location.hash==='#organs'||location.hash==='#organ'){
+    const ob=document.querySelector('[data-tx="org"]'); if(ob) ob.click();
+  }
+  const oq=$('#org-search');
+  if(oq) oq.addEventListener('input',()=>{ q=oq.value.trim().toLowerCase(); render(); });
+
+  const addBtn=$('#org-add-btn');
+  if(addBtn) addBtn.addEventListener('click',()=>{
+    const organ=$('#org-type').value;
+    const abo=$('#org-abo').value;
+    const cit=Math.max(1.2, Math.min(72, parseFloat($('#org-cit').value)||4.0));
+    const maxMap={Heart:4,Lungs:6,Liver:12,Pancreas:12,Kidney:24,Cornea:72};
+    const compat=ABO_COMPAT[abo]||[abo];
+    const recipPool=FAC&&FAC.regions?FAC.regions.filter(x=>x.b==='Critical'||x.b==='Strained'):[];
+    const target=recipPool.length?recipPool[Math.floor(Math.random()*recipPool.length)]:{n:'National Trauma Hub',c:'Nigeria',i:'NGA'};
+    const transit=Math.min(cit-0.5, cit<=8?1.2:1.9);
+    const id='ORG-LIVE-'+(rows.length+1);
+    rows.unshift({
+      id, organ, max_cit_h:maxMap[organ]||24,
+      donor_abo:abo, recip_abo:compat[0], hla_pct:96,
+      from_id:'LOCAL', from_name:'Your Facility', from_country:'Local Hub',
+      to_id:target.i, to_name:target.n, to_country:target.c,
+      same_country:false, cit_left_h:cit, transit_h:Number(transit.toFixed(1)),
+      margin_h:Number((cit-transit).toFixed(1)),
+      mode:cit<=12?'Air / Medevac Drone':'Drone / Cold Van'
+    });
+    const k=$('#org-total-kpi'); if(k) k.textContent=rows.length;
+    render();
+    showToast('<b>Donor organ matched</b> — '+esc(organ)+' ('+esc(abo)+') routed to '+esc(target.n)+' with +'+(cit-transit).toFixed(1)+'h buffer.');
+  });
+  render();
+}
+
 /* ---- boot ---- */
 function boot(){
   if(reduce){document.querySelectorAll('animateMotion').forEach(e=>e.remove());}
@@ -1319,6 +1438,7 @@ function boot(){
   });
   saveState();
   initFacility();
+  initOrgans();
   initOrb();
   wireLiveActions();
   initApiBridge();
@@ -1463,41 +1583,85 @@ HTML = f"""<!doctype html>
 <!-- ================= LIVE ================= -->
 <section class="panel" id="p-live" aria-labelledby="live-h1">
   <div class="head"><div>
-    <h1 id="live-h1">Stock Transfers</h1>
-    <p class="lede">Expiring batches matched to facilities that need them, ordered by soonest expiry.</p>
+    <h1 id="live-h1">Stock &amp; Organ Transfers</h1>
+    <p class="lede">Medicine stock (days to expiry) and cold-chain organs (hours to ischemia).</p>
   </div></div>
 
-  <div class="kpis" role="group" aria-label="Key figures">{LIVE_KPIS}</div>
-
-  <details class="card" id="api-drawer" style="margin-bottom:var(--s4);padding:14px 18px">
-    <summary style="cursor:pointer;font-weight:700;font-size:14px">Connect to server &amp; upload stock sheet</summary>
-    <p class="hint" id="api-conn-status" style="margin-top:8px">Connect to your hospital server to sync live orders, or upload your hospital stock CSV right here.</p>
-    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
-      <input class="search-input" type="url" id="api-url" placeholder="Enter hospital server URL" aria-label="Hospital server URL" style="max-width:260px">
-      <button class="btn btn-secondary" type="button" id="api-connect" style="min-height:38px;padding:0 14px;font-size:13px">Connect to server</button>
-      <label class="btn btn-primary" style="min-height:38px;padding:0 14px;font-size:13px;cursor:pointer">
-        Upload stock sheet (.csv)
-        <input type="file" id="api-csv" accept=".csv,text/csv" style="display:none">
-      </label>
-    </div>
-  </details>
-
-  <div class="card">
-    <h3 id="live-queue-title">Active transfer queue (148 orders)</h3>
-    <p class="hint">Soonest-expiring batches shown first.</p>
-    <div class="search-bar" style="margin-top:var(--s3)">
-      <input class="search-input" type="search" id="live-q" placeholder="Search medicine, region, or country…" aria-label="Search transfer queue">
-    </div>
-    <div class="table-wrap"><table>
-      <caption>Expiring medicine transfer queue</caption>
-      <thead><tr><th scope="col">medicine</th><th scope="col">from</th>
-      <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
-      <th scope="col" class="num">units</th><th scope="col">transport</th><th scope="col">expires in</th>
-      <th scope="col" class="num">value</th><th scope="col"><span class="sub">action</span></th></tr></thead>
-      <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
-    </table></div>
+  <div class="seg" role="tablist" aria-label="Transfer stream">
+    <button class="on" type="button" role="tab" data-tx="med" aria-selected="true">Medicine Stock (148)</button>
+    <button type="button" role="tab" data-tx="org" aria-selected="false">Organs &amp; Cold-Chain ({ORGANS["summary"]["total"]})</button>
   </div>
-  <p class="panel-status" id="live-panel-status" role="status">148 transfer orders · 212 regions.</p>
+
+  <div id="tx-med-view">
+    <div class="kpis" role="group" aria-label="Key figures">{LIVE_KPIS}</div>
+
+    <details class="card" id="api-drawer" style="margin-bottom:var(--s4);padding:14px 18px">
+      <summary style="cursor:pointer;font-weight:700;font-size:14px">Connect to server &amp; upload stock sheet</summary>
+      <p class="hint" id="api-conn-status" style="margin-top:8px">Connect to your hospital server to sync live orders, or upload your hospital stock CSV right here.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <input class="search-input" type="url" id="api-url" placeholder="Enter hospital server URL" aria-label="Hospital server URL" style="max-width:260px">
+        <button class="btn btn-secondary" type="button" id="api-connect" style="min-height:38px;padding:0 14px;font-size:13px">Connect to server</button>
+        <label class="btn btn-primary" style="min-height:38px;padding:0 14px;font-size:13px;cursor:pointer">
+          Upload stock sheet (.csv)
+          <input type="file" id="api-csv" accept=".csv,text/csv" style="display:none">
+        </label>
+      </div>
+    </details>
+
+    <div class="card">
+      <h3 id="live-queue-title">Active transfer queue (148 orders)</h3>
+      <p class="hint">Soonest-expiring batches shown first.</p>
+      <div class="search-bar" style="margin-top:var(--s3)">
+        <input class="search-input" type="search" id="live-q" placeholder="Search medicine, region, or country…" aria-label="Search transfer queue">
+      </div>
+      <div class="table-wrap"><table>
+        <caption>Expiring medicine transfer queue</caption>
+        <thead><tr><th scope="col">medicine</th><th scope="col">from</th>
+        <th scope="col"><span class="sub">route</span></th><th scope="col">send to</th>
+        <th scope="col" class="num">units</th><th scope="col">transport</th><th scope="col">expires in</th>
+        <th scope="col" class="num">value</th><th scope="col"><span class="sub">action</span></th></tr></thead>
+        <tbody id="live-tbody">{order_rows(top_orders)}</tbody>
+      </table></div>
+    </div>
+    <p class="panel-status" id="live-panel-status" role="status">148 transfer orders · 212 regions.</p>
+  </div>
+
+  <div id="tx-org-view" style="display:none">
+    <div class="kpis" role="group" aria-label="Organ cold-chain figures">
+      <div class="kpi"><p class="klabel">Active donor organs</p><p class="kval" id="org-total-kpi">{ORGANS["summary"]["total"]}</p><p class="ksub">modelled cold-chain queue</p></div>
+      <div class="kpi"><p class="klabel">Matched in CIT window</p><p class="kval ok">{ORGANS["summary"]["matched"]}</p><p class="ksub">100% ABO &amp; transit safe</p></div>
+      <div class="kpi"><p class="klabel">Avg safety buffer</p><p class="kval">+{ORGANS["summary"]["avg_margin_h"]}h</p><p class="ksub">before cold-ischemia limit</p></div>
+      <div class="kpi"><p class="klabel">Air / Medevac legs</p><p class="kval warn">{ORGANS["summary"]["air_legs"]}</p><p class="ksub">priority drone &amp; air dispatch</p></div>
+    </div>
+
+    <details class="card section" style="margin-top:var(--s5)">
+      <summary style="cursor:pointer;font-weight:700;font-size:15px">Log donor organ (live ABO + CIT match)</summary>
+      <div class="picker" style="margin-top:var(--s4);grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">
+        <label>Organ<select id="org-type"><option>Heart</option><option>Lungs</option><option>Liver</option><option>Pancreas</option><option>Kidney</option><option>Cornea</option></select></label>
+        <label>Donor Blood Group<select id="org-abo"><option>O-</option><option>O+</option><option>A-</option><option>A+</option><option>B-</option><option>B+</option><option>AB-</option><option>AB+</option></select></label>
+        <label>CIT Hours Left<input class="search-input" id="org-cit" type="number" step="0.5" min="1.5" max="72" value="3.5" style="min-width:110px"></label>
+        <button type="button" class="btn-primary btn" id="org-add-btn" style="align-self:end">Match recipient</button>
+      </div>
+    </details>
+
+    <div class="card section">
+      <div class="search-bar">
+        <input class="search-input" id="org-search" type="search" placeholder="Search organ, blood group, or region...">
+        <div class="filter-pills" role="group" aria-label="CIT filter">
+          <button type="button" class="fpill on" data-ofilt="all">All</button>
+          <button type="button" class="fpill" data-ofilt="cit6">&le; 6h Urgent</button>
+          <button type="button" class="fpill" data-ofilt="cit12">6&ndash;12h</button>
+          <button type="button" class="fpill" data-ofilt="cit24">&gt; 12h</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Organ</th><th>ABO / HLA</th><th>Donor</th><th class="arrow"></th><th>Recipient</th><th>CIT / Margin</th><th>Transport</th><th>Action</th></tr></thead>
+          <tbody id="org-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ================= PHARMACY ================= -->
@@ -1601,6 +1765,7 @@ HTML = f"""<!doctype html>
 </div>
 <div class="act-toast" id="fact" role="status" aria-live="polite" aria-atomic="true"><span id="fact-msg"></span><button class="mini" type="button" id="fact-undo" style="display:none">Undo</button></div>
 <script type="application/json" id="fac-data">{FAC_JSON}</script>
+<script type="application/json" id="organ-data">{json.dumps(ORGANS)}</script>
 <script>{JS}</script>
 </body>
 </html>
@@ -1625,7 +1790,7 @@ def _write_pwa_assets() -> None:
         ],
     }
     sw_js = (
-        "const CACHE='medine-pwa-v1';\n"
+        "const CACHE='medine-pwa-v2';\n"
         "const ASSETS=['./app.html','./index.html','./manifest.webmanifest','./media/icon-192.png','./media/icon-512.png'];\n"
         "self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()));});\n"
         "self.addEventListener('activate',e=>{e.waitUntil(self.clients.claim());});\n"
